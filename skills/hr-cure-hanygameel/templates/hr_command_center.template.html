@@ -591,7 +591,14 @@ td.rgcell{min-width:180px;width:30%}
     <div class="card"><h3 data-u="gs.ded"></h3><div class="scroll"><table id="t-gded"></table></div><div class="note" data-u="gs.ded.note"></div></div>
     <div class="card"><h3 data-u="gs.noacct"></h3><div class="scroll v"><table id="t-noacct"></table></div></div>
   </div>
-  <div class="card mt"><h3 data-u="gs.only"></h3><div class="scroll v"><table class="cmp" id="t-gonly"></table></div></div>
+  <div class="card mt"><h3 data-u="gs.only"></h3>
+    <div class="nctl">
+      <label><span data-ui="go.f.duty"></span><select id="go-duty"></select></label>
+      <label><span data-ui="go.f.act"></span><select id="go-act"></select></label>
+      <label><span data-ui="go.f.q"></span><input type="search" id="go-q" data-ph="go.f.q.ph"></label>
+      <button class="btn sm" id="go-xl" type="button" data-ui="xl.btn"></button>
+    </div>
+    <div class="scroll v"><table class="cmp" id="t-gonly"></table></div><div class="note" id="go-count"></div><div class="note" data-u="go.note"></div></div>
   <div class="note" data-u="gs.note"></div>
 </section>
 <section class="panel" id="p-compliance-travel">
@@ -851,6 +858,12 @@ d('gs.only','Registered in GOSI but not paid in the program this month','مسج�
 d('gs.noacct','Posted in the program but missing from the accounts payroll','مُرحَّل لهم راتب في البرنامج وغير موجودين في مسير الحسابات');
 d('gs.th.id','ID','الهوية');d('gs.th.wage','Wage','الأجر');d('gs.th.stat','Salary status','حالة الراتب');d('gs.th.gross','Posted pay','الراتب المرحّل');
 d('gs.note','Basic and housing in the GOSI files are the wages registered in GOSI. The rate for each person is taken from the previous GOSI invoice; people who joined after it show "waiting". Full detail is in the Excel file GOSI_Reconciliation_Sep2026.xlsx in the HR folder.','الأساسي والسكن في ملفات التأمينات هما الأجر المسجل في التأمينات. معدل كل شخص من فاتورة التأمينات السابقة، ومن التحق بعدها يظهر «بانتظار». التفاصيل الكاملة في ملف GOSI_Reconciliation_Sep2026.xlsx بمجلد HR.');
+d('go.f.duty','On duty','على رأس العمل');d('go.f.act','Cure status','حالة الموظف');d('go.f.q','Employee code / name / ID','كود الموظف أو الاسم أو الهوية');d('go.f.q.ph','Employee code','كود الموظف');
+d('go.th.code','Employee code','كود الموظف');d('go.th.act','Employee status (Cure)','حالة الموظف (Cure)');d('go.th.duty','On duty','على رأس العمل');d('go.th.lp','Last paid month','آخر راتب');
+d('go.all','All','الكل');d('go.duty.y','On duty','على رأس العمل');d('go.duty.n','Not on duty (left)','ليس على رأس العمل (انتهى عمله)');d('go.duty.l','On leave','في إجازة');
+d('go.act.a','Active','نشط');d('go.act.i','Inactive','غير نشط');d('go.act.x','Not in Cure','غير موجود');
+d('go.cnt','Showing {a} of {b}','المعروض {a} من {b}');
+d('go.note','Removal from GOSI is based on the end of employment, not on the Cure status alone: a locum doctor covering for colleagues on leave may be inactive in Cure while still working. Active contract = on duty; inactive = candidate for cancellation unless confirmed otherwise.','الحذف من التأمينات يكون بناءً على انتهاء عمل الموظف وليس على حالته في Cure وحدها: الطبيب اللوكم الذي يغطي مكان الأطباء في الإجازات قد يكون غير نشط وهو يعمل. العقد النشط = على رأس العمل؛ وغير النشط = مرشح للإلغاء ما لم يثبت عكس ذلك.');
 d('st.held','Held','معلّق');d('st.posted','Posted','مرحّل');d('st.inactive','Inactive','غير نشط');
 d('tv.h','In and out of the Kingdom','داخل وخارج المملكة');
 d('tv.lead','Residents flagged outside the Kingdom in the travel report, checked against the posted salary, the accounts payroll and the next month draft.','المقيمون المسجلون خارج المملكة في تقرير السفر، مقارنةً بالراتب المرحّل ومسير الحسابات ومسودة الشهر القادم.');
@@ -1140,7 +1153,7 @@ function buildOvNotes(){
 var sevSel='all';
 
 /* ---------- GOSI reconciliation and travel ---------- */
-var G=D.gosi||null,TV=D.travel||null,GBY=D.gosiBy||null,gsel={chk:'bad',br:'all',cc:'all',nat:'all',q:''};
+var G=D.gosi||null,TV=D.travel||null,GBY=D.gosiBy||null,gsel={chk:'bad',br:'all',cc:'all',nat:'all',q:''},gosel={duty:'all',act:'all',q:''};
 function gmonthOpts(){return (D.gosiMonths||[]).map(function(m){return [m,monthName(m)]})}
 function setGMonth(m){if(!GBY||!GBY[m])return;G=GBY[m].gosi;TV=GBY[m].travel;gsel.br='all';buildGosi();buildTravel()}
 function pct(x){return x==null?'—':(x*100).toFixed(2)+'%'}
@@ -1163,7 +1176,7 @@ function buildGosi(){
   renderGosi();
   table('#t-gded',[ui('th.measure'),ui('th.amount')],[[u('gs.ded.prog'),fmt(S.ded_prog)],[u('gs.ded.acct'),fmt(S.ded_acct)],[u('gs.ded.gosi'),fmt(S.ded_gosi_exp)]],[1]);
   table('#t-noacct',[ui('gs.th.code'),ui('gs.th.name'),ui('gs.th.gross')],G.noacct.map(function(r){return ['<span class="mono">'+esc(r.c)+'</span>',esc(r.n),fmt(r.g)]}),[2]);
-  $('#t-gonly').innerHTML='<thead><tr><th>'+ui('gs.th.id')+'</th><th>'+ui('gs.th.name')+'</th><th>'+ui('gs.th.file')+'</th><th class="num">'+ui('gs.th.wage')+'</th><th>'+ui('gs.th.code')+'</th><th>'+ui('gs.th.stat')+'</th><th>'+ui('gs.th.fix')+'</th></tr></thead><tbody>'+G.only.map(function(g){return '<tr><td class="mono">'+esc(g.i)+'</td><td>'+esc(g.n)+'</td><td>'+esc(g.b)+'</td><td class="num">'+fmt(g.w)+'</td><td class="mono">'+esc(g.c||'—')+'</td><td>'+(g.s==='O'?u('st.held'):g.s==='P'?u('st.posted'):u('st.inactive'))+'</td><td class="fx">'+T(g.fx)+'</td></tr>'}).join('')+'</tbody>';
+  fillSelect('#go-duty',[['all',uo('go.all')],['y',uo('go.duty.y')],['n',uo('go.duty.n')],['l',uo('go.duty.l')]],gosel.duty);fillSelect('#go-act',[['all',uo('go.all')],['a',uo('go.act.a')],['i',uo('go.act.i')]],gosel.act);renderGonly();
 }
 function gosiFilter(r){
     if(gsel.br!=='all'&&r.b!==gsel.br)return false;
@@ -1173,6 +1186,15 @@ function gosiFilter(r){
     var st=r.st;
     switch(gsel.chk){case 'bad':return r.bad;case 'c1':return st[0]==='diff'||st[0]==='note';case 'c2':return st[1]==='diff';case 'c3':return st[2]==='diff'||st[2]==='info';case 'c4':return st[3]==='diff'||st[3]==='pending';case 'pend':return st[3]==='pending';case 'nogosi':return !r.b}
     return true}
+function gonlyRows(){var q=(gosel.q||'').trim().toLowerCase();return G.only.filter(function(g){
+    if(gosel.duty!=='all'&&({1:'y',2:'l',0:'n'})[g.od]!==gosel.duty)return false;
+    if(gosel.act!=='all'&&(g.a==='A'?'a':'i')!==gosel.act)return false;
+    if(q&&String(g.c||'').toLowerCase().indexOf(q)<0&&String(g.n).toLowerCase().indexOf(q)<0&&String(g.i).indexOf(q)<0)return false;return true})}
+function gonlyDuty(g){return g.od===1?u('go.duty.y'):g.od===2?u('go.duty.l'):u('go.duty.n')}
+function renderGonly(){var R=gonlyRows();
+  $('#t-gonly').innerHTML='<thead><tr><th>'+ui('go.th.code')+'</th><th>'+ui('gs.th.name')+'</th><th>'+ui('gs.th.id')+'</th><th>'+ui('gs.th.file')+'</th><th class="num">'+ui('gs.th.wage')+'</th><th>'+ui('go.th.act')+'</th><th>'+ui('go.th.duty')+'</th><th>'+ui('go.th.lp')+'</th><th>'+ui('gs.th.stat')+'</th><th>'+ui('gs.th.fix')+'</th></tr></thead><tbody>'+R.map(function(g){return '<tr><td class="mono">'+esc(g.c||'—')+'</td><td>'+esc(g.n)+'</td><td class="mono">'+esc(g.i)+'</td><td>'+esc(g.b)+'</td><td class="num">'+fmt(g.w)+'</td><td>'+(g.a==='A'?u('go.act.a'):g.a==='I'?u('go.act.i'):u('go.act.x'))+'</td><td class="'+(g.od===0?'bad':g.od===2?'warn':'good')+'">'+gonlyDuty(g)+'</td><td class="mono">'+esc(g.lp||'—')+'</td><td>'+(g.s==='O'?u('st.held'):g.s==='P'?u('st.posted'):u('st.inactive'))+'</td><td class="fx">'+T(g.fx)+'</td></tr>'}).join('')+'</tbody>';
+  $('#go-count').textContent=uo2('go.cnt',{a:R.length,b:G.only.length})}
+function uo2(k,v){var s=ui(k);Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x])});return s}
 function renderGosi(){
   var rows=G.rows.filter(gosiFilter);
   var h='<thead><tr><th>'+ui('gs.th.code')+'</th><th>'+ui('gs.th.name')+'</th><th>'+ui('gs.th.file')+'</th><th>'+ui('gs.th.c1')+'</th><th>'+ui('gs.th.c2')+'</th><th>'+ui('gs.th.c3')+'</th><th>'+ui('gs.th.c4')+'</th><th>'+ui('gs.th.fix')+'</th></tr></thead><tbody>';
@@ -1213,7 +1235,7 @@ function exportGosi(){var L=LANG==='en'?'en':'ar',rows=G.rows.filter(gosiFilter)
   var H=[XL('Code','الكود'),XL('Name','الاسم'),XL('Nationality','الجنسية'),XL('GOSI file','ملف التأمينات'),XL('Program basic','الأساسي برنامج'),XL('Program housing','السكن برنامج'),XL('Program insurance salary','الراتب التأميني برنامج'),XL('GOSI basic','الأساسي تأمينات'),XL('GOSI housing','السكن تأمينات'),XL('1. Basic+housing check','1. أساسي+سكن'),XL('2. Insurance salary check','2. الراتب التأميني'),XL('Accounts fixed pay','الراتب الثابت حسابات'),XL('GOSI total','إجمالي التأمينات'),XL('3. Total pay check','3. إجمالي الراتب'),XL('Deduction program','الخصم برنامج'),XL('Deduction accounts','الخصم حسابات'),XL('Deduction GOSI expected','الخصم المتوقع تأمينات'),XL('Rate program','نسبة البرنامج'),XL('Rate accounts','نسبة الحسابات'),XL('Rate GOSI','نسبة التأمينات'),XL('4. Deduction check','4. الخصم'),XL('Exception','استثناء'),XL('What to correct','المطلوب تعديله')];
   var stn={ok:XL('Match','مطابق'),diff:XL('Difference','فرق'),note:XL('Note','ملاحظة'),info:XL('Part month','شهر جزئي'),pending:XL('Pending invoice','بانتظار فاتورة'),miss:XL('Missing','غير موجود'),na:'—',acc:XL('Accepted','مقبول')};
   var B=[H].concat(rows.map(function(r){var st=r.st;return [r.c,r.n,r.s?XL('Saudi','سعودي'):XL('Non-Saudi','غير سعودي'),r.b||'',r.pb,r.ph,r.ps,r.gb,r.gh,stn[st[0]],stn[st[1]],r.af,r.gt,stn[st[2]],r.pd,r.ad,r.ge,r.pr,r.ar,r.gr,stn[st[3]],r.ex?r.ex[L]:'',r.fx.map(function(f){return f[L]}).join(' | ')]}));
-  var O=[[XL('GOSI no.','رقم الهوية'),XL('Name','الاسم'),XL('File','الملف'),XL('Wage','الأجر'),XL('Code','الكود'),XL('Status','الحالة'),XL('What to correct','المطلوب تعديله')]].concat(G.only.map(function(g){return [g.i,g.n,g.b,g.w,g.c||'',g.s==='O'?XL('Held','معلّق'):g.s==='P'?XL('Posted','مرحّل'):XL('Inactive','غير نشط'),g.fx[L]]}));
+  var O=[[XL('GOSI no.','رقم الهوية'),XL('Name','الاسم'),XL('File','الملف'),XL('Wage','الأجر'),XL('Employee code','كود الموظف'),XL('Employee status (Cure)','حالة الموظف (Cure)'),XL('On duty','على رأس العمل'),XL('Last paid month','آخر راتب'),XL('Salary status','حالة الراتب'),XL('What to correct','المطلوب تعديله')]].concat(gonlyRows().map(function(g){return [g.i,g.n,g.b,g.w,g.c||'',g.a==='A'?XL('Active','نشط'):XL('Inactive','غير نشط'),g.od===1?XL('On duty','على رأس العمل'):g.od===2?XL('On leave','في إجازة'):XL('Not on duty','ليس على رأس العمل'),g.lp||'',g.s==='O'?XL('Held','معلّق'):g.s==='P'?XL('Posted','مرحّل'):XL('Inactive','غير نشط'),g.fx[L]]}));
   var N=[[XL('Code','الكود'),XL('Name','الاسم'),XL('Program gross','إجمالي البرنامج')]].concat(G.noacct.map(function(r){return [r.c,r.n,r.g]}));
   saveXlsx('GOSI_Reconciliation_'+G.month+'.xlsx',[{name:XL('Comparison','المقارنة'),rows:B},{name:XL('GOSI only','تأمينات فقط'),rows:O},{name:XL('Not in accounts','ليس بالحسابات'),rows:N}])}
 function exportTravel(){var vt={posted:XL('Posted while outside','مرحّل وهو خارج المملكة'),paid:XL('Paid while outside','مصروف وهو خارج المملكة'),ok:XL('No salary','لا راتب')};
@@ -1955,7 +1977,7 @@ $('#n-form').addEventListener('submit',function(e){e.preventDefault();var t=$('#
   saveNotes();this.reset();this.style.display='none';buildNoteControls();renderNotes();buildNav();buildOvNotes()});
 $('#n-export').addEventListener('click',function(){var box=$('#n-export-box');var on=box.style.display==='none';box.style.display=on?'block':'none';if(on)$('#n-export-text').value=JSON.stringify({exportedFor:nsel.m,overrides:ov,userNotes:userNotes},null,1)});
 
-if(G){['#g-month','#tv-month'].forEach(function(id){$(id).addEventListener('change',function(e){setGMonth(e.target.value)})});[['#g-chk','chk'],['#g-br','br'],['#g-cc','cc'],['#g-nat','nat']].forEach(function(x){$(x[0]).addEventListener('change',function(e){gsel[x[1]]=e.target.value;renderGosi()})});$('#g-q').addEventListener('input',function(e){gsel.q=e.target.value;renderGosi()});$('#g-xl').addEventListener('click',exportGosi)}
+if(G){['#g-month','#tv-month'].forEach(function(id){$(id).addEventListener('change',function(e){setGMonth(e.target.value)})});[['#g-chk','chk'],['#g-br','br'],['#g-cc','cc'],['#g-nat','nat']].forEach(function(x){$(x[0]).addEventListener('change',function(e){gsel[x[1]]=e.target.value;renderGosi()})});$('#g-q').addEventListener('input',function(e){gsel.q=e.target.value;renderGosi()});$('#g-xl').addEventListener('click',exportGosi);$('#go-duty').addEventListener('change',function(e){gosel.duty=e.target.value;renderGonly()});$('#go-act').addEventListener('change',function(e){gosel.act=e.target.value;renderGonly()});$('#go-q').addEventListener('input',function(e){gosel.q=e.target.value;renderGonly()});$('#go-xl').addEventListener('click',exportGosi)}
 if(PP){$('#pp-chk').addEventListener('change',function(e){ppsel.chk=e.target.value;renderPrepay()});$('#pp-q').addEventListener('input',function(e){ppsel.q=e.target.value;renderPrepay()});$('#pp-xl').addEventListener('click',exportPrepay)}
 if(NU){[['#nu-st','st'],['#nu-br','br'],['#nu-cnt','cnt'],['#nu-kind','kind']].forEach(function(x){$(x[0]).addEventListener('change',function(e){nusel[x[1]]=e.target.value;x[1]==='kind'?renderNuOr():renderNursing()})});$('#nu-q').addEventListener('input',function(e){nusel.q=e.target.value;renderNursing()});$('#nu-gt').addEventListener('input',function(e){nusel.gt=e.target.value;renderNursing()});$('#nu-xl').addEventListener('click',exportNursing);
   $('#t-nu').addEventListener('click',function(e){var tr=e.target.closest('tr.clk');if(!tr)return;var r=NU.doctors[+tr.dataset.i];nuopen[r.c]=!nuopen[r.c];renderNursing()})}

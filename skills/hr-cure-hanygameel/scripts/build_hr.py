@@ -83,7 +83,19 @@ def pack_gosi(g):
         rows.append(dict(c=r['code'], n=r['name'], i=r['id'], s=1 if r['saudi'] else 0, na=r.get('nat') or NATMAP.get(r['code'], '420' if r['saudi'] else ''), cc=branch_of_org(ORGMAP.get(r['code'], '')), b=go.get('br', ''), pb=r['pbasic'], ph=r['phous'], ps=r['psoc'], gb=go.get('basic', 0), gh=go.get('hous', 0), gt=go.get('total', 0),
                          at=r['atotal'], af=r['afixed'], pd=r['pded'], ad=r['aded'], ge=r['gexp'], pr=r['prate'], ar=r['arate'], gr=r['grate'], st=ST(r), pro=1 if r['prorated'] else 0, bad=1 if r['bad'] else 0, ex=r.get('exc'),
                          fx=[dict(k=f['k'], en=f['en'], ar=f['ar']) for f in r['fixes']]))
-    only = [dict(i=o['id'], n=o['name'], b=o['br'], w=o['wage'], c=o['code'], s=o['status'], fx=o['fix']) for o in g['gosi_only']]
+    _gs = {}
+    try: _gs = json.load(open(os.path.join(KIT, 'config', 'gosi_status.json'), encoding='utf8'))
+    except Exception: pass
+    _bi, _ov = _gs.get('by_id', {}), set(_gs.get('onduty_override', []))
+    def _duty(o):
+        x = _bi.get(o['id'], {})
+        code = o['code'] or x.get('k')
+        if code in _ov: return 1
+        if x.get('a') == 'A': return 2 if x.get('ol') else 1
+        return 0
+    only = [dict(i=o['id'], n=o['name'], b=o['br'], w=o['wage'], c=o['code'] or _bi.get(o['id'], {}).get('k'), s=o['status'], fx=o['fix'], a=_bi.get(o['id'], {}).get('a', 'X'), lp=_bi.get(o['id'], {}).get('lp', ''), od=_duty(o)) for o in g['gosi_only']]
+    for _o in only:  # onduty_override_fx: working staff whose Cure contract is inactive (e.g. locum cover or a leaving date still ahead)
+        if _o['c'] in _ov: _o['fx'] = dict(en='Inactive in Cure but still in service (see the letter on file and the payroll notes): do not cancel the GOSI subscription now; cancel after the last working day', ar='غير نشط في Cure لكنه ما زال على رأس العمل (راجع الخطاب والملاحظات): لا يُلغى الاشتراك الآن، ويُلغى بعد آخر يوم عمل')
     noacct = [dict(c=n['code'], n=n['name'], g=n['pgross']) for n in g['not_in_acct']]
     S = g['summary']
     gosi = dict(month=g['month'], summary=S, rows=rows, only=only, noacct=noacct, sources=g['sources'])
