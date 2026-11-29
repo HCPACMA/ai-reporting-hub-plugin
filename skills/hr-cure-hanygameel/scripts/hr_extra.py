@@ -56,9 +56,10 @@ def main():
         dept_unit = len(d['org']) <= 7           # department (radiology, lab) rather than a doctor's own clinic
         if not ns:
             st = 'none_ok' if (okj or dept_unit) else 'none'
-        elif len(ns) > maxn * sharing: st = 'extra'
+        elif len(ns) > maxn * sharing: st = 'ok' if d['c'] in cfg.get('extra_nurses_ok',{}) else 'extra'
         else: st = 'ok'
         info = None
+        if st == 'ok' and d['c'] in cfg.get('extra_nurses_ok',{}) and len(ns) > maxn * sharing: info = dict(zip(('en','ar'), cfg['extra_nurses_ok'][d['c']]))
         if st == 'none_ok': info = {'en': okj[0] if okj else 'Department level cost centre, nursing is not charged per doctor', 'ar': okj[1] if okj else 'مركز تكلفة على مستوى القسم، لا يُحمَّل التمريض على الطبيب'}
         out_docs.append(dict(c=d['c'], n=d['n'], job=d['job'], jn=jobname(d['job'], cfg), org=d['org'], on=orgn.get(d['org'], d['org']),
                              br=branch_of(d['org'], cfg), sh=sharing, st=st, info=info, k=len(ns), cost=sum(x['sal'] for x in ns), sal=d['sal'],

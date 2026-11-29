@@ -1273,7 +1273,7 @@ function nuFilter(r){if(nusel.st!=='all'&&r.st!==nusel.st)return false;if(nusel.
   if(nusel.gt!==''&&!(r.k>+nusel.gt))return false;
   if(nusel.q){var q=nusel.q.toLowerCase();if((r.c+' '+r.n+' '+r.on).toLowerCase().indexOf(q)<0)return false}return true}
 function nuPill(r){var m={none:['bad2','nu.s.none'],none_ok:['acc','nu.s.none_ok'],extra:['warn2','nu.s.extra'],ok:['ok2','nu.s.ok']}[r.st];return '<span class="pill '+m[0]+'">'+u(m[1])+'</span>'}
-function nuNote(r){if(r.st==='none')return u('nu.n.none');if(r.st==='none_ok')return T(r.info);if(r.st==='extra')return u('nu.n.extra',{k:r.k,m:NU.maxn*r.sh});return r.sh>1?u('nu.sh',{n:r.sh}):''}
+function nuNote(r){if(r.st==='none')return u('nu.n.none');if(r.st==='none_ok'||(r.st==='ok'&&r.info))return T(r.info);if(r.st==='extra')return u('nu.n.extra',{k:r.k,m:NU.maxn*r.sh});return r.sh>1?u('nu.sh',{n:r.sh}):''}
 function buildNursing(){
   if(!NU)return;var S=NU.summary;
   kpi('#kpi-nu',[{l:uo('nu.k.doc'),v:S.doctors,n:uo('nu.k.doc.n',{n:S.nurses})},{l:uo('nu.k.none'),v:S.none,c:S.none?'bad':'good',n:uo('nu.k.none.n')},{l:uo('nu.k.extra'),v:S.extra,c:S.extra?'warn':'good',n:uo('nu.k.extra.n',{m:NU.maxn})},{l:uo('nu.k.or'),v:S.orphan,c:S.orphan_actionable?'warn':'good',n:uo('nu.k.or.n',{n:S.orphan_actionable})},{l:uo('nu.k.cost'),v:Math.round(S.nurse_cost_orphan),c:'warn',n:uo('nu.k.cost.n')}]);
