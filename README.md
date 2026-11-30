@@ -19,6 +19,7 @@ Auto-synced nightly from `D:\Financial Management\Financial Report\AI Reporting 
 - `ar-insurance-accountant`
 - `chief-accountant`
 - `cost-inventory-accountant`
+- `desk-refresh-auditor`
 - `finance-manager`
 - `gl-accountant`
 - `internal-auditor`
