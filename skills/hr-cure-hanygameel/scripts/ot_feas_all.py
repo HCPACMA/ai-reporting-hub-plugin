@@ -5,6 +5,7 @@ import json, os
 EX = {'3013', '3106'}  # 3013 dialysis; 3106 administrative
 MONTHS = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09']
 AR = {'الرياض': 'Riyadh', 'بريدة 1': 'BUR1', 'بريدة 2': 'BUR2', 'رفحاء': 'Rafha'}
+NIGHT = json.load(open('raw/otf_night_rev.json'))
 rates = json.load(open('raw/otf_rates.json'))
 oct_rates = {r['st']: r.get('rate') or 0 for r in json.load(open('data/overtime.2026-10.json'))['rows']}
 rates['2026-10'] = oct_rates
@@ -72,6 +73,8 @@ for m in MONTHS:
                     if g is None: continue
                     o = rev.get((g['g'], d))
                     if o: C += o['C']; R += o['R']; Ce += o['Ce']; Re += o['Re']
+                nx = ''; nk = '%s|%d|%d' % (m, i, d)
+                if nk in NIGHT: o2 = NIGHT[nk]; C, R, Ce, Re = o2['C'], o2['R'], o2['Ce'], o2['Re']; nx = 1
                 nc = 0.0; nn = []
                 for n in nurE:
                     if n['org'] and n['org'] == org.get(e['st']) and d in n['dd']:
@@ -79,7 +82,7 @@ for m in MONTHS:
                         if oo > 0:
                             hh = min(oo, n['each']) / max(1, len(share.get((n['i'], d), {e['st']})))
                             nc += hh * n['rate']; n['charged'] += hh; nn.append('%s %s %.1fh' % (n['st'], n['name'], hh))
-                days.append({'m': m, 'd': d, 'hrs': e['each'], 'cash': round(C, 2), 'cashN': Ce, 'cred': round(R, 2), 'credN': Re, 'nur': round(nc, 2), 'nn': '; '.join(nn)})
+                days.append({'m': m, 'd': d, 'hrs': e['each'], 'cash': round(C, 2), 'cashN': Ce, 'cred': round(R, 2), 'credN': Re, 'nur': round(nc, 2), 'nn': '; '.join(nn), **({'nx': 1} if nx else {})})
         D['entries'].append({'m': m, 'i': i, 'spec': '', 'reason': e['reason'], 'win': w, 'hrs': e['hrs'], 'each': e['each'], 'flag': flag, 'rt': rt, 'rtsrc': src,
                              'wlen': round(sum(b - a for a, b in w), 2), 'days': days, 'costOnlyHrs': e['hrs'] if flag else 0, 'svc': []})
         nd += 1

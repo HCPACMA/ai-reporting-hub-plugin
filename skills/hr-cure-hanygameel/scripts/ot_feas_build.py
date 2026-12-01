@@ -8,6 +8,7 @@ ot = json.load(open('data/overtime.%s.json' % m))
 rate = {r['st']: r.get('rate') or 0 for r in ot['rows']}
 OV = {2: [[22, 32]], 3: [[0, 8]], 4: [[0, 8]], 14: [[10, 17]], 15: [], 29: [], 74: []}
 NOCLIN = {15: 'CBAHI', 29: 'CBAHI'}
+NIGHT = json.load(open('raw/otf_night_rev.json'))
 rev = {}
 for f in sorted(glob.glob('raw/otf_rev_part*.txt')):
     for ln in open(f, encoding='utf8'):
@@ -53,7 +54,9 @@ for i, e in enumerate(ent):
     w = OV.get(i, e['win'])
     days = []
     for d in e['dd']:
-        r = rev.get((i, d), {'C': 0, 'R': 0, 'Ce': 0, 'Re': 0})
+        r = rev.get((i, d), {'C': 0, 'R': 0, 'Ce': 0, 'Re': 0}); nx = ''
+        nk = '%s|%d|%d' % (m, i, d)
+        if nk in NIGHT: r = NIGHT[nk]; nx = 1   # 12AM overtime written on day d is worked in the early hours of d+1
         nc = 0.0; nn = []
         for n in nurE:
             if n['org'] and n['org'] == org.get(e['st']) and d in n['dd']:
@@ -61,7 +64,7 @@ for i, e in enumerate(ent):
                 if o > 0:
                     hh = min(o, n['each']) / max(1, len(share.get((n['i'], d), {e['st']})))
                     nc += hh * n['rate']; n['charged'] += hh; nn.append('%s %s %.1fh' % (n['st'], n['name'], hh))
-        days.append({'nur': round(nc, 2), 'nn': '; '.join(nn), 'd': d, 'hrs': e['each'], 'cash': round(r['C'], 2), 'cashN': r['Ce'], 'cred': round(r['R'], 2), 'credN': r['Re']})
+        days.append({'nur': round(nc, 2), 'nn': '; '.join(nn), 'd': d, 'hrs': e['each'], 'cash': round(r['C'], 2), 'cashN': r['Ce'], 'cred': round(r['R'], 2), 'credN': r['Re'], **({'nx': 1} if nx else {})})
     flag = NOCLIN.get(i) or ('nowin' if not w else '')
     D['entries'].append({'i': i, 'spec': spec(e['reason']), 'reason': e['reason'], 'win': w, 'hrs': e['hrs'], 'each': e['each'], 'flag': flag,
                          'wlen': round(sum(b - a for a, b in w), 2), 'days': [] if flag else days, 'costOnlyHrs': e['hrs'] if flag else 0, 'svc': svc.get(i, [])})
