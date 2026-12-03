@@ -352,6 +352,10 @@ def build(ex, cfg, pb, notes=None, labels_ar=None, gosi=None, prepay=None, nursi
         _of = sorted(_g.glob(os.path.join(KIT, 'data', 'overtime_feas.*.json')))
         if _of: D['otf'] = json.load(open(_of[-1], encoding='utf8'))
     except Exception as _e: print('overtime feasibility not attached:', _e)
+    try:
+        _ps = os.path.join(KIT, 'data', 'payroll_stmt.json')
+        if os.path.exists(_ps): D['pstmt'] = json.load(open(_ps, encoding='utf8'))
+    except Exception as _e: print('payroll statement not attached:', _e)
     if commission:
         cl = sorted(commission if isinstance(commission, list) else [commission], key=lambda c: c['month'])
         D['commission'] = cl[-1]; D['commissions'] = {c['month']: c for c in cl}
