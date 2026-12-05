@@ -1,0 +1,14 @@
+[
+ {"screen":"Lease Audit - findings re-check (F02 F12 F15 F22 F24 F29 F33) + roll-forward J01-J12","how":"auto","job":"lease_chk","note":"STANDING: runs every refresh; roll-forward needs L1252/L4300003/L3230000/O2123/JVST rows (added 5 Dec 2026) - if the build.md has no 'lease roll-forward' line the job output is incomplete"},
+ {"screen":"Lease Audit - contract x month grid, water/electricity recharge, register facts","how":"manual","job":"lease/ build + register 'ايجارات بالتواريخ.xlsx'","note":"needs the register re-read; grid stamp = DATA.lease.last","stamp":"lease.last"},
+ {"screen":"Financial statements, IFRS 18, BD / Deep Analysis, drivers, monthly buckets","how":"auto","job":"gl_annual gl_cc gl_drcr gl_open gl_mon cc_mon bd_*"},
+ {"screen":"Cash flow (direct + indirect)","how":"auto+delta","job":"dmv delta (alloc cash ins vch desc ncv) - run modcheck first, re-pull from the earliest modified month; gate = build_cfd assert"},
+ {"screen":"VAT: return, trial balance, input VAT, VAT audit","how":"auto","job":"vat_tb vat_adj vat_ret vat_pin_* vat_cls aud_vatgl"},
+ {"screen":"Zakat, year-end provisions, credit notes, expenses, normalisation","how":"auto","job":"zak_lines yec cn cn_nm exp_monthly norm"},
+ {"screen":"Invoices: daily, documents, cash, visits, anomalies","how":"auto","job":"inv_daily inv_doc inv_cash inv_vis"},
+ {"screen":"Audit controls, unattached vouchers, invoice/GL monthly","how":"auto","job":"aud_ctrl aud_invm aud_uj aud_vchk"},
+ {"screen":"AR Audit - insurance payments","how":"manual","job":"AR audit rebuild (match.py + ar_audit builder)"},
+ {"screen":"AR statements / settlements / mail / NPH forecast","how":"manual","job":"arrstl arstm arr nph"},
+ {"screen":"Doctor referral, docm, cash/reception rec, vatr.dup, costinv, arhis, peers, suppliers, ZATCA","how":"manual","job":"per-screen scripts under kit/scripts"},
+ {"screen":"HR (GOSI, letters, payroll statement)","how":"manual","job":"hr-cure skill refresh"}
+]

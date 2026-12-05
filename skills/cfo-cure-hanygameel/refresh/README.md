@@ -5,6 +5,7 @@ Folder layout expected under `CFO_ROOT` (default `/home/claude/work`): the page 
 `expdb/` (expense caches, `build_exp_db.py`, `flags_R.sql`), `aud/` (audit SQL + `data_aud_db.json`),
 and this kit. `scripts/sql_invoice_aggregates.py` = `anomdb/gen.py`, `scripts/sql_invoice_exceptions.py` = `anomdb/gen2.py`.
 
+0. `python3 modcheck.py <last refresh date>` -> run its SQL on branch ALL; the earliest VM_DATE month of any modified voucher is where every incremental cache (and the dmv delta) is re-pulled from.
 1. `python3 refresh.py plan` (add `--weekly` once a week for the heavy line tests).
 2. Batch A: for each job, send the four branch SQL files to `cure_run_query` at the same time.
 3. After each result: `python3 refresh.py ingest <job> <01|02|03|04> --file <result file>` (big results) or
@@ -27,13 +28,12 @@ before the window moved.
 
 Cure skin (7 Nov 2026): `build` re-applies templates/cure_skin.html (from _theme/cure) to the Desk on every run.
 
-AI Finance Department tab (21 Nov 2026): the Desk loads `fin-dept.js` (published beside index.html) from one include
-`<!--FIN-DEPT:start -->…<!--FIN-DEPT:end -->`. Before republishing a local copy of the page, run
-`python3 ../../Finance-Agents-Kit/scripts/desk_fin_include.py <page>` so the tab is not dropped. Its data is refreshed by the
-finance department runs (Finance-Agents-Kit), not by this refresh.
+## Standing steps added 5 Dec 2026 (agreed with Hany)
 
-Local copies (rule from Hany, 21 Nov 2026): every time the Desk or the Demo Desk is published, save the same files
-locally — live: `Financial\AlFaihaa_Modeling_Desk.html` + its side files (fin-dept.js, fin-office.html, ar-*.js, cure-skin-desk.js);
-demo: `Demo\Demo_Modeling_Desk.html` and `Financial\Demo\Demo_Modeling_Desk.html` + side files. Publish FROM these local files
-(write locally first, then publish_files), so the folders are never older than the live pages.
-Self-contained page: run `python3 ../../Finance-Agents-Kit/scripts/make_standalone.py <page>` on the saved local page so one copied file works on another computer (inlines the side .js files and the 3D office; lists any side file that is missing).
+- **Lease Audit re-check is part of every refresh.** Job `lease_chk` (sql/lease_recheck.sql + sql/lease_vlist.json) re-tests F02, F12, F15, F22, F24, F29, F33 and
+  feeds `lease_roll.py` (roll-forward of J01-J12 to the last closed month-end). It must return LEGOP, LEG, CC, D09, D11, S0290, DOC **and** L1252, L4300003, L3230000, O2123, JVST;
+  build.md must contain a `lease roll-forward to <month-end>` line - if it does not, the job output is incomplete (the 5 Dec run found the roll silently skipped for this reason).
+- **Cash-flow delta (dmv).** The direct-method feeds (`dmv/r_alloc2 r_cash r_ins vch ncv desc`) are not part of the 32 jobs: re-pull them with `dmv/d0x/*.sql` (branch ALL, pad column) from the earliest modified month,
+  build `dmv/delta/*.txt`, merge with `merge_delta_c.py` (bases `*.pre<date>.json`, CUT_YM/CUT_DT = first month pulled). If build_cfd's gate fails, compare the monthly 121%/122% ledger with the r_cash feed
+  per month - the month that differs is where a back-dated or modified voucher sits; re-pull from that month.
+- **Screens coverage report.** build.md ends with `## Screens coverage`, generated from `coverage.json`: which screens this run refreshed (INCLUDED) and which still need their own step (NOT INCLUDED, e.g. the Lease contract x month grid, AR statements, HR). Report it to Hany at the end of every refresh.

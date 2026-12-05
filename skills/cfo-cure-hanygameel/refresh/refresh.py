@@ -105,7 +105,7 @@ def g_lease_chk(P, W):   # live re-check of the Lease Audit findings (see kit/sq
     vl = json.load(open(os.path.join(ROOT, 'kit', 'sql', 'lease_vlist.json'), encoding='utf-8'))
     q = lambda L: ','.join("'" + v + "'" for v in L)
     gv = [v for v in vl if v in ('JV1-26/02052', 'JV1-26/02053', 'JV1-26/02413', 'JV1-26/02569', 'JV1-26/02570', 'JV1-26/02747')]
-    return ' '.join(sql_file('kit/sql/lease_recheck.sql').split()).replace('{P}', P).replace('{D1}', str(W['end'])).replace('{Y0}', str(int(str(W['end'])[:4])) + '-01-01').replace('{GV}', q(gv)).replace('{VL}', q(vl))
+    return ' '.join(sql_file('kit/sql/lease_recheck.sql').split()).replace('{P}', P).replace('{D1}', str(W['end'])).replace('{Y0}', '%d-01-01' % W['asof'].year).replace('{GV}', q(gv)).replace('{VL}', q(vl))
 g_vat_cls = _vpin('vat_cls')   # patient (999999) share of return sales boxes 1-5, for the VAT tab's statement by VAT treatment
 def g_vat_adj(P, W):
     a1, a2 = [' '.join(l for l in x.split('\n') if not l.strip().startswith('--')).strip().rstrip(';')
@@ -304,6 +304,23 @@ def ingest(job, br, args):
     json.dump(rows, open(f, 'w'), ensure_ascii=False)
     print(job, br, len(rows), 'rows staged' + (' (appended)' if args.get('append') else ''))
 
+def ingest_all(job, args):
+    # one ALL-branch result -> split by the _branch column into the four staged files
+    BN={'الرياض':'01','بريدة 1':'02','بريدة 2':'03','رفحاء':'04'}
+    t = result_text(args).split('\n'); out = {}
+    for br in BN.values(): out[br] = []
+    head = [l for l in t if l.startswith('+-')]
+    for l in t:
+        if l.startswith('| '):
+            nm = l.strip().strip('|').rsplit('|',1)[-1].strip()
+            if nm in BN: out[BN[nm]].append(l)
+    rid = cur_run(); 
+    for br, ls in out.items():
+        txt = '\n'.join([head[0], '| hdr | _branch |', head[0]] + ls + [head[0]]) if head else '\n'.join(ls)
+        rows = parse(JOBS[job][2], txt)
+        json.dump(rows, open(os.path.join(rid, 'staged', f'{job}_{br}.json'), 'w'), ensure_ascii=False)
+        print(job, br, len(rows), 'rows staged')
+
 def status():
     rid = cur_run(); P = json.load(open(os.path.join(rid, 'plan.json')))
     miss = [f"{i['job']}_{i['br']}" for i in P['items'] if not os.path.exists(os.path.join(rid, 'staged', f"{i['job']}_{i['br']}.json"))]
@@ -451,7 +468,8 @@ def build():
     shutil.copy(HTML, os.path.join(rid, 'before.html'))
     out.append('- ext: ' + run('python3 build_ext_gl.py', 'gl'))
     out.append('- cfa: ' + run('python3 build_cfa_gl.py', 'gl'))
-    out.append('- dept/cc: ' + run('python3 build_dept_cc.py', 'gl'))
+    out.append('- dept/cc: ' + run(f'DEPT_ASOF={asof} python3 build_dept_cc.py', 'gl'))
+    out.append('- ccm: ' + run(f'python3 build_ccm.py {HTML}', 'drv'))
     out.append('- anom: ' + run('python3 build_anom_db.py', 'anomdb'))
     out.append('- exp: ' + run('python3 build_exp_db.py', 'expdb'))
     ad = (dt.date.fromisoformat(asof) - dt.timedelta(days=1)).isoformat()   # figures are complete through the day before the run
@@ -609,8 +627,8 @@ def build():
                 f['rc']['d'] = today; f['rc']['en'] = 'Not testable from data (register / historical / method) - carried forward. ' + f['rc']['en'].split(' - carried forward. ')[-1]
         if g('LEGOP'): v = float(g('LEGOP')[0][1]); setrc('F12', 'resolved' if abs(v) < 100000 else 'open', 'Opening 2123001 = %s' % format(v, ',.2f'), 'رصيد 2123001 الافتتاحي = %s' % format(v, ',.2f'))
         if g('CC'):
-            bad_cc = [r for r in g('CC') if r[2] == '4300003' and r[3] == '000/000']
-            setrc('F02', 'open' if bad_cc else 'resolved', '4300003 legs still on cost centre 000: ' + ', '.join(r[1] for r in bad_cc) if bad_cc else 'Reversal cost centres now match the invoices', 'طرف الإيراد على 000: ' + ', '.join(r[1] for r in bad_cc) if bad_cc else 'مراكز التكلفة متطابقة')
+            bad = [r for r in g('CC') if r[2] == '4300003' and r[3] == '000/000']
+            setrc('F02', 'open' if bad else 'resolved', '4300003 legs still on cost centre 000: ' + ', '.join(r[1] for r in bad) if bad else 'Reversal cost centres now match the invoices', 'طرف الإيراد على 000: ' + ', '.join(r[1] for r in bad) if bad else 'مراكز التكلفة متطابقة')
         if g('D09'):
             posted = [r for r in g('D09') if r[2] == 'P' and abs(float(r[3]) - 75000) < 1]
             anyr = [r for r in g('D09') if abs(float(r[3]) - 75000) < 1]
@@ -651,7 +669,7 @@ def build():
     h = patch(h, 'ext', E); h = patch(h, 'cfa', C)
     if os.path.exists(os.path.join(ROOT, 'dmv', 'data_cfd.json')):
         h = patch(h, 'cfd', open(os.path.join(ROOT, 'dmv', 'data_cfd.json'), encoding='utf-8').read())
-    h = patch(h, 'dept', J('gl/data_dept.json')); h = patch(h, 'cc', J('gl/data_cc.json'))
+    h = patch(h, 'dept', J('gl/data_dept.json')); h = patch(h, 'cc', J('gl/data_cc.json')); h = patch(h, 'ccm', J('drv/ccm.json'))
     h = patch(h, 'aud', J('aud/data_aud_db.json')); h = patch(h, 'anom', A); h = patch(h, 'exp', J('expdb/data_exp.json'))
     h = patch(h, 'drv', J('drv/data_drv.json')); h = patch(h, 'm', J('drv/data_m_new.json'))
     # top-level trend / bs_trend / ratios from the ledger statements
@@ -711,6 +729,17 @@ def build():
         h = open(HTML, encoding='utf-8').read(); h = _skin(h, open(sk, encoding='utf-8').read())
         open(HTML, 'w', encoding='utf-8').write(h); out.append('- cure skin: applied')
     else: out.append('- cure skin: templates/cure_skin.html missing')
+    try:   # per-refresh coverage report: which screens this run refreshed and which still need their own step (kit/refresh/coverage.json)
+        cov = json.load(open(os.path.join(KIT, 'coverage.json'), encoding='utf-8')); _h = open(HTML, encoding='utf-8').read()
+        out += ['', '## Screens coverage (included / not included in this run)', '']
+        for c in cov:
+            _inc = c['how'].startswith('auto'); _st = ''
+            if c.get('stamp') == 'lease.last':
+                _m = re.search(r'^DATA\.lease = (.*);$', _h, flags=re.M)
+                if _m: _st = ' - data to ' + json.loads(_m.group(1)).get('last', '?')
+            out.append('- ' + ('INCLUDED' if _inc else 'NOT INCLUDED (own step)') + ': ' + c['screen'] + ' [' + c['job'] + ']' + _st + (' - ' + c['note'] if c.get('note') else ''))
+        if not any('lease roll-forward to' in x for x in out): out.append('- WARNING: Lease Audit roll-forward did not run - check the lease_chk rows (L1252, O2123, JVST)')
+    except Exception as _e: out.append('- coverage report skipped: ' + str(_e))
     open(os.path.join(rid, 'build.md'), 'w').write('\n'.join(out) + '\n'); print('\n'.join(out))
     if bad: print('\nREVIEW the checks above before publishing.')
 
@@ -721,7 +750,7 @@ SETUP = {   # kit file -> dir under ROOT (copied; existing cache files are never
     'expdb': ['scripts/build_exp_db.py'],
     'ifrs': ['scripts/build_ifrs_fn.py'],
     'aud': ['scripts/build_aud_db.py'],
-    'drv': ['scripts/drv/build_drv.py', 'scripts/drv/gen.py'],
+    'drv': ['scripts/drv/build_drv.py', 'scripts/drv/gen.py', 'scripts/drv/build_ccm.py'],
     'zak': ['scripts/zak/build_zakat.py', 'scripts/zak/exp_class.json', 'scripts/zak/lines.json'],
     'dmv': ['scripts/dmv/build_cfd.py', 'scripts/dmv/build_dm.py', 'scripts/dmv/parse.py', 'scripts/dmv/noncash.py', 'scripts/dmv/bsline.py'],
     'norm': ['scripts/norm/build_norm.py', 'norm/apply_ui.py', 'norm/xlsx_to_json.py'],
@@ -764,6 +793,7 @@ if __name__ == '__main__':
     opt = lambda k: a[a.index(k) + 1] if k in a else None
     if not a: print(__doc__)
     elif a[0] == 'plan': plan(dt.date.fromisoformat(opt('--asof')) if opt('--asof') else dt.date.today(), '--weekly' in a, opt('--jobs').split(',') if opt('--jobs') else None)
+    elif a[0] == 'ingest_all': ingest_all(a[1], {'file': opt('--file'), 'marker': opt('--marker')})
     elif a[0] == 'ingest': ingest(a[1], a[2], {'file': opt('--file'), 'marker': opt('--marker'), 'append': '--append' in a})
     elif a[0] == 'status': status()
     elif a[0] == 'build': build()
