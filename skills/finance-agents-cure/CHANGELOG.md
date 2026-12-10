@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 — 2026-12-11
+- New spec `specs/002-refresh-guardian/spec.md`: Refresh Guardian agent (10th role, independent, reports to finance-manager) — per-screen coverage report after every Desk refresh (SCREENS.md, creation/modification-date deltas, waiting-on-posting vs stale vs failed), findings re-check states, publish gate on `refresh.py check` + render test. Spec only — not built yet (phase 1 target 31 Dec 2026).
+- Product pack (stakeholder update, roadmap, research synthesis) kept outside the kit in `AI Reporting HUB\Product\` because it holds company figures.
+
 ## 1.3.0 — 2026-11-21
 - Modeling Desk tab «الإدارة المالية · AI Agents» (new sidebar group): overview KPIs, close blockers, staff status with model used, 68 findings with filters and evidence (copy voucher no.), management summary, internal audit, run log, embedded 3D office. Built by `scripts/build_desk_fin.py` from `Finance-Dept/runs/`, published as `fin-dept.js` + `fin-office.html` beside the Desk page; index.html only gains one include (`scripts/desk_fin_include.py`).
 - Demo: `scripts/build_desk_fin_demo.py` (CFO-Cure demo kit v180 rules + supplier-name masking + leak check); Demo Desk now carries the tab.
