@@ -228,7 +228,19 @@ def result_text(args):
         t = open(args['file'], encoding='utf-8').read()
     else:
         t = transcript_find(args['marker'])
-    return json.loads(t)['result']
+    r = json.loads(t)['result']
+    if r.lstrip().startswith('['):      # response_format=json -> rebuild the markdown-table shape the parsers expect
+        try:
+            rows = json.loads(r)
+            if rows and isinstance(rows, list):
+                cols = list(rows[0].keys()); bd = '+' + '-' * 10 + '+'
+                def fmt(v):
+                    if isinstance(v, str) and re.match(r'^-?\d+\.0$', v): return v[:-2] if False else v
+                    return '' if v is None else str(v)
+                L = [bd, '| ' + ' | '.join(cols) + ' |', bd] + ['| ' + ' | '.join(fmt(x.get(c)) for c in cols) + ' |' for x in rows] + [bd]
+                return '\n'.join(L)
+        except ValueError: pass
+    return r
 
 def parse_text(t):   # packed rows: | bkt | n | r | _branch |  (r = rows joined by ~, fields by |)
     out = []
@@ -469,7 +481,13 @@ def build():
     out.append('- ext: ' + run('python3 build_ext_gl.py', 'gl'))
     out.append('- cfa: ' + run('python3 build_cfa_gl.py', 'gl'))
     out.append('- dept/cc: ' + run(f'DEPT_ASOF={asof} python3 build_dept_cc.py', 'gl'))
-    out.append('- ccm: ' + run(f'python3 build_ccm.py {HTML}', 'drv'))
+    if os.path.exists(os.path.join(ROOT, 'drv', 'build_ccm.py')):
+        out.append('- ccm: ' + run(f'python3 build_ccm.py {HTML}', 'drv'))
+    else:      # builder not in this kit: carry the published DATA.ccm forward unchanged and say so in the report
+        for l in open(HTML, encoding='utf-8'):
+            if l.startswith('DATA.ccm = '):
+                open(os.path.join(ROOT, 'drv', 'ccm.json'), 'w', encoding='utf-8').write(l[len('DATA.ccm = '):].rstrip().rstrip(';')); break
+        out.append('- ccm: build_ccm.py missing -> DATA.ccm carried forward unchanged (NOT refreshed)')
     out.append('- anom: ' + run('python3 build_anom_db.py', 'anomdb'))
     out.append('- exp: ' + run('python3 build_exp_db.py', 'expdb'))
     ad = (dt.date.fromisoformat(asof) - dt.timedelta(days=1)).isoformat()   # figures are complete through the day before the run
@@ -615,7 +633,7 @@ def build():
         h = patch(h, 'cn', CN); out.append('- cn: customer credit notes replaced (' + str(len(CN['rows'])) + ' notes)')
     if 'lease_chk' in st and len(st['lease_chk']) == 4 and re.search(r'^DATA\.lease = ', h, flags=re.M):
         LC = [l.split(';') for l in st['lease_chk']['01']]; LD = json.loads(re.search(r'^DATA\.lease = (.*);$', h, flags=re.M).group(1)); today = str(dt.date.today())
-        g = lambda k: [r for r in LC if r[0] == k]
+        g = lambda k: [r for r in LC if r[0] == k and len(r) > 1 and r[1] != '']
         def setrc(fid, s, en, ar):
             for f in LD['findings']:
                 if f['id'] == fid:
@@ -642,7 +660,7 @@ def build():
         if LD.get('je'):   # correcting entries J01-J12 / E1-E5 (basis 30/09/2026 in DATA.lease.je): record live ledger figures and which entries are already done
             Q = LD['je']; live = {'d': today}
             for k, key, sg in (('L1252', 'a1252000', 1), ('L4300003', 'a4300003', -1), ('L3230000', 'a3230000', 1), ('O2123', 'o2123', 1)):
-                if g(k): live[key] = round(sg * float(g(k)[0][1]), 2)
+                live[key] = round(sg * float(g(k)[0][1]), 2) if g(k) else 0.0     # no rows = nothing booked
             if g('LEG'): live['a2123001_P'] = round(float(g('LEG')[0][1]), 2)
             if g('S0290'): live['s0290'] = round(-float(g('S0290')[0][1]), 2)
             jv = {r[1]: r[2] for r in g('JVST')}; Q['live'] = live
@@ -743,6 +761,14 @@ def build():
     open(os.path.join(rid, 'build.md'), 'w').write('\n'.join(out) + '\n'); print('\n'.join(out))
     if bad: print('\nREVIEW the checks above before publishing.')
 
+REQUIRED = ['scripts/drv/build_ccm.py', 'scripts/drv/build_dxg.py', 'scripts/unalloc/build_unalloc.py', 'scripts/unalloc/apply_unalloc.py', 'scripts/fa/build_fa.py', 'scripts/cf13/build_cf13.py', 'scripts/arstm/roll_arstm.py', 'scripts/arstm/roll_arrstl.py', 'scripts/arstm/tie_ar.py', 'scripts/arstm/merge_arrmail.py', 'scripts/arx/arx_live.py', 'scripts/nphinv/add_pdfs.py', 'scripts/nph/roll_nph.py', 'scripts/sup/roll_sup.py', 'scripts/ujv/roll_ujv.py', 'scripts/lease_add_finding.py', 'scripts/render_test.py', 'scripts/cash/build_cash.py', 'scripts/demo/run.py', 'scripts/demo/anon.py', 'scripts/cash/build_rec.py', 'sql/cash_pull.sql', 'sql/rec_pull.sql', 'refresh/SCREENS.md', 'scripts/cf13/cf_rules.py', 'sql/fa_pull.sql', 'sql/cf13_pull.sql', 'sql/ccm_pull.sql',
+            'scripts/norm/build_norm.py', 'scripts/bd/build_bd.py', 'scripts/pack_for_publish.py', 'refresh/refresh.py', 'refresh/coverage.json']
+def screens():
+    print(open(os.path.join(KIT, 'SCREENS.md'), encoding='utf-8').read())
+
+def check():
+    base = os.path.dirname(KIT); miss = [f for f in REQUIRED if not os.path.exists(os.path.join(base, f))]
+    print('kit check:', 'OK - all %d required builders present' % len(REQUIRED) if not miss else 'MISSING ' + ', '.join(miss)); return 1 if miss else 0
 CACHE_DIRS = ['gl', 'drv', 'anomdb', 'expdb', 'aud', 'zak', 'ifrs', 'dmv', 'norm', 'arx', 'nph']
 SETUP = {   # kit file -> dir under ROOT (copied; existing cache files are never overwritten)
     'gl': ['scripts/pk.py', 'scripts/parse.py', 'scripts/unpack.py', 'scripts/lastres.py', 'scripts/build_ext_gl.py', 'scripts/build_cfa_gl.py', 'scripts/build_dept_cc.py'],
@@ -783,7 +809,10 @@ def pack():
     if os.path.isdir(os.path.join(ROOT, 'kit', 'refresh', 'runs')): items.append('kit/refresh/runs')     # staged results of the runs
     subprocess.check_call(['tar', 'czf', f, '-C', ROOT] + items)
     print(f, round(os.path.getsize(f) / 1e6, 1), 'MB;', 'dirs:', ' '.join(items))
-    print('NEXT: SendUserFile this file, then device_commit_files it to CFO-Cure-Kit\\cache\\cfo_cache_latest.tgz (force)')
+    kf = os.path.join(out, 'cfo_kit_' + dt.date.today().strftime('%Y%m%d') + '.tgz'); kit = os.path.dirname(KIT)
+    subprocess.check_call(['tar', 'czf', kf, '--exclude=refresh/runs', '--exclude=cache', '--exclude=__pycache__', '-C', os.path.dirname(kit), os.path.basename(kit)])
+    print(kf, round(os.path.getsize(kf) / 1e6, 1), 'MB (the kit itself: scripts, sql, refresh, templates - builders must never live only in a container)')
+    print('NEXT: SendUserFile both files, then device_commit_files: cache -> CFO-Cure-Kit\\cache\\cfo_cache_latest.tgz (force); kit -> CFO-Cure-Kit\\cache\\cfo_kit_latest.tgz (force) and unpack it over CFO-Cure-Kit with device_bash')
 
 def restore(tgz):
     subprocess.check_call(['tar', 'xzf', tgz, '--keep-directory-symlink', '-C', ROOT]); print('restored', tgz, 'into', ROOT)
@@ -800,4 +829,6 @@ if __name__ == '__main__':
     elif a[0] == 'setup': setup()
     elif a[0] == 'pack': pack()
     elif a[0] == 'restore': restore(a[1])
+    elif a[0] == 'check': sys.exit(check())
+    elif a[0] == 'screens': screens()
     else: print(__doc__)

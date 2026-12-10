@@ -27,7 +27,7 @@ def main():
     vals = {
         'P': cfg['cure']['schema_prefix'], 'ASOF': a.asof, 'SAUDI': str(cfg['saudi_nationality_code']),
         'FROM_YM': f"{fy}{fm:02d}", 'FROM_YM_DASH': f"{fy}-{fm:02d}", 'FROM_DATE': f"{fy}-{fm:02d}-01",
-        'LASTY': str(ly), 'LASTM': str(lm),
+        'LASTY': str(ly), 'LASTM': str(lm), 'YEAR': str(asof.year), 'A': '1', 'B': '200',
         'D30': (asof + dt.timedelta(days=30)).isoformat(), 'D90': (asof + dt.timedelta(days=90)).isoformat(), 'D180': (asof + dt.timedelta(days=180)).isoformat(),
         'ACC_EOSB': cfg['accounts']['eosb'], 'ACC_LEAVE': cfg['accounts']['leave'], 'ACC_PAY': cfg['accounts']['payables'],
         'ID_RES': ','.join("'" + x + "'" for x in cfg['id_types_residence']), 'ID_PASS': "'" + cfg['id_type_passport'] + "'",

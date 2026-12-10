@@ -14,7 +14,9 @@ rows = []
 for br in BR:
     p = os.path.join(RID, 'staged', f'norm_{br}.json')
     if not os.path.exists(p): sys.exit(f'norm_{br} not staged')
-    for r in json.load(open(p))[1:]:
+    for r in json.load(open(p)):
+        try: float(r[6])
+        except (ValueError, IndexError, TypeError): continue   # header row
         rows.append(dict(br=BR[br], v=r[0], d=r[1], ym=r[2], cc=r[3], f=r[4], a=r[5], amt=float(r[6]), bc=(r[8] if len(r) > 8 else r[3])))
 # month key in the payloads: 'YYYY-MM'
 mk = lambda ym: '20' + ym[:2] + '-' + ym[2:]

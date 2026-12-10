@@ -15,15 +15,7 @@ Rendering (AlFaihaa_Modeling_Desk.html ~L3637-4000):
 import base64, gzip, json, re
 
 # payer / customer-group names not (or badly) covered by anon.names — keyed by original string
-_GRN = {
-    "تكافل الراجحي للتامين": "تكافل كاي للتامين",
-    "الاثير للخدمات الصحيه": "نوفا للخدمات الصحيه",
-    "سهام لادارة الرعايه الصحيه": "كوازار لادارة الرعايه الصحيه",
-    "بي ام كير السعوديه": "بلسار كير السعوديه",
-    "لا بأس الصحه للتامين": "نيبولا الصحه للتامين",
-    "ميدجلف للتامين": "جاما للتامين",
-    "شركة بوبا العربية للتأمين التعاوني": "شركة ألفا للتأمين التعاوني",
-}
+_GRN = {}   # insurer / payer names stay real in the demo (Hany, 14 Nov 2026)
 
 # doctor-table entries that are departments / placeholders, not people
 _NON_PERSON = re.compile(r'^(Doctor\b|Home Care$|Vaccination Department$|Health Certifications$|Laser Department$)', re.I)

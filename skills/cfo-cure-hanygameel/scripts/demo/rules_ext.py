@@ -51,14 +51,7 @@ def transform(d, A):
     c = d['comps']
     for k in _COMPS_MONEY:
         c[k] = S(c[k])
-    for p in c['peers']:
-        for pre, lab in _PEER:
-            if p['name'].startswith(pre):
-                p['name'] = lab
-                break
-        else:
-            raise ValueError('unmapped comps peer: ' + p['name'])
-        p['note'] = A.names(_USD_B.sub(lambda m: '$%gB' % S(float(m.group(1))), p['note']))
+    # competitors keep their real names, notes and figures (Hany, 14 Nov 2026)
     c['source'] = A.names(c['source'])
     d['source'] = A.names(d['source'])
     return d

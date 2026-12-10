@@ -1,0 +1,68 @@
+L|2025-10|03|Reception|420|2
+L|2025-10|04|Laboratory Technician|423|1
+L|2025-10|04|X-ray technician|423|2
+L|2025-10|04|midwife|423|1
+L|2025-11|00|Administrative|420|2
+L|2025-11|00|treasurer|421|1
+L|2025-11|01|Customer Service Coordinator|420|1
+L|2025-11|01|midwife|423|2
+L|2025-11|02|Nurse|421|1
+L|2025-11|02|midwife|423|1
+L|2025-11|03|midwife|423|2
+L|2025-12|00|Administrative|420|1
+L|2025-12|00|Worker|2619|1
+L|2025-12|02|Reception|420|1
+L|2025-12|03|Laboratory Specialist|421|1
+L|2025-12|03|Medical Insurance Secretary|423|1
+L|2025-12|03|Nurse|421|1
+L|2025-12|03|Nurse|423|2
+L|2025-12|03|Reception|420|3
+L|2025-12|03|Sterilization technician|422|1
+L|2025-12|04|Reception|420|1
+L|2025-12|04|midwife|423|2
+L|2026-01|01|Reception|420|1
+L|2026-01|02|Reception|420|2
+L|2026-02|00|Administrative|420|5
+L|2026-02|00|Data entry clerk|420|1
+L|2026-02|01|Data entry clerk|420|1
+L|2026-02|01|Private Duty Nurse|423|1
+L|2026-02|01|Secretariat|423|1
+L|2026-02|02|Nurse|423|1
+L|2026-02|04|Administrative Doctor|421|1
+L|2026-02|04|Nurse|423|1
+L|2026-03|00|Administrative|420|8
+L|2026-03|00|Reception|420|1
+L|2026-03|03|Reception|420|3
+L|2026-04|00|Administrative|420|1
+L|2026-04|01|Reception|420|1
+L|2026-05|02|Secretariat|423|1
+L|2026-06|02|Opthalmology|421|1
+L|2026-07|00|Administrative|420|1
+L|2026-07|01|Orthopedic|421|1
+L|2026-07|01|Reception|420|1
+L|2026-07|01|Specialist Internist|421|1
+L|2026-07|02|Laboratory Technician|423|1
+L|2026-07|02|Reception|420|1
+L|2026-07|02|Specialist Internist|421|1
+L|2026-07|03|Child Specialist|421|1
+L|2026-07|03|Reception|420|1
+L|2026-08|00|Administrative|420|1
+L|2026-08|00|Reception|420|1
+L|2026-08|01|Private Duty Nurse|423|1
+L|2026-08|01|midwife|423|1
+L|2026-08|02|Obstetrics and Gynaecology|421|1
+L|2026-08|02|Reception|420|1
+L|2026-08|03|Reception|420|1
+L|2026-08|04|Skin Specialist|421|1
+L|2026-09|00|Administrative|420|5
+L|2026-09|00|MARKETING|420|1
+L|2026-09|01|Nurse|423|1
+L|2026-09|01|Reception|420|1
+L|2026-10|00|Administrative|420|1
+L|2026-10|01|Nurse|423|1
+L|2026-10|01|Reception|420|1
+L|2026-10|02|Laboratory Specialist|422|1
+L|2026-11|03|Skin Specialist|421|1
+L|2026-11|03|midwife|423|1
+L|2026-11|04|Laboratory Technician|423|1
+L|2026-11|04|Obstetrics and Gynaecology|421|1

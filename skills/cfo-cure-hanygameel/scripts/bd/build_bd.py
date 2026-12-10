@@ -98,7 +98,7 @@ opn = {}; brmap = {'01': 'Riyadh', '02': 'BUR1', '03': 'BUR2', '04': 'Rafha'}
 for br in ('01', '02', '03', '04'):
     p_ = os.path.join(RID, 'staged', f'bd_open_{br}.json')
     if not os.path.exists(p_): continue
-    for r in json.load(open(p_))[1:]:
+    for r in json.load(open(p_)):
         ym, cc, n_, rv, ex = r[0], r[1], float(r[2]), float(r[3]), float(r[4])
         k = f'20{ym[:2]}-{ym[2:]}'
         if k not in M or cc not in CCS: continue

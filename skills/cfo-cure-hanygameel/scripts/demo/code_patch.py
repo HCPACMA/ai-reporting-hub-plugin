@@ -37,3 +37,31 @@ import sys; sys.path.insert(0, '/home/claude/work/demo')
 from anon import A
 PATCHES.append(("'7000911508'", "'" + A.digits('7000911508') + "'"))
 PATCHES.append(('  window.__arExportBar(sec);', '  /* AR workbook export disabled in the demo */'))
+
+# ---- v83 additions: new VAT / ZATCA / supplier tabs (hard-coded real figures and thresholds)
+import re as _re
+_SRC = open('/home/claude/work/AlFaihaa_Modeling_Desk.html', encoding='utf-8').read().split('\n')
+def _scale_line(marker, pat=r'-?\d{1,3}(?:,\d{3})*\.\d{2}|\d{1,3}(?:,\d{3})+\b', skip=('0.15',)):
+    for l in _SRC:
+        if marker in l and len(l) < 20000:
+            def f(m):
+                t = m.group(0)
+                if t in skip: return t
+                v = float(t.replace(',', '')) * 6.25
+                return ('{:,.2f}'.format(v) if '.' in t else '{:,.0f}'.format(v))
+            new = _re.sub(pat, f, l)
+            if new != l: PATCHES.append((l, new))
+            return
+    raise SystemExit('marker not found: ' + marker)
+for _m in ['Colours: red = difference above 500, amber', "Individual credit memos (CN rows) are not part", 'import invoices (IM_SLS)', 'pays the May 2026 invoices of']:
+    pass
+_scale_line('<p class="card-sub" style="margin-top:12px">Colours: red')
+_scale_line("[{v:'Individual credit memos (CN rows) are not part")
+_scale_line('import invoices (IM_SLS)')
+_scale_line('pays the May 2026 invoices of')
+PATCHES += [
+ ("const cls = v => Math.abs(v) > 500 ? 'bad' : Math.abs(v) > 50 ? 'warn' : '';", "const cls = v => Math.abs(v) > 3125 ? 'bad' : Math.abs(v) > 312.5 ? 'warn' : '';"),
+ ("const dcl = v => Math.abs(v) > 500 ? 6 : Math.abs(v) > 50 ? 7 : 8;", "const dcl = v => Math.abs(v) > 3125 ? 6 : Math.abs(v) > 312.5 ? 7 : 8;"),
+ ("red = difference above 500, amber = above 50, green = within 50", "red = difference above 3,125, amber = above 312.50, green = within 312.50"),
+ ("Colours: red = difference above 500, amber = above 50", "Colours: red = difference above 3,125, amber = above 312.50"),
+]
