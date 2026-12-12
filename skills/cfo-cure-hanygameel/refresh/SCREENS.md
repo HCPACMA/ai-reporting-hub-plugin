@@ -19,6 +19,11 @@ after each step keep the inputs in kit/sql and re-pack the kit (refresh.py pack)
    settlement folders: files newer than asof in Y:\مخالصات الشركات من 2021 and R:\...\مخالصات شركات التامين بعدد التوقيع.
 5. AR Audit: PC folder _arx_review: delta_<date>.py + merge -> scan_files.ps1 -> ocr.py 4 / ocr2.py -> match.py (Windows PowerShell);
    dump res_min.json, stage, scripts/arx/arx_live.py.
+   THEN the Attachment review table (published file ar-attach-review.js, the 'Entered / Modified / Attachment / Findings' list) — it is NOT in the Desk html:
+   stage arx_results.json + arx_multiline.json + arx_reversals.json, pull CM_VOUCHER_MASTER BR_-26/% (v, status, NET_AMOUNT, creation) ->
+   scripts/arx/build_at.py <current ar-attach-review.js> <arx_results.json> <cure_br.json> <asof> <out.js> <arx_multiline.json> <arx_reversals.json>
+   (gate: warn [] and no cancelled voucher in rows), publish with files {"ar-attach-review.js": out.js}, copy it beside the Desk in Financial\.
+   (12 Dec 2026: it was built once on 30 Nov and still showed BR2-26/00046, cancelled in Cure.) The other ar-*.js files are settlement-letter reviews: rebuild only when a new letter arrives.
 6. Lease: findings re-check (refresh build) + scripts/lease_add_finding.py for new findings; lease folder files newer than asof.
 7. NPHIES: Gmail 'NPHIES Fees Invoice' PDFs -> scripts/nphinv/add_pdfs.py; booking check S0471; Rafha notices
    (HS_NPHIES_PAYMENT_RECONCLATION since range end) -> scripts/nph/roll_nph.py (new notices -> full build_nph.py).
