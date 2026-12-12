@@ -28,7 +28,7 @@ old = {r['v']: r for r in d['live']['rows']}
 d['live'] = {'asOf': asof, 'from_': d['live'].get('from_', '2026-01-01'), 'rows': rows,
              'summary': {'n': len(rows), 'open': sum(1 for r in rows if r['st'] == 'O'), 'flagged': sum(1 for r in rows if r['sev'] >= 2), 'amt': round(sum(r['amt'] for r in rows))}}
 d['asOf'] = asof
-GM = {'100014','100016','100017','100019','100183','100140','100160','100177','100189'}     # GlobeMed accounts (match.py GROUP)
+GM = {'100014','100016','100017','100019','100140','100160','100177','100189'}     # GlobeMed accounts (match.py GROUP)
 up = [{'br': r['br'], 'sub': r['sub'], 'ins': r['cust'], 'm': r['pv'], 'rep': r['v'], 'held': 'Open (O) — under audit', 'amt': r['amt']} for r in rows if r['st'] == 'O' and r['sub'] in GM]
 d['unposted'] = {'asOf': asof, 'mode': 'live', 'rows': up, 'total': round(sum(x['amt'] for x in up), 2)}
 S = S[:m.end()] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + S[e:]
