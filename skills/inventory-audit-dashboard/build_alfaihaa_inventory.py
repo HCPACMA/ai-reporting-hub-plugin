@@ -182,7 +182,8 @@ for r in clean_rows:
     store_activity[(org, store)] += 1
     key = (org, store, pcode)
 
-    if cost is not None and dt is not None:
+    # 2026-12-14: a negative unit cost is an ERP error (e.g. 0170859 -206.02 on 6 Dec) -- never use it as the valuation cost
+    if cost is not None and cost >= 0 and dt is not None:
         prev = last_cost.get(key)
         if prev is None or dt > prev[0]:
             last_cost[key] = (dt, cost)

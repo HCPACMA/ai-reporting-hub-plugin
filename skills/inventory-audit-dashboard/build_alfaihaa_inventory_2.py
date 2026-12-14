@@ -95,9 +95,15 @@ total_sku_all = sum(r["sku_count"] for r in valuation_by_store)
 # ---------------------------------------------------------------------------
 # 2. OVERSTOCK -- real days-of-cover, 6-month trailing consumption
 # ---------------------------------------------------------------------------
+# New-item rule (Hany, 21 Oct 2026): an item needs >= 3 months of history before it can be called overstock or slow-moving.
+# NEW_ITEMS = products whose FIRST transaction in the ERP (any year) is within 90 days of the as-of date (pulled live, new_items_live.json).
+import json as _json, os as _os
+_nf = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "new_items_live.json")
+NEW_ITEMS = set(_json.load(open(_nf))) if _os.path.exists(_nf) else set()
 overstock = []
 overstock_window_start = as_of - timedelta(days=180)
 for b in balances:
+    if b["product"] in NEW_ITEMS: continue
     key = (b["org"], b["store"], b["product"])
     # Outbound movement = dispense (DS) + send-transfer (TS). Riyadh Main Store is the central
     # purchasing/storage hub for all 4 branches -- stock physically there leaves both via DS
@@ -143,6 +149,7 @@ raw_erp_overstock_value = round(sum((b["on_hand_cost"] or 0) for b in raw_erp_ov
 slow_moving = []
 cutoff = as_of - timedelta(days=90)
 for b in balances:
+    if b["product"] in NEW_ITEMS: continue
     key = (b["org"], b["store"], b["product"])
     # Same DS+TS outbound definition as Overstock above: a branch that transferred stock out to
     # another branch has moved it, even if it was never locally dispensed -- most relevant at
@@ -520,7 +527,7 @@ audit = {
     "meta": {
         "generated_at": datetime.utcnow().isoformat()+"Z",
         "entity": "Al Faihaa Group",
-        "source": "Cure+ (read-only) -- EXSYS Inventory Module, live-pulled 2026-10-06",
+        "source": "Cure+ (read-only) -- EXSYS Inventory Module, live-pulled 2026-10-20",
         "as_of": as_of.isoformat(),
         "branches_covered": sorted(set(b["org"] for b in balances)),
         "branch_names": BRANCH_NAMES,
@@ -563,6 +570,8 @@ audit = {
         "raw_erp_overstock_sku_count_config_artifact": len(raw_erp_overstock),
         "slow_moving_value": slow_moving_value,
         "slow_moving_sku_count": len(slow_moving),
+        "new_items_excluded": sorted(NEW_ITEMS),
+        "new_items_excluded_value": round(sum((b["on_hand_cost"] or 0) for b in balances if b["product"] in NEW_ITEMS), 2),
         "expiry_risk_sku_count": len(expiry_risk),
         "expiry_risk_value": near_expiry_value_total,
         "past_expiry_on_hand_count": len(past_expiry),

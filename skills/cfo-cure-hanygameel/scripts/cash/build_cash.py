@@ -20,7 +20,9 @@ for f in ('q_shift.json', 'q_inv.json', 'q_gl.json'):
     for x in L(f):
         for k, v in x.items():
             if k not in ('d', 'pad', '_branch', 'nr'): N[(BR[x['_branch']], x['d'])][k] = float(v or 0)
-dep = json.load(open(f'{D}/q_dep.json')); have = {x[2] for x in d['dep']}
+dep = json.load(open(f'{D}/q_dep.json'))
+if isinstance(dep, dict): dep = [[BR[x['_branch']], x['d'], x['v'], round(float(x['a']), 2), (x['ds'] or '').strip(), x['st']] for x in json.loads(dep['result'])]   # raw query result accepted (14 Dec 2026)
+have = {x[2] for x in d['dep']}
 d['dep'] += [x for x in dep if x[2] not in have]; d['dep'].sort(key=lambda x: (x[1], x[0], x[2]))
 DEP = collections.defaultdict(float)
 for x in d['dep']: DEP[(x[0], x[1])] += x[3]

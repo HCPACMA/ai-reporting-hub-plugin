@@ -346,12 +346,18 @@ def build(ex, cfg, pb, notes=None, labels_ar=None, gosi=None, prepay=None, nursi
     try:
         import glob as _g
         _ot = sorted(_g.glob(os.path.join(KIT, 'data', 'overtime.*.json')))
-        if _ot and review: D['otr'] = json.load(open(_ot[-1], encoding='utf8'))
+        if _ot and review:
+            D['otrs'] = [json.load(open(f, encoding='utf8')) for f in _ot]   # one saved review per month (monthly archive)
+            D['otr'] = ([x for x in D['otrs'] if x.get('month') == '2026-10'] or D['otrs'])[-1]   # October stays the reference for items-screen -6 comparisons
     except Exception as _e: print('overtime review not attached:', _e)
     try:
         _of = sorted(_g.glob(os.path.join(KIT, 'data', 'overtime_feas.*.json')))
         if _of: D['otf'] = json.load(open(_of[-1], encoding='utf8'))
     except Exception as _e: print('overtime feasibility not attached:', _e)
+    try:
+        _ag = os.path.join(KIT, 'data', 'hr_agents.json')
+        if os.path.exists(_ag): D['agents'] = json.load(open(_ag, encoding='utf8'))
+    except Exception as _e: print('agents team not attached:', _e)
     try:
         _ps = os.path.join(KIT, 'data', 'payroll_stmt.json')
         if os.path.exists(_ps): D['pstmt'] = json.load(open(_ps, encoding='utf8'))
@@ -365,7 +371,17 @@ def render(D, template):
     """The page reads everything from the JSON block, so rendering is one substitution."""
     blob = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     assert '/*DATA_JSON*/' in template
-    return template.replace('/*DATA_JSON*/', blob)
+    office = ''
+    if D.get('agents') and '/*OFFICE_SRC*/' in template:
+        try:
+            sys.path.insert(0, HERE)
+            from make_hr_office import build_office
+            ohtml = build_office(KIT)
+            os.makedirs(os.path.join(KIT, 'out'), exist_ok=True)
+            open(os.path.join(KIT, 'out', 'HR_AI_Office_3D.html'), 'w', encoding='utf8').write(ohtml)
+            office = ohtml.replace('</script', '@@/script')   # kept inside a text/plain script; the page restores it before use
+        except Exception as _e: print('3D office not attached:', _e)
+    return template.replace('/*OFFICE_SRC*/', office).replace('/*DATA_JSON*/', blob)
 
 def gates(D):
     msgs, ok = [], True

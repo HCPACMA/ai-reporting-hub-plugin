@@ -311,6 +311,8 @@ def plan(asof, weekly, only=None):
 
 def ingest(job, br, args):
     rid = cur_run(); rows = parse(JOBS[job][2], result_text(args))
+    if job == 'gl_annual':   # 14 Dec 2026: an open voucher dated in the next year (JV1-27/00001, 1 Jan 2027) broke build_cfd -> keep years <= as-of year
+        ay = json.load(open(os.path.join(rid, 'plan.json')))['asof'][:4]; rows = [r for r in rows if str(r[0]).strip() <= ay]
     f = os.path.join(rid, 'staged', f'{job}_{br}.json')
     if args.get('append') and os.path.exists(f): rows = json.load(open(f)) + rows      # chunked pulls (date ranges) are added together
     json.dump(rows, open(f, 'w'), ensure_ascii=False)

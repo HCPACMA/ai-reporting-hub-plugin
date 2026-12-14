@@ -51,4 +51,4 @@
 ["CM","Riyadh","101/26000061",null,"O","2026-12-10",950,null,null,"2023","اصلاح وصيانة الات ومعدات (3120001 )"],
 ["CM","Riyadh","101/26000060",null,"O","2026-12-10",1131.5,null,null,"2023","اغراض ومهمات وزي للعمل (3300002 )"],
 ["CM","Riyadh","101/26000059",null,"C","2026-12-05",115,null,null,"2028","Stationary & Inks (3110000 )"]],
-"notes":{"101/26000598":"dup_invoice: same Amenkom invoice 3494 (Nov 2026) already posted as 101/26000597 / JV1-26/03429 (12,075.00); this open one is 12,076.15"}}
+"notes":{"101/26000598":"duplicate: same Amenkom invoice 3494 (Nov 2026) already posted as 101/26000597 / JV1-26/03429 (12,075.00); this open one is 12,076.15"}}

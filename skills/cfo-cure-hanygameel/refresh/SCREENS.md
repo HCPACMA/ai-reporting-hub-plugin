@@ -19,11 +19,7 @@ after each step keep the inputs in kit/sql and re-pack the kit (refresh.py pack)
    settlement folders: files newer than asof in Y:\مخالصات الشركات من 2021 and R:\...\مخالصات شركات التامين بعدد التوقيع.
 5. AR Audit: PC folder _arx_review: delta_<date>.py + merge -> scan_files.ps1 -> ocr.py 4 / ocr2.py -> match.py (Windows PowerShell);
    dump res_min.json, stage, scripts/arx/arx_live.py.
-   THEN the Attachment review table (published file ar-attach-review.js, the 'Entered / Modified / Attachment / Findings' list) — it is NOT in the Desk html:
-   stage arx_results.json + arx_multiline.json + arx_reversals.json, pull CM_VOUCHER_MASTER BR_-26/% (v, status, NET_AMOUNT, creation) ->
-   scripts/arx/build_at.py <current ar-attach-review.js> <arx_results.json> <cure_br.json> <asof> <out.js> <arx_multiline.json> <arx_reversals.json>
-   (gate: warn [] and no cancelled voucher in rows), publish with files {"ar-attach-review.js": out.js}, copy it beside the Desk in Financial\.
-   (12 Dec 2026: it was built once on 30 Nov and still showed BR2-26/00046, cancelled in Cure.) The other ar-*.js files are settlement-letter reviews: rebuild only when a new letter arrives.
+   THEN scripts/arx/build_at.py -> ar-attach-review.js (published file, not in the Desk html); publish with files; copy beside the Desk in Financial\. Gate: warn [] and no cancelled voucher.
 6. Lease: findings re-check (refresh build) + scripts/lease_add_finding.py for new findings; lease folder files newer than asof.
 7. NPHIES: Gmail 'NPHIES Fees Invoice' PDFs -> scripts/nphinv/add_pdfs.py; booking check S0471; Rafha notices
    (HS_NPHIES_PAYMENT_RECONCLATION since range end) -> scripts/nph/roll_nph.py (new notices -> full build_nph.py).
@@ -36,4 +32,11 @@ after each step keep the inputs in kit/sql and re-pack the kit (refresh.py pack)
 13. DEMO (every full refresh): copy scripts/demo to /home/claude/work/demo, `python3 run.py` (aborts if any DATA blob has no rules_<blob>.py -> write one: money x6.25, counts/ids kept, people -> A.person), leak scan (real names/amounts), pack_for_publish -> render_test -> publish to the Demo artifact https://claude.ai/artifact/2FBBQNi4KUYfnJn87EUbMW and save as Demo\\Demo_Modeling_Desk.html + Financial\\Demo\\Demo_Modeling_Desk.html (standalone: AI Finance tab inlined from demo/fin/).
 12. Publish, copy Desk to Financial folder, kit tgz to CFO-Cure-Kit\cache and unpack over CFO-Cure-Kit, project doc of the run.
 
-- peers (Competitive Analysis): scripts/peers/update_peers.py — quarterly after Tadawul results (StockAnalysis TTM); computed=true where EBITDA/net debt not refreshed.
+## Fast path (14 Dec 2026): run every pull on the PC, not through MCP calls
+`kit/scripts/run_plan_win.py` runs a plan's SQL files on Windows with the Cure MCP server's own ODBC code (C:\Cure_MCP\.venv python),
+4 at a time, writing `<job>_<br>.json` = {"result": <same text cure_run_query returns>} (plan item 'fmt': json for scripts that read JSON; branch 'ALL' supported).
+Steps: tar runs/<id>/plan.json + sql -> commit to CFO-Cure-Kit\runs -> PowerShell Start-Process (venv python run_plan_win.py <plan dir> <out dir>) ->
+tar res -> stage -> `refresh.py ingest <job> <br> --file`. 128 calls in ~70 s. Same for the own-step pulls (cash, rec, cf13, fa, sup, AR delta/tie, ujv, unalloc, nph).
+Template of the own-step pack: CFO-Cure-Kit\runs\p2_20261214 (26 SQL). dmv delta: runs\dmv20261214 (6 SQL from kit/sql/cashflow_direct_voucher_level.sql with VM_DATE >= 1 Jan of the open year) + dmv/merge_dec14.py.
+AR Audit chain on the PC: _arx_review\run_full_1214.ps1 (merge_<date>.py -> scan_files.ps1 -> ocr.py 4 -> ocr2.py -> match.py).
+Note: gl_annual ingest drops years after the as-of year (open JV1-27/00001 dated 1 Jan 2027 broke build_cfd on 14 Dec).

@@ -3,13 +3,13 @@
 Doctor 3013 (dialysis) is excluded everywhere. Oct is reused from data/overtime_feas.2026-10.json."""
 import json, os
 EX = {'3013', '3106'}  # 3013 dialysis; 3106 administrative
-MONTHS = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09']
+MONTHS = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-11']
 AR = {'الرياض': 'Riyadh', 'بريدة 1': 'BUR1', 'بريدة 2': 'BUR2', 'رفحاء': 'Rafha'}
 NIGHT = json.load(open('raw/otf_night_rev.json'))
 rates = json.load(open('raw/otf_rates.json'))
 oct_rates = {r['st']: r.get('rate') or 0 for r in json.load(open('data/overtime.2026-10.json'))['rows']}
 rates['2026-10'] = oct_rates
-order = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10']
+order = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']
 org = {}; sal = {}
 for ln in open('raw/hr24_doc_nurse.txt', encoding='utf8'):
     q = ln.strip().split('|')
@@ -102,10 +102,14 @@ for n in o['nurses']: n['m'] = '2026-10'; nurses.append(n)
 for D in docs.values():
     for E in D['entries']:
         if not E['rt']: E['rt'] = D['rate']
+for D in docs.values(): D['entries'].sort(key=lambda E: E['m'])
 out = {'month': 'YTD', 'months': order, 'discount': 35, 'doctors': sorted(docs.values(), key=lambda d: (d['br'], d['st'])), 'nurses': nurses,
        'missing': [],
        'note_en': 'Revenue = net of VAT, pharmacy excluded; cash = invoice types C+D, credit = R. Window = the time written in the overtime statement (overnight windows run past midnight). Doctor 3013 (dialysis: sessions run in working time and are not invoiced by the hour) and doctor 3106 (administrative role) are excluded. April to July were read from the scanned voucher attachments (doctor rows only); nurse overtime cost is not linked for those four months because the scans give no nurse windows.',
        'note_ar': 'الإيراد = الصافي بدون الضريبة وبدون الصيدلية؛ النقدي = فواتير C+D والآجل = R. النافذة = الوقت المكتوب في كشف الإضافي (النوافذ الليلية تمتد بعد منتصف الليل). تم استثناء الطبيبة 3013 (غسيل كلوي: يتم في وقت العمل ولا يُفوتَر بالساعة) والطبيب 3106 (عمل إداري). شهور أبريل إلى يوليو قُرئت من مرفقات القيود الممسوحة (صفوف الأطباء فقط)، وتكلفة تمريض الإضافي غير مربوطة فيها لأن المسح لا يحدد نوافذ التمريض.'}
+
+out['note_en']+=' November 2026 (paid with December salary): the statement has no time windows, so each doctor window was taken from October; Dr. 3131 (BUR1, 16 h, no known window) is cost only; nursing cost is not linked for November (nurse windows not in the statement).'
+out['note_ar']+=' نوفمبر 2026 (يُصرف مع راتب ديسمبر): كشف الإضافي لا يحمل أوقاتاً، فأُخذت نافذة كل طبيب من أكتوبر؛ د. 3131 (بريدة 1، 16 ساعة) بلا نافذة معروفة فتُحسب تكلفته فقط؛ تكلفة التمريض غير مربوطة لنوفمبر لغياب أوقاتهم.'
 json.dump(out, open('data/overtime_feas.ytd.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 print(stats, len(docs), 'doctors', sum(len(D['entries']) for D in docs.values()), 'entries')
 zero = [(D['st'], E['m']) for D in docs.values() for E in D['entries'] if not E['rt']]

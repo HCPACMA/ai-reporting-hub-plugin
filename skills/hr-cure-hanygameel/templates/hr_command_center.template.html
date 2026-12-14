@@ -216,6 +216,9 @@ td.rgcell{min-width:180px;width:30%}
 .cmp tr.clk{cursor:pointer}.cmp tr.clk:hover td{background:var(--surface2)}.cmp tr.drow>td{background:var(--surface2);padding:10px 14px}.cmp .car{display:inline-block;transition:transform .15s;margin-inline-end:6px;color:var(--muted)}.cmp tr.open .car{transform:rotate(90deg)}
 .cmp.inner{width:auto;min-width:420px;max-width:760px;margin:0}.cmp.inner td,.cmp.inner th{min-width:0!important}.cmp tr.docrow td:nth-child(3){min-width:90px}.cmp tr.docrow .fx{font-weight:400;font-size:11.5px;color:var(--muted);white-space:normal;max-width:230px}.cmp.inner th{position:static}.cmp tr.docrow td{font-weight:600}.cmp tr.sum td{font-weight:700;border-top:2px solid var(--line)}
 .cmp .cc{font:12px var(--font-mono);direction:ltr;text-align:start;white-space:nowrap;line-height:1.5}
+.cmp .otn{font:13px var(--font);white-space:normal;min-width:340px;max-width:560px;line-height:1.7;text-align:start}
+.cmp .otn div+div{margin-top:4px}
+[dir=rtl] .cmp .otn,.rtl .cmp .otn{direction:rtl}
 .cmp .cc .sub2{color:var(--muted);font-size:10.5px}
 .cmp .s-ok{color:var(--good)}.cmp .s-diff{color:var(--bad);font-weight:700}.cmp .s-pending{color:var(--warn)}.cmp .s-note,.cmp .s-info,.cmp .s-miss,.cmp .s-na{color:var(--muted)}
 .cmp .fx{font-size:12px;line-height:1.5;min-width:260px;max-width:420px}
@@ -237,6 +240,23 @@ td.rgcell{min-width:180px;width:30%}
   .note-item{grid-template-columns:1fr}
   .note-item .amt{text-align:start}
 }
+
+/* agents team + overtime group */
+.agt{display:grid;gap:10px;justify-items:center;margin:6px 0 4px}
+.agt-l{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.agt-v{width:2px;height:18px;background:var(--line)}
+.agt-i{font-size:11px;color:var(--muted);border-top:2px dashed var(--line);padding-top:2px;min-width:70px;text-align:center}
+.agn{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--accent));border-radius:10px;padding:8px 14px;cursor:pointer;min-width:150px;text-align:center}
+.agn:hover{background:var(--surface2)}.agn b{display:block;font-size:13.5px}.agn small{color:var(--muted);font-size:11px}
+.agc{border-top:4px solid var(--c,var(--accent))}
+.agc.flash{outline:2px solid var(--c,var(--accent))}
+.agc ul{margin:6px 0 0;padding-inline-start:18px}.agc li{margin-bottom:3px}
+.pill.nw{background:color-mix(in srgb,var(--accent3) 22%,transparent);color:var(--accent3);margin-inline-start:6px}
+.pill.md{background:var(--surface2);color:var(--muted);font-family:var(--font-mono)}
+.agchips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.agchips span{font-size:11.5px;background:var(--surface2);border-radius:99px;padding:2px 9px}
+.cmp td.agk{width:34px;text-align:center}.cmp tr.agdone td:not(.agk){color:var(--muted)}.cmp tr.agdone .agt-t{text-decoration:line-through}
+.cmp .lv-ok{color:var(--good)}.cmp .lv-warn{color:var(--warn)}.cmp .lv-bad{color:var(--bad)}.cmp .lv-none{color:var(--muted)}
+#ago-frame{width:100%;height:min(78vh,820px);min-height:420px;border:0;display:block;background:#0b1220}
 @media (prefers-reduced-motion:reduce){.hb .fi,.line,.col,.seg,.area,.side,.main{transition:none!important;scroll-behavior:auto}}
 </style>
 
@@ -483,7 +503,7 @@ td.rgcell{min-width:180px;width:30%}
   </div>
   <div class="note" data-u="it.note"></div>
 </section>
-<section class="panel" id="p-notes-otf">
+<section class="panel" id="p-overtime-feas">
   <h2 id="otf-h"></h2>
   <p class="lead" id="otf-lead"></p>
   <div class="grid kpis" id="kpi-otf"></div>
@@ -505,19 +525,62 @@ td.rgcell{min-width:180px;width:30%}
   <div class="note" id="otf-note"></div>
 </section>
 
-<section class="panel" id="p-notes-ot">
+<section class="panel" id="p-overtime-review">
   <h2 id="ot-h"></h2>
   <p class="lead" id="ot-lead"></p>
   <div class="grid kpis" id="kpi-ot"></div>
   <div class="card mt">
     <div class="nctl">
+      <label><span id="ot-fm"></span><select id="ot-mo"></select></label>
       <label><span id="ot-fs"></span><select id="ot-st"></select></label>
       <label><span id="ot-fq"></span><input type="search" id="ot-q"></label>
+      <button class="btn sm" id="ot-xl" type="button" data-ui="xl.btn"></button>
     </div>
     <div class="scroll v"><table class="cmp" id="t-ot"></table></div>
     <div class="note" id="ot-count"></div>
   </div>
 </section>
+<section class="panel" id="p-overtime-summary">
+  <h2 id="ovs-h"></h2>
+  <p class="lead" id="ovs-lead"></p>
+  <div class="grid kpis" id="kpi-ovs"></div>
+  <div class="card mt">
+    <div class="nctl"><button class="btn sm" id="ovs-xl" type="button" data-ui="xl.btn"></button></div>
+    <div class="scroll v"><table class="cmp" id="t-ovs"></table></div>
+    <div class="note" id="ovs-note"></div>
+  </div>
+</section>
+<section class="panel" id="p-agents-office">
+  <h2 id="ago-h"></h2>
+  <p class="lead" id="ago-lead"></p>
+  <div class="card" style="padding:0;overflow:hidden"><iframe id="ago-frame" title="HR AI office" allow="fullscreen"></iframe></div>
+  <div class="note" id="ago-note"></div>
+</section>
+<section class="panel" id="p-agents-org">
+  <h2 id="ago2-h"></h2>
+  <p class="lead" id="ago2-lead"></p>
+  <div class="grid kpis" id="kpi-ago"></div>
+  <div class="card"><div class="agt" id="ag-tree"></div></div>
+  <div class="grid g2 mt" id="ag-cards"></div>
+  <div class="note" id="ag-policy"></div>
+</section>
+<section class="panel" id="p-agents-tasks">
+  <h2 id="agt-h"></h2>
+  <p class="lead" id="agt-lead"></p>
+  <div class="grid kpis" id="kpi-agt"></div>
+  <div class="card mt">
+    <div class="nctl">
+      <label><span id="agt-fp"></span><select id="agt-per"></select></label>
+      <label><span id="agt-fa"></span><select id="agt-ag"></select></label>
+      <label><span id="agt-fv"></span><select id="agt-vw"></select></label>
+      <button class="btn sm" id="agt-xl" type="button" data-ui="xl.btn"></button>
+      <button class="btn sm" id="agt-rs" type="button"></button>
+    </div>
+    <div id="agt-tabs"></div>
+  </div>
+  <div class="note" id="agt-note"></div>
+</section>
+
 <section class="panel" id="p-notes-future">
   <h2 data-u="nf.h"></h2>
   <p class="lead" data-u="nf.lead"></p>
@@ -759,6 +822,7 @@ td.rgcell{min-width:180px;width:30%}
 </div>
 </div>
 <script id="hr-data" type="application/json">/*DATA_JSON*/</script>
+<script id="hr-office-src" type="text/plain">/*OFFICE_SRC*/</script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
@@ -917,7 +981,7 @@ d('tv.note','The report is dated {d}. Saudis are not in it because it lists resi
 d('lang.label','Language','اللغة');
 d('hdr.sub','{company} · live extract from Cure payroll and HR ({scope})','{company} · استخراج مباشر من رواتب وموارد Cure ({scope})');
 d('hdr.stamp','Data as of {asof} · active = contract status A and current','البيانات حتى {asof} · على رأس العمل = عقد بحالة A وحالي');
-d('nav.overview','Overview','نظرة عامة');
+d('nav.overview','Overview','نظرة عامة');d('nav.ag','AI agents team','فريق الوكلاء');d('nav.ag.office','3D office','المكتب 3D');d('nav.ag.org','Roles and job descriptions','الهيكل والوصف الوظيفي');d('nav.ag.tasks','Payroll prep and month close','تجهيز الرواتب والإقفال الشهري');d('nav.ovt','Overtime','الإضافي');d('nav.ovt.sum','Months summary','ملخص الأشهر');d('nav.ovt.rv','Overtime review','مراجعة الإضافي');d('nav.ovt.fe','Overtime feasibility','جدوى الإضافي');
 d('nav.workforce','Workforce','القوى العاملة');d('nav.wf.sum','Summary and branches','الملخص والفروع');d('nav.wf.people','People profile','ملف الموظفين');
 d('nav.payroll','Payroll','الرواتب');d('nav.pay.stmt','Payroll statement by employee','بيان الرواتب بالموظف');d('nav.pay.cost','Cost and controls','التكلفة والضوابط');d('nav.pay.items','Earnings and deductions','الاستحقاقات والخصومات');
 d('nav.notes','Payroll notes','ملاحظات الرواتب');d('nav.nt.register','Monthly notes','ملاحظات الشهر');d('nav.nt.review','Letters review results','نتائج مراجعة الخطابات');d('nav.nt.future','Later-dated letters','الخطابات المستقبلية');d('nav.nt.loans','Filipino loans','قروض الفلبينيين');
@@ -947,7 +1011,7 @@ d('sal.note','Active staff as of {d}. The package excludes overtime, one-time ac
 d('lt.th.file','Letter file','الخطاب');d('lt.th.pg','Page','الصفحة');d('lt.th.day','Folder','المجلد');d('lt.th.type','Type','النوع');d('lt.th.let','Letter says','ما في الخطاب');d('lt.th.sys','System shows','ما في المنظومة');d('lt.th.act','Action','المطلوب');d('lt.th.res','Result','النتيجة');
 d('lt.k.tot','Letters reviewed','خطابات مراجعة');d('lt.k.ok','Match','مطابق');d('lt.k.note','Match with a note','مطابق مع ملاحظة');d('lt.k.err','Errors','أخطاء');d('lt.k.def','Deferred or follow up','مؤجل أو متابعة');
 d('it.h','Additions and deductions by item','الإضافة والخصم على مستوى البند');d('it.lead','Item-level entries of the pay month from the additions and deductions screen (PRBTCTRX): item -7 deductions (absence, permission, penalty) and day-31 entitlements, each tied to the letter and to the payroll notes.','قيود البنود في شهر الراتب من شاشة الإضافة والخصم (PRBTCTRX): بند -7 (غياب، إذن، جزاء) واستحقاق يوم 31، كل قيد مربوط بالخطاب وبملاحظات الرواتب.');
-d('it.sum','Totals by item','الإجمالي لكل بند');d('it.f.kind','Direction','الاتجاه');d('it.nr','Not reviewed yet','لم يُراجع بعد');d('it.vm','Matches voucher, statement not reviewed','مطابق للقيد، البيان لم يُراجع');d('it.nc','Not recorded in Cure','غير مسجل في Cure');d('it.ncd','Required by the letter: post as item -7, then deduct from payroll','مطلوب بالخطاب: يُسجَّل بند -7 ثم يُخصم من الراتب');d('it.kall','Additions and deductions','إضافة وخصم');d('it.kded','Deductions','خصومات');d('it.kadd','Additions','إضافات');
+d('it.sum','Totals by item','الإجمالي لكل بند');d('it.f.kind','Direction','الاتجاه');d('it.nr','Not reviewed yet','لم يُراجع بعد');d('it.vm','Matches voucher, statement not reviewed','مطابق للقيد، البيان لم يُراجع');d('it.nc','Not recorded in Cure','غير مسجل في Cure');d('it.via','Deducted via absence deduction','مخصوم ضمن خصم الغياب');d('it.ncd','Required by the letter: post as item -7, then deduct from payroll','مطلوب بالخطاب: يُسجَّل بند -7 ثم يُخصم من الراتب');d('it.kall','Additions and deductions','إضافة وخصم');d('it.kded','Deductions','خصومات');d('it.kadd','Additions','إضافات');
 d('it.th.item','Item','البند');d('it.th.n','Entries','القيود');d('it.th.amt','Amount','المبلغ');d('it.th.note','Entry note','بيان القيد');d('it.th.dir','Direction','الاتجاه');d('it.ded','Deduction','خصم');d('it.add','Addition','إضافة');d('it.bulk','Bulk posting, totals only','ترحيل بالجملة، إجمالي فقط');
 d('it.k.ded','Deduction entries','قيود الخصم');d('it.k.dedamt','Deducted (SAR)','المخصوم (ريال)');d('it.k.add','Addition entries','قيود الإضافة');d('it.k.addamt','Added (SAR)','المضاف (ريال)');d('it.k.emp','Employees with entries','موظفون لهم قيود');d('it.k.err','Entries with a letter error','قيود بخطأ في الخطاب');
 d('it.note','Rows marked Not recorded in Cure come from penalty and permission letters that have no item -7 on the additions and deductions screen yet; they show no amount until posted. Percentage (18) and additional (-6) entries are bulk postings by the payroll team and are shown as totals only. Item -7 holds hourly permissions, lateness, absence days and percentage penalties, told apart by the entry note.','صفوف «غير مسجل في Cure» من خطابات الجزاء والإذن التي لا يوجد لها بند -7 في شاشة الإضافة والخصم بعد، ولا يظهر لها مبلغ حتى تُسجَّل. قيود النسبة (18) والإضافي (-6) تُرحَّل بالجملة من الرواتب وتظهر كإجمالي فقط. البند -7 يحمل الإذونات بالساعات والتأخير وأيام الغياب والجزاءات بالنسبة، وتتميز بنص القيد.');
@@ -1471,41 +1535,46 @@ function nextMo(m){var y=+m.slice(0,4),n=+m.slice(5)+1;if(n>12){n=1;y++}return y
 function itRes(r){if(r.item==='-6'&&D.otr){if(r.mo!==nextMo(D.otr.month))return r.ot?r.ot.s:'none';return otMap()[r.st]||'none'}return r.lc?r.ls:'none'}
 function renderItems(){var m=noteMap(),rows=itRows();
   var h='<thead><tr><th>'+ui('gs.th.code')+'</th><th>'+ui('gs.th.name')+'</th><th>'+ui('it.th.item')+'</th><th>'+ui('it.th.dir')+'</th><th class="num">'+ui('it.th.amt')+'</th><th>'+ui('it.th.note')+'</th><th>'+ui('lv.th.res')+'</th><th>'+ui('lt.th.file')+'</th><th>'+ui('lv.th.notes')+'</th></tr></thead><tbody>';
-  h+=rows.map(function(r){var k=itRes(r);return '<tr class="'+(r.nc?'rbad':rsCls(k))+'"><td class="mono">'+esc(r.st)+'</td><td>'+esc(r.name)+'</td><td>'+ui2(itemName(r.item))+'</td><td>'+u(r.kind==='deduct'?'it.ded':'it.add')+'</td><td class="num">'+(r.nc?'—':r.amt.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))+'</td><td class="cc">'+esc(r.note)+'</td><td>'+(r.nc?'<span class="pill bad">'+u('it.nc')+'</span><div class="hint">'+u('it.ncd')+'</div>':(r.item==='-6'&&k==='none'?(r.vch?'<span class="pill warn">'+u('it.vm')+'</span>':'<span class="pill mute">'+u('it.nr')+'</span>'):rsPill(k)))+(r.pg?'<div class="sub">'+ui('lv.th.pg')+' '+esc(r.pg)+'</div>':'')+'</td><td>'+(r.item==='-6'&&D.otr&&r.mo!==nextMo(D.otr.month)?'<span class="hint">'+(r.ot?TI({en:r.ot.en,ar:r.ot.ar}):r.vch?TI({en:'Voucher '+r.vch+' (open, not posted) equals the items line by line. The overtime statement itself is not reviewed yet',ar:'القيد '+r.vch+' (مفتوح وغير مرحّل) مطابق للبنود سطرًا بسطر. بيان الإضافي نفسه لم يُراجع بعد'}):TI({en:'Overtime of the previous month: not reviewed yet, the statement and its voucher are needed',ar:'إضافي الشهر السابق: لم يُراجع بعد، يلزم بيان الإضافي والقيد الخاص به'}))+'</span>':r.item==='-6'&&D.otr?'<span class="hint">'+TI({en:'Overtime: reviewed on the statement attached to voucher '+D.otr.voucher+', not on HR letters',ar:'الإضافي: يُراجع على البيان المرفق بالقيد '+D.otr.voucher+' وليس على خطابات شؤون الموظفين'})+'</span>':(r.lday?lnk(r.st,r.lday)+(r.sdoc?'<div class="hint">'+TI({en:'Supporting document (annual leave has no leave letter)',ar:'المستند المساند (الإجازة السنوية بلا خطاب إجازة)'})+' · '+esc(r.sdoc)+'</div>':''):(r.type==='17'?'<span class="hint">'+TI({en:'Annual leave: no letter. Registered from the dues settlement or the handover after return',ar:'إجازة سنوية: بلا خطاب. تُسجَّل من حساب المستحقات أو استلام العمل بعد العودة'})+'</span>':'<span class="hint">'+TI({en:'No letter matched to this period',ar:'لا يوجد خطاب مطابق لهذه الفترة'})+'</span>')))+(r.flag==='O'?'<div class="hint">'+TI({en:'Open: keep under review until posted with the right data',ar:'مفتوح: يبقى تحت المراجعة حتى يُرحَّل ببياناته الصحيحة'})+'</div>':'')+'</td><td>'+chips(m,r.st)+'</td></tr>'}).join('')+'</tbody>';
+  h+=rows.map(function(r){var k=itRes(r);return '<tr class="'+(r.nc?'rbad':rsCls(k))+'"><td class="mono">'+esc(r.st)+'</td><td>'+esc(r.name)+'</td><td>'+ui2(itemName(r.item))+'</td><td>'+u(r.kind==='deduct'?'it.ded':'it.add')+'</td><td class="num">'+(r.nc?'—':r.amt.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))+'</td><td class="cc">'+esc(r.note)+'</td><td>'+(r.nc?'<span class="pill bad">'+u('it.nc')+'</span><div class="hint">'+(r.hn?TI(r.hn):u('it.ncd'))+'</div>':r.via?'<span class="pill ok">'+u('it.via')+'</span><div class="hint">'+TI(r.hn)+'</div>':(r.item==='-6'&&k==='none'?(r.vch?'<span class="pill warn">'+u('it.vm')+'</span>':'<span class="pill mute">'+u('it.nr')+'</span>'):rsPill(k)))+(r.pg?'<div class="sub">'+ui('lv.th.pg')+' '+esc(r.pg)+'</div>':'')+'</td><td>'+(r.item==='-6'&&D.otr&&r.mo!==nextMo(D.otr.month)?'<span class="hint">'+(r.ot?TI({en:r.ot.en,ar:r.ot.ar}):r.vch?TI({en:'Voucher '+r.vch+' (open, not posted) equals the items line by line. The overtime statement itself is not reviewed yet',ar:'القيد '+r.vch+' (مفتوح وغير مرحّل) مطابق للبنود سطرًا بسطر. بيان الإضافي نفسه لم يُراجع بعد'}):TI({en:'Overtime of the previous month: not reviewed yet, the statement and its voucher are needed',ar:'إضافي الشهر السابق: لم يُراجع بعد، يلزم بيان الإضافي والقيد الخاص به'}))+'</span>':r.item==='-6'&&D.otr?'<span class="hint">'+TI({en:'Overtime: reviewed on the statement attached to voucher '+D.otr.voucher+', not on HR letters',ar:'الإضافي: يُراجع على البيان المرفق بالقيد '+D.otr.voucher+' وليس على خطابات شؤون الموظفين'})+'</span>':(r.lday?lnk(r.st,r.lday)+(r.sdoc?'<div class="hint">'+TI({en:'Supporting document (annual leave has no leave letter)',ar:'المستند المساند (الإجازة السنوية بلا خطاب إجازة)'})+' · '+esc(r.sdoc)+'</div>':''):(r.type==='17'?'<span class="hint">'+TI({en:'Annual leave: no letter. Registered from the dues settlement or the handover after return',ar:'إجازة سنوية: بلا خطاب. تُسجَّل من حساب المستحقات أو استلام العمل بعد العودة'})+'</span>':'<span class="hint">'+TI({en:'No letter matched to this period',ar:'لا يوجد خطاب مطابق لهذه الفترة'})+'</span>')))+(r.flag==='O'?'<div class="hint">'+TI({en:'Open: keep under review until posted with the right data',ar:'مفتوح: يبقى تحت المراجعة حتى يُرحَّل ببياناته الصحيحة'})+'</div>':'')+'</td><td>'+chips(m,r.st)+'</td></tr>'}).join('')+'</tbody>';
   $('#t-it').innerHTML=rows.length?h:'<tbody><tr><td><div class="empty">—</div></td></tr></tbody>';
   $('#it-count').textContent=rows.length+' / '+itMon().length}
-function itemTotals(){var g={};itMon().forEach(function(r){if(r.nc)return;var o=g[r.item]||(g[r.item]={item:r.item,n:0,amt:0,bulk:false});o.n++;o.amt+=r.amt});(itS.mo==='all'||itS.mo==='2026-10'?(RV.agg||[]):[]).forEach(function(a){g[a.item]={item:a.item,n:a.n,amt:a.amt,bulk:true}});
+function itemTotals(){var g={};itMon().forEach(function(r){if(r.nc||r.via)return;var o=g[r.item]||(g[r.item]={item:r.item,n:0,amt:0,bulk:false});o.n++;o.amt+=r.amt});(itS.mo==='all'||itS.mo==='2026-10'?(RV.agg||[]):[]).forEach(function(a){g[a.item]={item:a.item,n:a.n,amt:a.amt,bulk:true}});
   return Object.keys(g).map(function(k){return g[k]}).sort(function(a,b){return (RV.itemNames[a.item]&&RV.itemNames[a.item].kind==='deduct'?0:1)-(RV.itemNames[b.item]&&RV.itemNames[b.item].kind==='deduct'?0:1)||(a.item<b.item?-1:1)})}
-function buildItems(){var IM0=itMon(),IM=IM0.filter(function(r){return !r.nc}),NC=IM0.filter(function(r){return r.nc}),ded=IM.filter(function(r){return r.kind==='deduct'}),add=IM.filter(function(r){return r.kind==='add'}),emp={};IM.forEach(function(r){emp[r.st]=1});
-  kpi('#kpi-it',[{l:uo('it.k.ded'),v:ded.length},{l:uo('it.k.dedamt'),v:Math.round(sum(ded.map(function(r){return r.amt}))),f:'k',c:'warn'},{l:uo('it.k.add'),v:add.length},{l:uo('it.k.addamt'),v:Math.round(sum(add.map(function(r){return r.amt}))),f:'k'},{l:uo('it.k.emp'),v:Object.keys(emp).length},{l:uo('it.k.err'),v:IM.filter(function(r){return itRes(r)==='err'}).length,c:'bad'},{l:uo('it.nc'),v:NC.length,c:'bad'}]);
+function buildItems(){var IM0=itMon(),IM=IM0.filter(function(r){return !r.nc&&!r.via}),VA=IM0.filter(function(r){return r.via}),NC=IM0.filter(function(r){return r.nc}),ded=IM.filter(function(r){return r.kind==='deduct'}),add=IM.filter(function(r){return r.kind==='add'}),emp={};IM.forEach(function(r){emp[r.st]=1});
+  kpi('#kpi-it',[{l:uo('it.k.ded'),v:ded.length},{l:uo('it.k.dedamt'),v:Math.round(sum(ded.map(function(r){return r.amt}))),f:'k',c:'warn'},{l:uo('it.k.add'),v:add.length},{l:uo('it.k.addamt'),v:Math.round(sum(add.map(function(r){return r.amt}))),f:'k'},{l:uo('it.k.emp'),v:Object.keys(emp).length},{l:uo('it.k.err'),v:IM.filter(function(r){return itRes(r)==='err'}).length,c:'bad'},{l:uo('it.nc'),v:NC.length,c:'bad'}].concat(VA.length?[{l:uo('it.via'),v:VA.length,c:'ok'}]:[]));
   var tt=itemTotals();$('#t-itsum').innerHTML='<thead><tr><th>'+ui('it.th.item')+'</th><th>'+ui('it.th.dir')+'</th><th class="num">'+ui('it.th.n')+'</th><th class="num">'+ui('it.th.amt')+'</th><th></th></tr></thead><tbody>'+tt.map(function(t){var kd=RV.itemNames[t.item]?RV.itemNames[t.item].kind:'add';return '<tr><td>'+ui2(itemName(t.item))+'</td><td>'+u(kd==='deduct'?'it.ded':'it.add')+'</td><td class="num">'+t.n+'</td><td class="num">'+Math.round(t.amt).toLocaleString('en-US')+'</td><td class="hint">'+(t.bulk?u('it.bulk'):'')+'</td></tr>'}).join('')+'</tbody>';
   fillSelect('#it-mo',moOpts(RV.items),itS.mo);fillSelect('#it-kind',[['all',uo('it.kall')],['deduct',uo('it.kded')],['add',uo('it.kadd')],['nc',uo('it.nc')]],itS.kind);
   fillSelect('#it-st',stOptions(true),itS.st);renderItems()}
 
 /* overtime review: statement attached to the voucher -> item-level file -> Cure item -6 -> voucher (Hany, 24 Nov 2026) */
-var otS={st:'all',q:''};
+var otS={st:'all',q:'',m:''};
+function otCur(){var L=D.otrs||(D.otr?[D.otr]:[]);for(var i=0;i<L.length;i++)if(L[i].month===otS.m)return L[i];return L[L.length-1]||null}
 var OTF={E1:{en:'Row hours differ from days x hours per day',ar:'ساعات الصف لا تساوي الأيام × ساعات اليوم'},E2:{en:'Number of dates listed differs from total days',ar:'عدد التواريخ المكتوبة لا يطابق إجمالي الأيام'},E3:{en:'Rows do not add up to the person total',ar:'مجموع الصفوف لا يطابق إجمالي الموظف'},E4:{en:'Statement hours differ from the item-level file',ar:'ساعات البيان لا تطابق ملف مستوى البند'},E5:{en:'Item-level amount differs from Cure item -6',ar:'مبلغ ملف مستوى البند لا يطابق بند -6 في Cure'},E6:{en:'Voucher credit differs from Cure item -6',ar:'مبلغ القيد لا يطابق بند -6 في Cure'},E7s:{en:'Not in the statement',ar:'غير موجود في البيان'},E7i:{en:'Not in the item-level file',ar:'غير موجود في ملف مستوى البند'},E7c:{en:'No overtime item -6 in Cure payroll',ar:'لا يوجد بند إضافي -6 في رواتب Cure'},E7v:{en:'Not in the voucher',ar:'غير موجود في القيد'},E8:{en:'Hourly rate changed against last month',ar:'سعر الساعة تغيّر عن الشهر السابق'},E9:{en:'Overtime on a day of leave or absence',ar:'إضافي في يوم إجازة أو غياب'}};
 var OTERR={E4:1,E5:1,E6:1,E7s:1,E7i:1,E7c:1,E7v:1,E9:1};
 function otRow(r){var f=r.flags||[];if(!f.length)return 'ok';if(f.some(function(x){return OTERR[x]})){if(f.indexOf('E9')>-1&&f.length===1&&r.conflict_hrs<=3)return 'note';return 'err'}return 'note'}
 function otMap(){var m={};((D.otr&&D.otr.rows)||[]).forEach(function(r){m[r.st]=otRow(r)});return m}
-function otRows(){return ((D.otr&&D.otr.rows)||[]).filter(function(r){return (otS.st==='all'||(otS.st==='attn'?otRow(r)!=='ok':otRow(r)===otS.st))&&qHit(otS.q,r.st+' '+r.name)}).sort(function(a,b){return RRANK[otRow(a)]-RRANK[otRow(b)]||(a.st<b.st?-1:1)})}
+function otRows(){var C=otCur();return ((C&&C.rows)||[]).filter(function(r){return (otS.st==='all'||(otS.st==='attn'?otRow(r)!=='ok':otRow(r)===otS.st))&&qHit(otS.q,r.st+' '+r.name)}).sort(function(a,b){return RRANK[otRow(a)]-RRANK[otRow(b)]||(a.st<b.st?-1:1)})}
 function otIssue(r){var h=(r.flags||[]).map(function(x){var o=OTF[x],t=TI(o);
   if(x==='E9'&&r.conflict&&r.conflict.length)t+=' · '+r.conflict.map(function(c){return 'Oct '+c.days.join(',')+' ('+c.hrs+'h) '+esc(c.leave)}).join(' | ')+' · '+Math.round(r.conflict_hrs*(r.rate||0)*100)/100+' SAR';
   if(x==='E8'&&r.rate_prev)t+=' · '+r.rate_prev+' → '+r.rate;
   if(x==='E2')t+=(r.rows||[]).filter(function(w){return w.flags.indexOf('E2')>-1}).map(function(w){return ' · '+esc(w.date.slice(0,40))+': '+w.days+(w.dcount?' ≠ '+w.dcount:'')}).join('');
   if(x==='E1')t+=(r.rows||[]).filter(function(w){return w.flags.indexOf('E1')>-1}).map(function(w){return ' · '+esc(w.date.slice(0,30))+': '+w.days+' × '+w.each+' = '+(w.days*w.each)+' ≠ '+w.hrs}).join('');
   return '<div>'+t+'</div>'}).join('');return h||'<span class="hint">—</span>'}
-function renderOT(){if(!D.otr)return;var O=D.otr,rows=otRows(),f2=function(v){return v==null?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+function renderOT(){var O=otCur();if(!O)return;if(!otS.m)otS.m=O.month;var rows=otRows(),f2=function(v){return v==null?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
   $('#ot-h').innerHTML=TI({en:'Overtime review · statement attached to the voucher',ar:'مراجعة الإضافي · البيان المرفق بالقيد'});
   $('#ot-lead').innerHTML=TI({en:'Overtime is a monthly accrual booked on the employee account from the attached overtime statement (voucher '+O.voucher+'), not from HR letters. Each employee is tied: statement hours and days → item-level file → Cure item -6 → voucher credit.',ar:'الإضافي استحقاق شهري يُسجَّل على حساب الموظف من بيان الإضافي المرفق بالقيد ('+O.voucher+')، وليس من خطابات شؤون الموظفين. لكل موظف نربط: ساعات وأيام البيان ← ملف مستوى البند ← بند -6 في Cure ← قيد الاستحقاق.'});
-  $('#ot-fs').innerHTML=TI({en:'Result',ar:'النتيجة'});$('#ot-fq').innerHTML=TI({en:'Code or name',ar:'كود أو اسم'});
+  $('#ot-fs').innerHTML=TI({en:'Result',ar:'النتيجة'});$('#ot-fm').innerHTML=TI({en:'Month',ar:'الشهر'});fillSelect('#ot-mo',(D.otrs||[O]).map(function(m){return [m.month,m.month]}),O.month);$('#ot-fq').innerHTML=TI({en:'Code or name',ar:'كود أو اسم'});
   var all=O.rows,bad=all.filter(function(r){return otRow(r)==='err'}).length,nt=all.filter(function(r){return otRow(r)==='note'}).length;
   kpi('#kpi-ot',[{l:{en:'Employees',ar:'الموظفون'},v:all.length},{l:{en:'Statement hours',ar:'ساعات البيان'},v:Math.round(O.sums.stmt)},{l:{en:'Voucher total (SAR)',ar:'إجمالي القيد (ريال)'},v:Math.round(O.sums.voucher),f:'k'},{l:{en:'Cure item -6 total (SAR)',ar:'إجمالي بند -6 في Cure (ريال)'},v:Math.round(O.sums.cure),f:'k'},{l:{en:'Need action',ar:'تحتاج إجراء'},v:bad,c:'bad'},{l:{en:'Notes',ar:'ملاحظات'},v:nt,c:'warn'}]);
   fillSelect('#ot-st',[['all',uo('rs.all')],['attn',uo('rs.attn')],['err',uo('rs.err')],['note',uo('rs.note')],['ok',uo('rs.ok')]],otS.st);
   var th=['Code|الكود','Name|الاسم','Branch|الفرع','Stmt hrs|ساعات البيان','Item file hrs|ساعات الملف','SAR/hr|سعر الساعة','Cure -6|بند Cure','Voucher|القيد','Result|النتيجة','Findings|الملاحظات'].map(function(x){var p=x.split('|');return '<th>'+TI({en:p[0],ar:p[1]})+'</th>'}).join('');
-  $('#t-ot').innerHTML=rows.length?'<thead><tr>'+th+'</tr></thead><tbody>'+rows.map(function(r){var k=otRow(r);return '<tr class="'+rsCls(k)+'"><td class="mono">'+esc(r.st)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.sheet)+'</td><td class="num">'+r.hrs_stmt+'</td><td class="num">'+(r.hrs_item==null?'—':r.hrs_item)+'</td><td class="num">'+f2(r.rate)+'</td><td class="num">'+f2(r.amt_cure)+'</td><td class="num">'+f2(r.amt_voucher)+'</td><td>'+rsPill(k)+'</td><td class="cc">'+otIssue(r)+'</td></tr>'}).join('')+'</tbody>':'<tbody><tr><td><div class="empty">—</div></td></tr></tbody>';
+  $('#t-ot').innerHTML=rows.length?'<thead><tr>'+th+'</tr></thead><tbody>'+rows.map(function(r){var k=otRow(r);return '<tr class="'+rsCls(k)+'"><td class="mono">'+esc(r.st)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.sheet)+'</td><td class="num">'+r.hrs_stmt+'</td><td class="num">'+(r.hrs_item==null?'—':r.hrs_item)+'</td><td class="num">'+f2(r.rate)+'</td><td class="num">'+f2(r.amt_cure)+'</td><td class="num">'+f2(r.amt_voucher)+'</td><td>'+rsPill(k)+'</td><td class="otn" dir="'+(LANG==='en'?'ltr':'rtl')+'">'+otIssue(r)+'</td></tr>'}).join('')+'</tbody>':'<tbody><tr><td><div class="empty">—</div></td></tr></tbody>';
   $('#ot-count').textContent=rows.length+' / '+all.length}
-function wireOT(){var a=$('#ot-st'),b=$('#ot-q');if(a)a.addEventListener('change',function(e){otS.st=e.target.value;renderOT()});if(b)b.addEventListener('input',function(e){otS.q=e.target.value;renderOT()})}
+function otTxt(r){var h=otIssue(r).replace(/<\/div>/g,'\n').replace(/<[^>]+>/g,'');var t=document.createElement('textarea');t.innerHTML=h;return t.value.trim().replace(/^—$/,'')}
+function exportOT(){var O=otCur();if(!O)return;var rows=otRows(),f2=function(v){return v==null?'':Math.round(v*100)/100};
+  var A=[[XL('Code','الكود'),XL('Name','الاسم'),XL('Branch','الفرع'),XL('Statement hours','ساعات البيان'),XL('Item file hours','ساعات الملف'),XL('SAR/hr','سعر الساعة'),XL('Cure -6','بند Cure -6'),XL('Voucher','القيد'),XL('Result','النتيجة'),XL('Findings','الملاحظات')]].concat(rows.map(function(r){var k=otRow(r);return [r.st,r.name,r.sheet,r.hrs_stmt,r.hrs_item==null?'':r.hrs_item,f2(r.rate),{v:f2(r.amt_cure),s:'amt'},{v:f2(r.amt_voucher),s:'amt'},{v:pickL(uo('rs.'+k)),s:RSX[k]},otTxt(r)]}));
+  saveXlsx('Overtime_Review_'+(O.month||'')+'.xlsx',[{name:XL('Overtime review','مراجعة الإضافي'),rows:A,w:[9,26,10,12,12,10,14,14,16,90]}])}
+function wireOT(){var mo=$('#ot-mo');if(mo)mo.addEventListener('change',function(e){otS.m=e.target.value;renderOT()});var xb=$('#ot-xl');if(xb)xb.addEventListener('click',exportOT);var a=$('#ot-st'),b=$('#ot-q');if(a)a.addEventListener('change',function(e){otS.st=e.target.value;renderOT()});if(b)b.addEventListener('input',function(e){otS.q=e.target.value;renderOT()})}
 function buildScreens(){if(!RV)return;buildLeaves();buildLetters();buildItems();renderOT()}
 function goScreen(sub,code){if(sub==='leaves'){lvS={type:'all',vm:'all',st:'all',q:code};$('#lv-q').value=code}else if(sub==='items'){itS={mo:'all',kind:'all',st:'all',q:code};$('#it-q').value=code}buildScreens();show('notes',sub)}
 function pickL(o){return LANG==='en'?o.en:o.ar}
@@ -1977,7 +2046,7 @@ function buildAll(){
   $('#todo').innerHTML=todo.map(function(t,i){return '<label><input type="checkbox" data-i="'+i+'" '+(store[i]?'checked':'')+'><span>'+T(t)+'</span></label>'}).join('');
   $('#practice').innerHTML=D.playbook.practice.map(function(p){return '<div class="card"><h3>'+T(p[0])+'</h3><ul class="plain">'+li(p[1])+'</ul></div>'}).join('');
   table('#t-kpi',[ui('th.measure'),ui('th.now'),ui('th.target')],D.kpiTargets.map(function(r){return [T(r[0]),r[1],T(r[2])]}),[1,2]);
-  buildNoteControls();renderNotes();buildReview();buildScreens();buildOvNotes();buildGosi();buildTravel();buildMovementAn();buildSalaries();buildSS();buildOTF();buildPS();buildPrepay();buildNursing();buildCommission();buildCmDoctors();buildLeaveDays();
+  buildNoteControls();renderNotes();buildReview();buildScreens();buildOvNotes();buildGosi();buildTravel();buildMovementAn();buildSalaries();buildSS();buildOTF();buildPS();buildPrepay();buildNursing();buildCommission();buildCmDoctors();buildLeaveDays();buildOvs();buildAgents();
 }
 function renderFind(){var list=F.filter(function(f){return sevSel==='all'||f.s===sevSel});var open=sevN.H+sevN.M+sevN.L;
   $('#sevchips').innerHTML=[['all',ui('chip.all')+' ('+open+')'],['H',ui('sev.H')+' ('+sevN.H+')'],['M',ui('sev.M')+' ('+sevN.M+')'],['L',ui('sev.L')+' ('+sevN.L+')']].map(function(c){return '<button class="chip" data-s="'+c[0]+'" aria-pressed="'+(c[0]===sevSel)+'">'+c[1]+'</button>'}).join('');
@@ -2054,18 +2123,101 @@ function renderCmDoctors(){
 function exportCmDoctors(){var L=LANG==='en'?'en':'ar';var bn={cash:XL('Cash only','نقدي فقط'),cash_credit:XL('Cash and insurance','نقدي وتأمين')};
   var A=[[XL('Staff ID','كود الموظف'),XL('Sheet code','كود الشيت'),XL('Doctor','الطبيب'),XL('Clinic','العيادة'),XL('Branch','الفرع'),XL('Paid on','تُحسب على'),XL('Cash rate %','نسبة النقدي %'),XL('Credit rate %','نسبة الآجل %'),XL('Tiers','الشرائح'),XL('Minimum','الحد الأدنى'),XL('Rule note','شرط النسبة'),XL('Flags','التنبيهات')]].concat(CM.doctors.filter(cdFilter).map(function(r){return [r.s,r.c,r.n,r.cl,r.br,bn[r.basis],r.rc?pc(r.rc):'',r.rk?pc(r.rk):'',r.brk||'',r.mn||'',r.note,cdFlags(r).map(function(x){return x.replace(/<[^>]+>/g,'')}).join(' | ')]}));
   saveXlsx('Commission_Basis_'+CM.month+'.xlsx',[{name:XL('Doctors','الأطباء'),rows:A}])}
+
+/* ---------- overtime group: months summary ---------- */
+function ovsRows(){var L=D.otrs||[],mr={};if(OF)otfMonthRows().forEach(function(q){mr[q.m]=q});
+  var ms=[];L.forEach(function(o){if(ms.indexOf(o.month)<0)ms.push(o.month)});if(OF)(OF.months||[]).forEach(function(m){if(ms.indexOf(m)<0)ms.push(m)});ms.sort();
+  return ms.map(function(m){var o=L.filter(function(x){return x.month===m})[0]||null,q=mr[m]||null,bad=o?o.rows.filter(function(r){return otRow(r)==='err'}).length:null,nt=o?o.rows.filter(function(r){return otRow(r)==='note'}).length:null;return {m:m,o:o,q:q,bad:bad,nt:nt}})}
+function buildOvs(){if(!$('#t-ovs'))return;var R=ovsRows();if(!R.length)return;var f0=function(v){return v==null?'—':Math.round(v).toLocaleString('en-US')};
+  $('#ovs-h').innerHTML=TI({en:'Overtime · months summary',ar:'الإضافي · ملخص الأشهر'});
+  $('#ovs-lead').innerHTML=TI({en:'One row per month: the review result (statement, Cure item -6, voucher) next to the feasibility (revenue in the overtime windows against doctor and nurse cost). Open a month from the buttons.',ar:'صف لكل شهر: نتيجة المراجعة (البيان وبند -6 في Cure والقيد) بجانب الجدوى (الإيراد داخل نوافذ الإضافي مقابل تكلفة الطبيب والتمريض). افتح الشهر من الأزرار.'});
+  var rv=R.filter(function(x){return x.o}),last=rv[rv.length-1],net=0,rev=0,cost=0,lose=0;R.forEach(function(x){if(x.q){net+=x.q.net;rev+=x.q.rev;cost+=x.q.cost+x.q.nur;lose+=x.q.bad}});
+  kpi('#kpi-ovs',[{l:{en:'Months reviewed',ar:'أشهر مراجَعة'},v:rv.length},{l:{en:'Latest voucher total (SAR)',ar:'إجمالي آخر قيد (ريال)'},v:last?Math.round(last.o.sums.voucher):0,f:'k',n:last?{en:last.m,ar:last.m}:''},{l:{en:'Need action',ar:'تحتاج إجراء'},v:rv.reduce(function(a,x){return a+(x.bad||0)},0),c:'bad'},{l:{en:'Feasibility net, all months (SAR)',ar:'صافي الجدوى لكل الأشهر (ريال)'},v:Math.round(net),f:'k',c:net<0?'bad':'good'},{l:{en:'Doctors losing money (doctor-months)',ar:'أطباء بخسارة (طبيب-شهر)'},v:lose,c:'warn'}]);
+  var th=['Month|الشهر','Staff|موظفون','Stmt hrs|ساعات البيان','Voucher|القيد','Cure -6|بند Cure','Diff|الفرق','Need action|تحتاج إجراء','Notes|ملاحظات','Doctors|أطباء','OT hours|ساعات','Revenue|الإيراد','Cost|التكلفة','Net|الصافي','Verdict|التقييم','Open|فتح'].map(function(x,i){var p=x.split('|');return '<th'+(i>0&&i<14?' class="num"':'')+'>'+TI({en:p[0],ar:p[1]})+'</th>'}).join('');
+  $('#t-ovs').innerHTML='<thead><tr>'+th+'</tr></thead><tbody>'+R.map(function(x){var o=x.o,q=x.q,df=o?o.sums.voucher-o.sums.cure:null,cst=q?q.cost+q.nur:null;
+    return '<tr><td class="mono" style="white-space:nowrap">'+esc(x.m)+'</td><td class="num">'+(o?o.rows.length:'—')+'</td><td class="num">'+(o?Math.round(o.sums.stmt):'—')+'</td><td class="num">'+(o?f0(o.sums.voucher):'—')+'</td><td class="num">'+(o?f0(o.sums.cure):'—')+'</td><td class="num '+(df!=null&&Math.abs(df)>1?'s-diff':'')+'">'+(df==null?'—':(Math.round(df*100)/100).toLocaleString('en-US'))+'</td><td class="num">'+(x.bad==null?'—':x.bad)+'</td><td class="num">'+(x.nt==null?'—':x.nt)+'</td><td class="num">'+(q?q.n:'—')+'</td><td class="num">'+(q?Math.round(q.hrs):'—')+'</td><td class="num">'+(q?f0(q.rev):'—')+'</td><td class="num">'+(q?f0(cst):'—')+'</td><td class="num">'+(q?otfNet(q.net):'—')+'</td><td class="num">'+(q?otfPill(q.net,q.rev):'—')+'</td><td>'+(o?'<button class="btn sm" data-ovs="review" data-m="'+esc(x.m)+'">'+TI({en:'Review',ar:'المراجعة'})+'</button> ':'')+(q?'<button class="btn sm" data-ovs="feas" data-m="'+esc(x.m)+'">'+TI({en:'Feasibility',ar:'الجدوى'})+'</button>':'')+'</td></tr>'}).join('')+'</tbody>';
+  $('#ovs-note').textContent=TI({en:'Each month is saved as it is reviewed; a month without a review shows only its feasibility.',ar:'كل شهر يُحفظ بعد مراجعته؛ والشهر بلا مراجعة يظهر فيه الجدوى فقط.'})}
+function exportOvs(){var R=ovsRows();if(!R.length)return;var r2=function(v){return v==null?'':Math.round(v*100)/100};
+  var A=[[XL('Month','الشهر'),XL('Staff','موظفون'),XL('Statement hours','ساعات البيان'),XL('Voucher','القيد'),XL('Cure -6','بند Cure -6'),XL('Need action','تحتاج إجراء'),XL('Notes','ملاحظات'),XL('Doctors','أطباء'),XL('OT hours','ساعات الإضافي'),XL('Revenue','الإيراد'),XL('Doctor + nurse cost','تكلفة الأطباء والتمريض'),XL('Net','الصافي')]].concat(R.map(function(x){var o=x.o,q=x.q;return [x.m,o?o.rows.length:'',o?r2(o.sums.stmt):'',o?r2(o.sums.voucher):'',o?r2(o.sums.cure):'',x.bad==null?'':x.bad,x.nt==null?'':x.nt,q?q.n:'',q?r2(q.hrs):'',q?r2(q.rev):'',q?r2(q.cost+q.nur):'',q?r2(q.net):'']}));
+  saveXlsx('Overtime_Months_Summary.xlsx',[{name:XL('Overtime months','أشهر الإضافي'),rows:A,w:[10,10,14,14,14,12,10,10,12,14,18,14]}])}
+function wireOvs(){var x=$('#ovs-xl');if(x)x.addEventListener('click',exportOvs);var t=$('#t-ovs');if(t)t.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-ovs]');if(!b)return;var m=b.dataset.m;
+  if(b.dataset.ovs==='review'){otS.m=m;renderOT();show('overtime','review')}else{otfS.mo=m;otfS.view='month';if($('#otf-m'))$('#otf-m').value=m;if($('#otf-v'))$('#otf-v').value='month';renderOTF();show('overtime','feas')}})}
+
+/* ---------- AI agents team ---------- */
+var AG=D.agents||null,agS={per:'',ag:'all',vw:'all'},officeLang=null,AGORD=['hrm','payroll','dec','ot','gosi','close','audit'];
+function agL(){return LANG==='en'?'en':'ar'}
+function loadOffice(){var f=$('#ago-frame');if(!f||!AG)return;var l=agL();if(officeLang===l&&f.getAttribute('data-ok')==='1')return;var el=document.getElementById('hr-office-src');if(!el||!el.textContent.length)return;
+  var h=el.textContent.split('@@/script').join('</script');h=h.replace('window.HR_LANG=window.HR_LANG||"ar";','window.HR_LANG="'+l+'";window.HR_EMBED=1;');f.srcdoc=h;f.setAttribute('data-ok','1');officeLang=l}
+function unloadOffice(){var f=$('#ago-frame');if(f&&f.getAttribute('data-ok')==='1'){f.srcdoc='<!doctype html><title></title>';f.setAttribute('data-ok','0');officeLang=null}}
+function agPeriods(){var c=(PN&&PN.current)||'';if(!/^\d{4}-\d{2}$/.test(c))c=new Date().toISOString().slice(0,7);var y=+c.slice(0,4),m=+c.slice(5),o=[];for(var i=0;i<3;i++){o.push(y+'-'+(m<10?'0':'')+m);m--;if(m<1){m=12;y--}}return o}
+function agKey(){return 'hrcc-ag-'+agS.per}
+function agState(){var st={};try{st=JSON.parse(localStorage.getItem(agKey())||'{}')}catch(e){}return st}
+function agSave(st){try{localStorage.setItem(agKey(),JSON.stringify(st))}catch(e){}}
+function agLive(k){try{var lv=function(c,en,ar){return {c:c,t:{en:en,ar:ar}}};
+  if(k==='ot'||k==='otv'){var L=D.otrs||[],O=L[L.length-1];if(!O)return null;var bad=O.rows.filter(function(r){return otRow(r)==='err'}).length;
+    if(k==='ot')return lv(bad?'warn':'ok','Last review '+O.month+': '+O.rows.length+' staff, '+bad+' need action','آخر مراجعة '+O.month+': '+O.rows.length+' موظف، '+bad+' تحتاج إجراء');
+    var df=Math.round((O.sums.voucher-O.sums.cure)*100)/100;return lv(Math.abs(df)>1?'warn':'ok','Voucher '+O.voucher+' = '+Math.round(O.sums.voucher).toLocaleString('en-US')+' vs Cure '+Math.round(O.sums.cure).toLocaleString('en-US')+' (check it is posted)','القيد '+O.voucher+' = '+Math.round(O.sums.voucher).toLocaleString('en-US')+' مقابل Cure '+Math.round(O.sums.cure).toLocaleString('en-US')+' (تأكد من الترحيل)')}
+  if(k==='comm'){if(!CM)return null;return lv('ok','Last commission review: '+(CM.month||''),'آخر مراجعة نسب: '+(CM.month||''))}
+  if(k==='notes'){var n=noteView(PN.current).filter(function(x){return x.state==='new'||x.state==='carried'}).length;return lv(n?'warn':'ok',n+' open notes in '+PN.current,n+' ملاحظة مفتوحة في '+PN.current)}
+  if(k==='gosi'){var gm=D.gosiMonths||[];if(!gm.length)return null;return lv('ok','Latest GOSI month: '+gm[gm.length-1],'آخر شهر تأمينات: '+gm[gm.length-1])}
+  if(k==='letters'||k==='leaves'){if(!D.review)return null;return lv('ok','Letters, leaves and items review is in Payroll notes','مراجعة الخطابات والإجازات والبنود في «ملاحظات الرواتب»')}
+  if(k==='move'){return lv('ok','Active staff now: '+HC,'القوى العاملة الحالية: '+HC)}
+  return null}catch(e){return null}}
+function buildAgents(){if(!AG)return;var T2=function(o){return TI({en:o.en,ar:o.ar})};
+  $('#ago-h').innerHTML=TI({en:'HR AI agents team · 3D office',ar:'فريق الموارد البشرية بالذكاء الاصطناعي · المكتب 3D'});
+  $('#ago-lead').innerHTML=TI({en:'A department of AI agents, each with a job description, read-only access to Cure and a reviewer above it. The wall screen counts the files each agent has handed over. Click a person for the job description; the right panel replays the real November 2026 run for the December payroll.',ar:'قسم من وكلاء الذكاء الاصطناعي، لكل وكيل وصف وظيفي وصلاحية قراءة فقط على Cure ومراجع فوقه. شاشة الحائط تعدّ الملفات التي سلّمها كل وكيل. اضغط على أي شخص لعرض وصفه؛ واللوحة اليمنى تعيد تشغيل نوفمبر 2026 الفعلي لرواتب ديسمبر.'});
+  $('#ago-note').textContent=TI({en:'Agents only read: they never post, approve or edit anything in Cure and never send a bank file.',ar:'الوكلاء يقرؤون فقط: لا ترحيل ولا اعتماد ولا تعديل في Cure ولا رفع لملف بنك.'});
+  var nResp=0,nNew=0;AGORD.forEach(function(k){var r=AG.roles[k];nResp+=r.resp.length;r.resp.forEach(function(x){if(x.new)nNew++})});
+  $('#ago2-h').innerHTML=TI({en:'Roles and job descriptions',ar:'الهيكل والوصف الوظيفي'});
+  $('#ago2-lead').innerHTML=TI({en:'Seven roles. Existing HR Command Center work is split between them and the tasks marked NEW are the ones the team should own but did not exist before. Click a role to jump to its job description.',ar:'سبع وظائف. أعمال HR Command Center الموجودة موزعة عليهم، والمهام المعلّمة جديد هي ما ينبغي أن يمتلكه الفريق ولم تكن موجودة من قبل. اضغط على وظيفة للانتقال لوصفها.'});
+  var nt=0;AG.phases.forEach(function(p){nt+=p.items.length});
+  kpi('#kpi-ago',[{l:{en:'Agents',ar:'الوكلاء'},v:AGORD.length},{l:{en:'Responsibilities',ar:'المسؤوليات'},v:nResp},{l:{en:'New responsibilities',ar:'مسؤوليات جديدة'},v:nNew,c:'warn'},{l:{en:'Checklist tasks',ar:'مهام القوائم'},v:nt}]);
+  var nd=function(k){var r=AG.roles[k];return '<button class="agn" type="button" data-ag="'+k+'" style="--c:'+r.color+'"><b>'+T2(r)+'</b><small>'+esc(r.model)+'</small></button>'};
+  $('#ag-tree').innerHTML='<div class="agt-l">'+nd('hrm')+'<span class="agt-i">'+TI({en:'independent',ar:'مستقل'})+'</span>'+nd('audit')+'</div><div class="agt-v"></div><div class="agt-l">'+nd('payroll')+'</div><div class="agt-v"></div><div class="agt-l">'+AG.acct.map(nd).join('')+'</div>';
+  $('#ag-cards').innerHTML=AGORD.map(function(k){var r=AG.roles[k];return '<div class="card agc" id="agc-'+k+'" style="--c:'+r.color+'"><h3>'+T2(r)+' <span class="pill md">'+esc(r.model)+'</span></h3><div class="sub">'+TI({en:'Reports to: ',ar:'يرفع إلى: '})+T2(r.reports)+'</div><p style="margin:8px 0 0">'+T2(r.sum)+'</p><h3 style="margin-top:12px">'+TI({en:'Responsibilities',ar:'المسؤوليات'})+'</h3><ul>'+r.resp.map(function(x){return '<li>'+T2(x)+(x.new?'<span class="pill nw">'+TI({en:'NEW',ar:'جديد'})+'</span>':'')+'</li>'}).join('')+'</ul><h3 style="margin-top:12px">'+TI({en:'Data sources',ar:'مصادر البيانات'})+'</h3><div class="agchips">'+r.data.map(function(x){return '<span>'+T2(x)+'</span>'}).join('')+'</div><h3 style="margin-top:12px">'+TI({en:'Output',ar:'المخرجات'})+'</h3><div>'+T2(r.out)+'</div></div>'}).join('');
+  $('#ag-policy').textContent=TI(AG.policy);
+  /* checklist */
+  if(!agS.per)agS.per=agPeriods()[0];
+  $('#agt-h').innerHTML=TI({en:'Payroll preparation and month-end close',ar:'تجهيز الرواتب والإقفال الشهري'});
+  $('#agt-lead').innerHTML=TI({en:'Every task has an owner agent, its source in Cure and whether it blocks the close. Ticks are kept in this browser per period; «From the data» shows what the screens already tell about the task.',ar:'لكل مهمة وكيل مسؤول ومصدرها في Cure وهل تمنع الإقفال. علامات الإنجاز تُحفظ في هذا المتصفح لكل فترة؛ وعمود «من البيانات» يعرض ما تقوله الشاشات عن المهمة.'});
+  $('#agt-fp').innerHTML=TI({en:'Period',ar:'الفترة'});$('#agt-fa').innerHTML=TI({en:'Agent',ar:'الوكيل'});$('#agt-fv').innerHTML=TI({en:'Show',ar:'عرض'});
+  fillSelect('#agt-per',agPeriods().map(function(m){return [m,{en:m,ar:m}]}),agS.per);
+  fillSelect('#agt-ag',[['all',{en:'All agents',ar:'كل الوكلاء'}]].concat(AGORD.map(function(k){return [k,AG.roles[k]]})),agS.ag);
+  fillSelect('#agt-vw',[['all',{en:'All tasks',ar:'كل المهام'}],['open',{en:'Not done',ar:'غير منجزة'}],['blk',{en:'Close blockers not done',ar:'موانع إقفال غير منجزة'}],['new',{en:'New tasks only',ar:'المهام الجديدة فقط'}]],agS.vw);
+  $('#agt-rs').textContent=TI({en:'Clear ticks',ar:'مسح العلامات'});
+  renderAgTasks()}
+function renderAgTasks(){if(!AG)return;var st=agState(),tot=0,dn=0,bl=0,nw=0;
+  AG.phases.forEach(function(p){p.items.forEach(function(t){tot++;if(st[t.id])dn++;else if(t.blk)bl++;if(t.new)nw++})});
+  kpi('#kpi-agt',[{l:{en:'Tasks',ar:'المهام'},v:tot},{l:{en:'Done',ar:'منجزة'},v:dn,c:'good'},{l:{en:'Close blockers not done',ar:'موانع إقفال غير منجزة'},v:bl,c:bl?'bad':'good'},{l:{en:'New tasks',ar:'مهام جديدة'},v:nw,c:'warn'}]);
+  var vis=function(t){if(agS.ag!=='all'&&t.agent!==agS.ag)return false;if(agS.vw==='open'&&st[t.id])return false;if(agS.vw==='blk'&&(st[t.id]||!t.blk))return false;if(agS.vw==='new'&&!t.new)return false;return true};
+  $('#agt-tabs').innerHTML=AG.phases.map(function(p){var items=p.items.filter(vis);return '<h3 style="margin:14px 0 6px">'+TI(p)+'</h3><div class="scroll"><table class="cmp"><thead><tr><th></th><th>#</th><th>'+TI({en:'Task',ar:'المهمة'})+'</th><th>'+TI({en:'Agent',ar:'الوكيل'})+'</th><th>'+TI({en:'Source',ar:'المصدر'})+'</th><th>'+TI({en:'Blocks close',ar:'يمنع الإقفال'})+'</th><th>'+TI({en:'From the data',ar:'من البيانات'})+'</th></tr></thead><tbody>'+
+   (items.length?items.map(function(t){var lv=t.live?agLive(t.live):null;return '<tr class="'+(st[t.id]?'agdone':'')+'"><td class="agk"><input type="checkbox" data-t="'+t.id+'" '+(st[t.id]?'checked':'')+'></td><td class="mono">'+t.id+'</td><td><span class="agt-t">'+TI(t)+'</span>'+(t.new?'<span class="pill nw">'+TI({en:'NEW',ar:'جديد'})+'</span>':'')+'</td><td>'+TI(AG.roles[t.agent])+'</td><td class="sub">'+esc(t.src)+'</td><td>'+(t.blk?'<span class="pill H">'+TI({en:'Yes',ar:'نعم'})+'</span>':'—')+'</td><td class="'+(lv?'lv-'+lv.c:'lv-none')+'">'+(lv?TI(lv.t):'—')+'</td></tr>'}).join(''):'<tr><td colspan="7"><div class="empty">'+TI({en:'Nothing to show',ar:'لا شيء للعرض'})+'</div></td></tr>')+'</tbody></table></div>'}).join('');
+  $('#agt-note').textContent=TI({en:'The first run of each period starts with all ticks clear. Tasks marked NEW are additions to what the screens already covered.',ar:'أول تشغيل لكل فترة يبدأ بلا أي علامة. والمهام المعلّمة جديد هي إضافات على ما كانت الشاشات تغطيه.'})}
+function exportAgTasks(){if(!AG)return;var st=agState(),A=[[XL('Period','الفترة'),XL('Phase','المرحلة'),XL('#','#'),XL('Task','المهمة'),XL('Agent','الوكيل'),XL('Source','المصدر'),XL('Blocks close','يمنع الإقفال'),XL('New','جديدة'),XL('Done','منجزة')]];
+  AG.phases.forEach(function(p){p.items.forEach(function(t){A.push([agS.per,XL(p.en,p.ar),t.id,XL(t.en,t.ar),XL(AG.roles[t.agent].en,AG.roles[t.agent].ar),t.src,t.blk?XL('Yes','نعم'):'',t.new?XL('Yes','نعم'):'',st[t.id]?XL('Yes','نعم'):''])})});
+  saveXlsx('HR_Payroll_Close_Checklist_'+agS.per+'.xlsx',[{name:XL('Checklist','القائمة'),rows:A,w:[10,18,6,70,28,40,12,8,8]}])}
+function wireAgents(){if(!AG)return;
+  $('#agt-per').addEventListener('change',function(e){agS.per=e.target.value;renderAgTasks()});
+  $('#agt-ag').addEventListener('change',function(e){agS.ag=e.target.value;renderAgTasks()});
+  $('#agt-vw').addEventListener('change',function(e){agS.vw=e.target.value;renderAgTasks()});
+  $('#agt-xl').addEventListener('click',exportAgTasks);
+  $('#agt-rs').addEventListener('click',function(){agSave({});renderAgTasks()});
+  $('#agt-tabs').addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.t)return;var st=agState();if(t.checked)st[t.dataset.t]=true;else delete st[t.dataset.t];agSave(st);renderAgTasks()});
+  $('#ag-tree').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-ag]');if(!b)return;var c=document.getElementById('agc-'+b.dataset.ag);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},1400)})}
 /* ---------- navigation ---------- */
-var IC={check:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2 .8 3.5 2.6 3.5 5.6"/>',coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',note:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',move:'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',leave:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',liab:'<path d="M3 7h18v12H3zM3 11h18M7 15h3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'};
+var IC={bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16.5h6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2 .8 3.5 2.6 3.5 5.6"/>',coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',note:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',move:'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',leave:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',liab:'<path d="M3 7h18v12H3zM3 11h18M7 15h3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'};
 var NAV=[
  {id:'overview',ic:'home',t:'nav.overview'},
+ {id:'agents',ic:'bot',t:'nav.ag',s:[['office','nav.ag.office'],['org','nav.ag.org'],['tasks','nav.ag.tasks']]},
  {id:'workforce',ic:'users',t:'nav.workforce',s:[['summary','nav.wf.sum'],['people','nav.wf.people']]},
  {id:'payroll',ic:'coins',t:'nav.payroll',s:[['cost','nav.pay.cost'],['items','nav.pay.items'],['salaries','nav.pay.sal'],['setup','nav.pay.setup'],['stmt','nav.pay.stmt']]},
- {id:'notes',ic:'note',t:'nav.notes',badge:1,s:[['register','nav.nt.register'],['leaves','nav.nt.leaves'],['letters','nav.nt.letters'],['items','nav.nt.items'],['ot','nav.nt.ot'],['otf','nav.nt.otf'],['review','nav.nt.review'],['future','nav.nt.future'],['loans','nav.nt.loans']]},
+ {id:'notes',ic:'note',t:'nav.notes',badge:1,s:[['register','nav.nt.register'],['leaves','nav.nt.leaves'],['letters','nav.nt.letters'],['items','nav.nt.items'],['review','nav.nt.review'],['future','nav.nt.future'],['loans','nav.nt.loans']]},
  {id:'prepay',ic:'check',t:'nav.pp'},
  {id:'compliance',ic:'globe',t:'nav.cp',s:[['gosi','nav.cp.gosi'],['travel','nav.cp.travel']]},
  {id:'movement',ic:'move',t:'nav.movement',s:[['summary','nav.mv.sum'],['analysis','nav.mv.an']]},
  {id:'nursing',ic:'users',t:'nav.nu'},
  {id:'commission',ic:'coins',t:'nav.cm',s:[['review','nav.cm.rv'],['doctors','nav.cm.dr']]},
+ {id:'overtime',ic:'clock',t:'nav.ovt',s:[['summary','nav.ovt.sum'],['review','nav.ovt.rv'],['feas','nav.ovt.fe']]},
  {id:'leave',ic:'leave',t:'nav.leave'},
  {id:'liab',ic:'liab',t:'nav.liab'},
  {id:'audit',ic:'shield',t:'nav.audit',s:[['register','nav.au.register'],['quality','nav.au.quality']]},
@@ -2074,7 +2226,10 @@ var NAV=[
 if(!PN.notes.length)NAV=NAV.filter(function(g){return g.id!=='notes'});
 if(!D.review)NAV.forEach(function(g){if(g.id==='notes')g.s=g.s.filter(function(x){return ['leaves','letters','items'].indexOf(x[0])<0})});
 if(!D.movement)NAV.forEach(function(g){if(g.id==='movement')g.s=g.s.filter(function(x){return x[0]!=='analysis'})});
-if(!D.otf)NAV.forEach(function(g){if(g.id==='notes')g.s=g.s.filter(function(x){return x[0]!=='otf'})});
+if(!D.otf)NAV.forEach(function(g){if(g.id==='overtime')g.s=g.s.filter(function(x){return x[0]!=='feas'})});
+if(!(D.otrs&&D.otrs.length))NAV.forEach(function(g){if(g.id==='overtime')g.s=g.s.filter(function(x){return x[0]!=='review'})});
+if(!(D.otrs&&D.otrs.length)&&!D.otf)NAV=NAV.filter(function(g){return g.id!=='overtime'});
+if(!D.agents)NAV=NAV.filter(function(g){return g.id!=='agents'});
 if(!D.pstmt)NAV.forEach(function(g){if(g.id==='payroll')g.s=g.s.filter(function(x){return x[0]!=='stmt'})});
 if(!D.sset)NAV.forEach(function(g){if(g.id==='payroll')g.s=g.s.filter(function(x){return x[0]!=='setup'})});
 if(!D.salary)NAV.forEach(function(g){if(g.id==='payroll')g.s=g.s.filter(function(x){return x[0]!=='salaries'})});
@@ -2096,6 +2251,7 @@ function show(g,s,keepScroll){
   if(G.s){var ok=G.s.filter(function(x){return x[0]===s}).length;if(!ok)s=G.s[0][0]}else s=null;
   curG=g;curS=s;var id='p-'+g+(s?'-'+s:'');var p=document.getElementById(id);if(!p){curG='overview';curS=null;p=document.getElementById('p-overview')}
   $$('.panel').forEach(function(x){x.classList.remove('active','in')});p.classList.add('active');
+  if(typeof loadOffice==='function'){if(g==='agents'&&s==='office')loadOffice();else unloadOffice()}
   buildNav();var tt=titleOf(curG,curS);if(LANG==='both'){$('#h-title').textContent=tt.ar;$('#h-sub').textContent=tt.en}else{$('#h-title').textContent=pick(tt,LANG);$('#h-sub').textContent=pick(uo('hdr.sub'),LANG)}
   requestAnimationFrame(function(){requestAnimationFrame(function(){p.classList.add('in');runCounters(p)})});
   if(!keepScroll)$('#main').scrollTop=0;
@@ -2104,7 +2260,7 @@ function show(g,s,keepScroll){
 }
 function setLang(l){LANG=l;try{localStorage.setItem('hrcc-lang',l)}catch(e){}applyStatic();buildAll();show(curG,curS,true)}
 /* ---------- events ---------- */
-wireSS();wireOTF();wirePS();
+wireSS();wireOTF();wirePS();wireOvs();wireAgents();
 if(SL){[['#sl-br','br'],['#sl-job','job'],['#sl-nat','nat'],['#sl-met','met']].forEach(function(x){$(x[0]).addEventListener('change',function(e){sls[x[1]]=e.target.value;buildSalaries()})});$('#sl-xl').addEventListener('click',exportSalaries)}
 
 if(MV){[['#mva-per','per'],['#mva-br','br'],['#mva-job','job'],['#mva-nat','nat']].forEach(function(x){$(x[0]).addEventListener('change',function(e){mvs[x[1]]=e.target.value;buildMovementAn()})});$('#mva-xl').addEventListener('click',exportMovement)}

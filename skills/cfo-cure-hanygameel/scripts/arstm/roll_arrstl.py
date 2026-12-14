@@ -19,7 +19,8 @@ for row in json.load(open(rf)):
     if len(rr) != 1: raise SystemExit(f'no unique row {sub} {br}')
     r = rr[0]; u0 = unl(r)
     r[C['pay']] = round(r[C['pay']] + amt, 2); r[C['now']] = round(r[C['now']] - amt, 2)
-    r[C['plater' if ym > r[C['D']][:7] else 'pin']] = round(r[C['plater' if ym > r[C['D']][:7] else 'pin']] + amt, 2)
+    col = 'plater' if ym > (r[C['D']] or '0000-00')[:7] else 'pin'     # no settlement date -> every month is after it (14 Dec 2026)
+    r[C[col]] = round(r[C[col]] + amt, 2)
     r[C['lastpay']] = max(r[C['lastpay']] or '', dt)
     assert abs(unl(r) - u0) < 0.01, (sub, br)
 a['asof'] = asof
