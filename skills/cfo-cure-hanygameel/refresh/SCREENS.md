@@ -23,7 +23,7 @@ after each step keep the inputs in kit/sql and re-pack the kit (refresh.py pack)
 6. Lease: findings re-check (refresh build) + scripts/lease_add_finding.py for new findings; lease folder files newer than asof.
 7. NPHIES: Gmail 'NPHIES Fees Invoice' PDFs -> scripts/nphinv/add_pdfs.py; booking check S0471; Rafha notices
    (HS_NPHIES_PAYMENT_RECONCLATION since range end) -> scripts/nph/roll_nph.py (new notices -> full build_nph.py).
-8. Supplier dues: 2122001 monthly pull -> scripts/sup/roll_sup.py.
+8. Supplier dues: 2122001 monthly pull -> scripts/sup/roll_sup.py. THEN load the month's statements: Finance-Dept/runs/<month>/ap-supplier-accountant/statement_rec_<month>.csv -> scripts/sup/load_rec.py (due shown only for matched statements; unmatched = 'غير مطابق' + difference; no statement = no due; AME/More Care/Alborg never auto-ticked - prior approval). Never write 'No statement' without checking the Suppliers mail label / AP run.
 9. Tax vouchers / UJV: tax masters created/updated since asof -> scripts/ujv/roll_ujv.py (flag keys must exist in the screen).
 10. Monthly-revenue screens (arhis, docm, dept, cc, dref, costinv/cost/pkg, fc, nphi activity): refresh once the month's insurer revenue
     is posted (42* credit >= 25% of previous month); otherwise report "waiting for <month> revenue".

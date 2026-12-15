@@ -1,7 +1,0 @@
-dmv1	ALL	174 rows 24s
-dmv2	ALL	25 rows 4s
-dmv3	ALL	112 rows 29s
-dmv4	ALL	80 rows 6s
-dmv5	ALL	1040 rows 23s
-dmv6	ALL	792 rows 2s
-DONE

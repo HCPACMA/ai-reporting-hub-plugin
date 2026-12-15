@@ -14,3 +14,6 @@
 - Due method: balance at cut-off − later payments − later non-cash reductions (e.g. water deductions, fee reversals). Never clip a due to the balance; if a due exceeds the balance the method is wrong — stop.
 - Prior-approval suppliers are matched by supplier CODE from the site config, never by name.
 - Negative branch balances from old inter-branch payments (liability booked in another branch) are explained as info, not payables.
+
+## Hany 15/12/2026
+- A supplier whose statement is NOT matched (difference beyond SAR 1, whatever its cause or date) is never put in the bank file, not even the Cure-agreed part. It stays listed with its due and the difference until the statement matches.
