@@ -12255,7 +12255,11 @@ if(msec && H){
     o.calcDue = o.due || 0;
     if(o.kind === 'calc' && !(o.rec && o.rec.st === 'M')){ o.due = 0; o.dueTxt = o.rec ? (o.rec.st === 'D' ? 'غير مطابق' : 'الكشف لم يُقرأ') : (o.calcDue > 0 ? 'لا يوجد كشف' : ''); o.narr = 'لا يوجد مستحق'; }
     o.pre = PRE_APPROVAL.has(o.r.c);   /* AME, More Care, Alborg: prior approval before payment (Hany) - never ticked automatically */
-    o.auto = !o.pre && !!(o.rec && o.rec.st === 'M' && o.due >= 1 && !(o.laterRet > 0 && o.laterRet >= o.due - 0.005) && r.iban && r.acct);
+    /* Hany 17 Dec 2026: a purchase return / credit note is deducted in the month it is booked (not from an older due).
+       The only block is OVERPAYMENT: if paying the due would turn the supplier's latest Cure balance into a debit (we would pay more than we owe) */
+    o.curBal = balAt(r, MS[MS.length - 1]);
+    o.overpay = o.kind === 'calc' && o.due > 0 && o.due > Math.max(0, o.curBal) + 0.005 ? r2(o.due - Math.max(0, o.curBal)) : 0;
+    o.auto = !o.pre && !!(o.rec && o.rec.st === 'M' && o.due >= 1 && !o.overpay && r.iban && r.acct);
     return o;
   }
   const isSel = o => { const k = st.m + '|' + o.r.c; return k in st.over ? st.over[k] : o.auto; };
@@ -12332,10 +12336,10 @@ if(msec && H){
     const body = c1.querySelector('#sup-body');
     body.innerHTML = list.map(o => {
       const [pc, pt] = statusOf(o), open = st.open.has(o.r.c), cs = isSel(o), can = o.due > 0 && o.r.iban && o.r.acct;
-      const warn = o.laterRet > 0 && o.due > 0 && o.laterRet >= o.due - 0.005 ? ' title="A later return / credit note equals this amount"' : '';
+      const warn = o.overpay ? ` title="السداد يقلب رصيد المورد مدين بـ ${n2(o.overpay)} (رصيده الحالي في Cure ${n2(o.curBal)}) — لا يُحدَّد تلقائياً"` : (o.laterRet > 0 ? ' title="مرتجع / إشعار دائن بعد تاريخ القطع — يُخصم في شهر تسجيله"' : '');
       return `<tr class="clk" data-c="${o.r.c}"><td><input type="checkbox" class="sup-ck" data-c="${o.r.c}" ${cs ? 'checked' : ''} ${can ? '' : 'disabled'} aria-label="Include ${esc(o.r.c)} in the bank file"></td><td>${o.r.c}</td><td>${esc(o.r.n)}<span class="sm">${esc(o.r.en || '')}</span></td>
         <td class="n">${typeof o.r.d === 'number' ? o.r.d : (o.r.d || '—')}</td><td>${o.cut || '—'}</td><td class="n">${o.kind === 'calc' ? n2(o.balC) : '—'}</td><td class="n"${o.excl ? ` title="لا يُخصم: سداد فواتير بعد تاريخ القطع · ${o.matchedPays.join(' ، ')}"` : ''}>${o.kind === 'calc' ? n2(o.later) : '—'}${o.excl ? ` <span class="pill na" style="font-size:10px">−${n2(o.excl)} فواتير لاحقة</span>` : ''}</td><td class="n"${warn}>${o.kind === 'calc' && o.laterRet ? n2(o.laterRet) : ''}</td>
-        <td class="n"><b>${o.kind === 'calc' ? (o.dueTxt ? `<span class="cst-sub" title="Calculated from Cure: ${n2(o.calcDue)}">${o.dueTxt}</span>` : n2(o.due) + (o.pre && o.due > 0 ? '<br><span class="cst-sub" title="Prior approval needed before payment">اعتماد مسبق</span>' : '')) : '—'}</b></td><td class="n">${n2(o.endBal)}</td><td class="n">${o.rec ? (o.stmt === null ? '—' : n2(o.stmt)) : ''}</td><td class="n ${o.diff && Math.abs(o.diff) >= 1 ? 'neg' : ''}">${o.diff === undefined || o.diff === null ? '' : n2(o.diff)}</td><td>${pill(pc, pt)}${o.over > 0 ? ' ' + pill('warn', 'Capped to balance') : ''}</td></tr>` +
+        <td class="n"><b>${o.kind === 'calc' ? (o.dueTxt ? `<span class="cst-sub" title="Calculated from Cure: ${n2(o.calcDue)}">${o.dueTxt}</span>` : n2(o.due) + (o.pre && o.due > 0 ? '<br><span class="cst-sub" title="Prior approval needed before payment">اعتماد مسبق</span>' : '') + (o.overpay ? `<br><span class="cst-sub" style="color:var(--warning)" title="رصيده الحالي في Cure ${n2(o.curBal)}">يقلب الرصيد مدين ${n2(o.overpay)}</span>` : '')) : '—'}</b></td><td class="n">${n2(o.endBal)}</td><td class="n">${o.rec ? (o.stmt === null ? '—' : n2(o.stmt)) : ''}</td><td class="n ${o.diff && Math.abs(o.diff) >= 1 ? 'neg' : ''}">${o.diff === undefined || o.diff === null ? '' : n2(o.diff)}</td><td>${pill(pc, pt)}${o.over > 0 ? ' ' + pill('warn', 'Capped to balance') : ''}</td></tr>` +
         (open ? `<tr class="det"><td colspan="13">${ledgerDetail(o)}</td></tr>` : '');
     }).join('') || '<tr><td colspan="13" style="color:var(--ink-faint)">No suppliers match.</td></tr>';
     const cl = list.filter(o => o.kind === 'calc'), sm = f => r2(list.reduce((s, o) => s + (f(o) || 0), 0));
