@@ -1,0 +1,907 @@
+{
+ "asof": "2026-12-19",
+ "win": {
+  "ledger": "2026-01-01",
+  "invoice": "2026-11-01",
+  "end": "2027-01-01",
+  "asof": "2026-12-19"
+ },
+ "items": [
+  {
+   "job": "gl_annual",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_annual_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_annual",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_annual_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_annual",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_annual_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_annual",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_annual_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_cc",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_cc_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_cc",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_cc_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_cc",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_cc_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_cc",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_cc_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_drcr",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_drcr_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_drcr",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_drcr_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_drcr",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_drcr_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_drcr",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_drcr_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_open",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_open_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_open",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_open_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_open",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_open_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_open",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_open_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_tb",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_tb_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_tb",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_tb_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_tb",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_tb_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_tb",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_tb_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_adj",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_adj_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_adj",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_adj_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_adj",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_adj_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_adj",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_adj_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_ret",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_ret_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_ret",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_ret_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_ret",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_ret_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_ret",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_ret_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_mv",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_mv_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_mv",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_mv_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_mv",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_mv_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_mv",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_mv_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_gl",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_gl_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_gl",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_gl_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_gl",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_gl_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_gl",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_gl_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_nm",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_nm_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_nm",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_nm_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_nm",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_nm_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_pin_nm",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_pin_nm_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_cls",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_cls_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_cls",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_cls_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_cls",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_cls_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "vat_cls",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/vat_cls_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "yec",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/yec_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "yec",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/yec_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "yec",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/yec_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "yec",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/yec_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "lease_chk",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/lease_chk_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "lease_chk",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/lease_chk_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "lease_chk",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/lease_chk_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "lease_chk",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/lease_chk_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cn",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cn_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cn",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cn_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cn",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cn_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cn",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cn_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cn_nm",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cn_nm_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cn_nm",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cn_nm_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cn_nm",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cn_nm_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cn_nm",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cn_nm_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "exp_monthly",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/exp_monthly_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "exp_monthly",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/exp_monthly_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "exp_monthly",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/exp_monthly_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "exp_monthly",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/exp_monthly_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_ctrl",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_ctrl_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_ctrl",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_ctrl_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_ctrl",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_ctrl_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_ctrl",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_ctrl_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_vatgl",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_vatgl_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_vatgl",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_vatgl_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_vatgl",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_vatgl_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_vatgl",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_vatgl_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_invm",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_invm_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_invm",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_invm_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_invm",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_invm_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_invm",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_invm_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_uj",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_uj_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_uj",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_uj_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_uj",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_uj_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_uj",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_uj_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_vchk",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_vchk_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_vchk",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_vchk_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_vchk",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_vchk_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "aud_vchk",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/aud_vchk_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_daily",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_daily_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_daily",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_daily_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_daily",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_daily_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_daily",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_daily_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_doc",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_doc_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_doc",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_doc_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_doc",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_doc_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_doc",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_doc_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_cash",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_cash_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_cash",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_cash_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_cash",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_cash_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_cash",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_cash_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_vis",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_vis_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_vis",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_vis_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_vis",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_vis_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "inv_vis",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/inv_vis_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_mon",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_mon_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_mon",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_mon_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_mon",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_mon_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "gl_mon",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/gl_mon_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cc_mon",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cc_mon_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cc_mon",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cc_mon_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cc_mon",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cc_mon_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "cc_mon",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/cc_mon_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "zak_lines",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/zak_lines_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "zak_lines",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/zak_lines_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "zak_lines",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/zak_lines_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "zak_lines",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/zak_lines_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_bal",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_bal_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_bal",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_bal_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_bal",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_bal_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_bal",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_bal_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_open",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_open_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_open",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_open_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_open",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_open_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_open",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_open_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_cc3",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_cc3_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_cc3",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_cc3_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_cc3",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_cc3_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "bd_cc3",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/bd_cc3_04.sql",
+   "batch": "A"
+  },
+  {
+   "job": "norm",
+   "br": "01",
+   "branch": "Riyadh",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/norm_01.sql",
+   "batch": "A"
+  },
+  {
+   "job": "norm",
+   "br": "02",
+   "branch": "BUR1",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/norm_02.sql",
+   "batch": "A"
+  },
+  {
+   "job": "norm",
+   "br": "03",
+   "branch": "BUR2",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/norm_03.sql",
+   "batch": "A"
+  },
+  {
+   "job": "norm",
+   "br": "04",
+   "branch": "Rafha",
+   "sql": "/home/claude/work/kit/refresh/runs/20261219/sql/norm_04.sql",
+   "batch": "A"
+  }
+ ]
+}

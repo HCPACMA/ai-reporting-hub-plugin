@@ -280,7 +280,7 @@ def parse(kind, s):
 
 # ----------------------------------------------------------------------------- run bookkeeping
 def cur_run():
-    rs = sorted(glob.glob(os.path.join(RUNS, '*')))
+    rs = sorted(d for d in glob.glob(os.path.join(RUNS, '*')) if os.path.basename(d)[:1].isdigit() and os.path.isdir(d))   # own-step packs (p2_*, dmv*) are not refresh runs
     if not rs: raise SystemExit('no run planned — run: refresh.py plan')
     return rs[-1]
 

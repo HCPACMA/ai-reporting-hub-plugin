@@ -8,7 +8,10 @@ unmatched credits = still without details. Existing rows keep their sender/hint 
 import re, json, sys, collections
 html, lf, cf, asof = sys.argv[1:5]
 U = json.loads(re.search(r"^DATA\.unalloc\s*=\s*(.*);\s*$", open(html, encoding='utf8').read(), re.M).group(1))
-L = json.load(open(lf, encoding='utf8')); C = json.load(open(cf, encoding='utf8'))
+def _rows(p):   # accepts a decoded list or the raw cure_run_query / Windows-runner result {"result": "<json>"}
+    x = json.load(open(p, encoding='utf8'))
+    return json.loads(x['result']) if isinstance(x, dict) else x
+L = _rows(lf); C = _rows(cf)
 BR = {'الرياض': '01', 'بريدة 1': '02', 'بريدة 2': '03', 'رفحاء': '04'}
 f = lambda x: round(float(x), 2)
 cred = [dict(v=r['v'], d=r['d'], a=f(r['cr']), ds=(r['ds'] or '').strip(), st=r['st']) for r in L if f(r['cr']) > 0 and BR[r['_branch']] == '01']

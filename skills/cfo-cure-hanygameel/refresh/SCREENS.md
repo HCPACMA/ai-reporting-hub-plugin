@@ -40,3 +40,9 @@ tar res -> stage -> `refresh.py ingest <job> <br> --file`. 128 calls in ~70 s. S
 Template of the own-step pack: CFO-Cure-Kit\runs\p2_20261214 (26 SQL). dmv delta: runs\dmv20261214 (6 SQL from kit/sql/cashflow_direct_voucher_level.sql with VM_DATE >= 1 Jan of the open year) + dmv/merge_dec14.py.
 AR Audit chain on the PC: _arx_review\run_full_1214.ps1 (merge_<date>.py -> scan_files.ps1 -> ocr.py 4 -> ocr2.py -> match.py).
 Note: gl_annual ingest drops years after the as-of year (open JV1-27/00001 dated 1 Jan 2027 broke build_cfd on 14 Dec).
+
+## Run notes (19 Dec 2026)
+- Own-step packs (p2_*, dmv*, nph*) sit beside the runs; cur_run() ignores them. Merge the dmv delta (dmv/merge_dec<dd>.py) BEFORE `refresh.py build` (build_cfd gate).
+- AR receipts: scripts/arstm/receipts_from_pull.py <ar_cm> <ar_jv> '<created after>' receipts.json [skip vouchers] -> roll_arstm + roll_arrstl -> tie_ar.
+- NPHIES with new notices: runs/nph<date> (sql/nph_runner_sql) -> scripts/nph/inputs_from_runner.py -> build_nph.py -> replace DATA.nph.
+- Unpack the kit on the PC with `cp -rf kit/. ./` (tar cannot overwrite without delete permission).
