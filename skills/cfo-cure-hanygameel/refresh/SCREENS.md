@@ -46,3 +46,4 @@ Note: gl_annual ingest drops years after the as-of year (open JV1-27/00001 dated
 - AR receipts: scripts/arstm/receipts_from_pull.py <ar_cm> <ar_jv> '<created after>' receipts.json [skip vouchers] -> roll_arstm + roll_arrstl -> tie_ar.
 - NPHIES with new notices: runs/nph<date> (sql/nph_runner_sql) -> scripts/nph/inputs_from_runner.py -> build_nph.py -> replace DATA.nph.
 - Unpack the kit on the PC with `cp -rf kit/. ./` (tar cannot overwrite without delete permission).
+- AR Audit «What the documents show» (Hany 20 Dec 2026): the card starts with the live open findings of ALL 2026 receipts (DATA.arx.live, rebuilt every refresh); the page-by-page read-out below is the Sep 2026 deep review. Resolved items are removed (NEXtCARE double payment: DATA.arx.dups = []). GlobeMed rebates (DATA.arx.rebates) are re-checked against every new GlobeMed settlement (Jul–Sep 2026: 10 missing credit notes 62,507.90).
