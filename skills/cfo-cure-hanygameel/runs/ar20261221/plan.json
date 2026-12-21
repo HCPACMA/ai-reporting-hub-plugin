@@ -1,0 +1,1 @@
+{"items": [{"job": "ar_cm", "br": "ALL", "branch": "ALL", "sql": "ar_cm.sql", "fmt": "json"}, {"job": "ar_jv", "br": "ALL", "branch": "ALL", "sql": "ar_jv.sql", "fmt": "json"}, {"job": "ar_br", "br": "ALL", "branch": "ALL", "sql": "ar_br.sql", "fmt": "json"}, {"job": "vst", "br": "ALL", "branch": "ALL", "sql": "vst.sql", "fmt": "json"}]}

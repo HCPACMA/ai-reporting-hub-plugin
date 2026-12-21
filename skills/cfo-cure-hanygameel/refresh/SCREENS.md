@@ -47,3 +47,21 @@ Note: gl_annual ingest drops years after the as-of year (open JV1-27/00001 dated
 - NPHIES with new notices: runs/nph<date> (sql/nph_runner_sql) -> scripts/nph/inputs_from_runner.py -> build_nph.py -> replace DATA.nph.
 - Unpack the kit on the PC with `cp -rf kit/. ./` (tar cannot overwrite without delete permission).
 - AR Audit «What the documents show» (Hany 20 Dec 2026): the card starts with the live open findings of ALL 2026 receipts (DATA.arx.live, rebuilt every refresh); the page-by-page read-out below is the Sep 2026 deep review. Resolved items are removed (NEXtCARE double payment: DATA.arx.dups = []). GlobeMed rebates (DATA.arx.rebates) are re-checked against every new GlobeMed settlement (Jul–Sep 2026: 10 missing credit notes 62,507.90).
+- AR Audit statuses (Hany 21 Dec 2026): scripts/arx/make_delta.py writes UPD for every status change (O->P, ->C) of vouchers already in arx_cure, so posted receipts never stay 'still Open'; run make_delta from a FRESH ar_br/ar_cm pull on the day of the refresh. build_at.py takes the Desk html as 8th arg (GlobeMed block = current DATA.arx.rebates). Deep-review rows (DATA.arx.rows): statuses refreshed from ar_br/BP/JV pulls; 'late' (registered after the bank date) is never a finding; a finding whose evidence was later attached (e.g. BP3-26/00001 outgoing advice) is closed. match.py: no hard-coded NEXtCARE notes; refund note only while the refund voucher is unposted.
+
+## AR statement — period settlements & closures (21 Dec 2026)
+- Before receipts_from_pull run scripts/arstm/split_period.py <ar_cm> <ar_jv> '<created after>' period.json skip.txt [prev receipts.json].
+  It catches «سداد تصفية/ضريبة ... عن الفترة من X الى Y» (spread pro-rata on remaining of those months, branch of the DB) and
+  «اقفال مرفوضات» JVs (spread on all open lines of the customer across branches; arrstl on the DB branch, column rej).
+- receipts_from_pull ... $(cat skip.txt) -> roll_arstm -> roll_arrstl -> scripts/arstm/apply_period.py <Desk> period.json <asof> -> tie_ar.py (0 diff).
+- Do not move a customer's settlement date D for a period payment; only a signed settlement moves D.
+- AR Audit — Bupa early-payment rule (21 Dec 2026): after deep rows are refreshed run scripts/arx/bupa_early_pay.py <Desk>.
+  Bupa (100006 / 100007) expected = claim × (1−4%) × 75% (= 72%); immaterial difference (≤1% and ≤1,000 SAR) → note, not a finding. Bupa only.
+- Doctor revenue from invoices (sub-tab docrev, 21 Dec 2026): plan = one item per branch x month of kit/sql/doc_rev_daily.sql ({D0},{D1}, from 2025-01-01),
+  run with run_plan_win.py (≈2 min), then scripts/drev/build_drev.py <Desk> <results dir> <asof>. Template kit/templates/drev.js; demo rule scripts/demo/rules_drev.py.
+  On a refresh re-run only the last 2 months and rebuild (the builder reads every dr_*.json in the folder — keep the older months' files).
+- VAT Audit sub-tabs (21 Dec 2026 — were frozen at Sep/Oct): every refresh, AFTER the vat_ret/vat_tb merge of refresh.py:
+  python3 kit/scripts/vat/plan_vat.py <plan dir> <asof>  -> run_plan_win.py (36 items, ~2 min) -> python3 kit/scripts/vat/build_vat_screens.py <Desk> <results> <asof>.
+  It rebuilds DATA.vatr.inv/.dif/.cm (summary invoices by supply month), .zat (ZATCA status), .dup (double reporting, credit-note coverage, attention feed)
+  and composes the return sales boxes 1-5 of every month from Sep 2026 with the issued insurer summaries (validated on Sep 2026 to the cent).
+  Months in the screens come from the data (patch_vat_ui.py, already applied). SQL in kit/sql/vat/.

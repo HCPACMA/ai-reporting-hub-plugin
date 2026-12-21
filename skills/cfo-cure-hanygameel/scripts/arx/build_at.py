@@ -68,6 +68,15 @@ lv = collections.Counter(x['level'] for x in R)
 D = {'asof': asof, 'n': len(R), 'amt': round(sum(x['amt'] for x in R), 2), 'clean': lv['سليم'], 'note': lv['ملاحظة'], 'review': lv['راجع يدويًا'],
      'files': sum(x['nfiles'] for x in R), 'types': [[lab(k), n] for k, n in types.most_common()], 'rows': rows,
      'openv': sum(1 for x in R if x['status'] == 'O'), 'noatt': sum(1 for x in R if x['nfiles'] == 0), 'gm': A['gm']}
+# optional 8th arg = Desk html: the GlobeMed block follows the CURRENT rebates (DATA.arx.rebates) instead of the 28 Oct / 5 Nov snapshot,
+# and the 5 Nov follow-up table is dropped (Hany 21 Dec 2026: nothing on the AR Audit page may stay stale)
+if len(sys.argv) > 8:
+    import re as _re
+    H = open(sys.argv[8], encoding='utf8').read(); _m = _re.search(r'DATA\.arx\s*=\s*', H); X, _ = json.JSONDecoder().raw_decode(H[_m.end():])
+    BRA = {'RUH': 'الرياض', 'BUR1': 'بريدة 1', 'BUR2': 'بريدة 2', 'RAF': 'رفحاء'}
+    g = dict(D['gm']); g['fu'] = []
+    g['gaps'] = [[BRA.get(r['br'], r['br']), r['ins'], r['m'][5:7] + '/' + r['m'][:4], r['amt'], 0.0, 0.0, 'غير مسجل — ' + (r.get('rep') or '')] for r in X['rebates']['rows']]
+    g['asof'] = X['rebates'].get('asOf'); D['gm'] = g
 head = S[:S.index(K)].replace('added 10 Nov 2026', 'added 10 Nov 2026; rebuilt %s by build_at.py' % asof) if 'rebuilt' not in S[:200] else S[:S.index(K)]
 open(outf, 'w', encoding='utf8').write(head + K + json.dumps(D, ensure_ascii=False) + tail)
 gone = [r['v'] for r in A['rows'] if r['v'] not in {x['v'] for x in rows}]
