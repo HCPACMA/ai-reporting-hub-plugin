@@ -1,0 +1,153 @@
+zf_260901	01	6751 rows 2s
+zc_260901	01	skip
+zf_260901	02	2168 rows 4s
+zc_260901	02	skip
+zf_260901	03	3791 rows 5s
+zc_260901	03	skip
+zf_260901	04	1483 rows 5s
+zc_260901	04	skip
+zf_260908	01	6832 rows 1s
+zc_260908	01	skip
+zf_260908	02	2290 rows 3s
+zc_260908	02	skip
+zf_260908	03	3759 rows 5s
+zc_260908	03	skip
+zf_260908	04	308 rows 1s
+zc_260908	04	skip
+zf_260915	01	7013 rows 1s
+zc_260915	01	skip
+zf_260915	02	2120 rows 3s
+zc_260915	02	skip
+zf_260915	03	4131 rows 5s
+zc_260915	03	skip
+zf_260915	04	0 rows 1s
+zc_260915	04	skip
+zf_260922	01	6791 rows 1s
+zc_260922	01	skip
+zf_260922	02	2242 rows 4s
+zc_260922	02	skip
+zf_260922	03	4144 rows 5s
+zc_260922	03	skip
+zf_260922	04	0 rows 0s
+zc_260922	04	skip
+zf_260929	01	6871 rows 1s
+zc_260929	01	skip
+zf_260929	02	2484 rows 4s
+zc_260929	02	skip
+zf_260929	03	4363 rows 6s
+zc_260929	03	skip
+zf_260929	04	1 rows 0s
+zc_260929	04	skip
+zf_261006	01	6932 rows 2s
+zc_261006	01	skip
+zf_261006	02	2694 rows 4s
+zc_261006	02	skip
+zf_261006	03	4220 rows 5s
+zc_261006	03	skip
+zf_261006	04	8 rows 0s
+zc_261006	04	skip
+zf_261013	01	7003 rows 2s
+zc_261013	01	skip
+zf_261013	02	2596 rows 3s
+zc_261013	02	skip
+zf_261013	03	4339 rows 5s
+zc_261013	03	skip
+zf_261013	04	0 rows 1s
+zc_261013	04	skip
+zf_261020	01	6652 rows 1s
+zc_261020	01	skip
+zf_261020	02	2437 rows 3s
+zc_261020	02	skip
+zf_261020	03	4034 rows 5s
+zc_261020	03	skip
+zf_261020	04	0 rows 0s
+zc_261020	04	skip
+zf_261027	01	20000 rows 3s
+zc_261027	01	20000 rows 2s
+zf_261027	02	7877 rows 10s
+zc_261027	02	skip
+zf_261027	03	17617 rows 20s
+zc_261027	03	skip
+zf_261027	04	1586 rows 5s
+zc_261027	04	skip
+zf_261103	01	3 rows 0s
+zc_261103	01	skip
+zf_261103	02	1 rows 1s
+zc_261103	02	skip
+zf_261103	03	5 rows 0s
+zc_261103	03	skip
+zf_261103	04	1 rows 1s
+zc_261103	04	skip
+zf_261110	01	5 rows 0s
+zc_261110	01	skip
+zf_261110	02	10 rows 0s
+zc_261110	02	skip
+zf_261110	03	7 rows 0s
+zc_261110	03	skip
+zf_261110	04	8 rows 0s
+zc_261110	04	skip
+zf_261117	01	1 rows 0s
+zc_261117	01	skip
+zf_261117	02	2 rows 0s
+zc_261117	02	skip
+zf_261117	03	0 rows 0s
+zc_261117	03	skip
+zf_261117	04	0 rows 0s
+zc_261117	04	skip
+zf_261124	01	4 rows 0s
+zc_261124	01	skip
+zf_261124	02	0 rows 0s
+zc_261124	02	skip
+zf_261124	03	0 rows 0s
+zc_261124	03	skip
+zf_261124	04	0 rows 0s
+zc_261124	04	skip
+zf_261201	01	0 rows 0s
+zc_261201	01	skip
+zf_261201	02	0 rows 0s
+zc_261201	02	skip
+zf_261201	03	0 rows 0s
+zc_261201	03	skip
+zf_261201	04	0 rows 0s
+zc_261201	04	skip
+zf_261208	01	1 rows 0s
+zc_261208	01	skip
+zf_261208	02	0 rows 0s
+zc_261208	02	skip
+zf_261208	03	0 rows 0s
+zc_261208	03	skip
+zf_261208	04	0 rows 0s
+zc_261208	04	skip
+zf_261215	01	1 rows 0s
+zc_261215	01	skip
+zf_261215	02	0 rows 0s
+zc_261215	02	skip
+zf_261215	03	0 rows 0s
+zc_261215	03	skip
+zf_261215	04	0 rows 0s
+zc_261215	04	skip
+zsum	01	skip
+zsumd	01	skip
+zagg	01	skip
+zprob	01	skip
+zunsent	01	skip
+mvacc	01	skip
+zsum	02	skip
+zsumd	02	skip
+zagg	02	skip
+zprob	02	skip
+zunsent	02	skip
+mvacc	02	skip
+zsum	03	skip
+zsumd	03	skip
+zagg	03	skip
+zprob	03	skip
+zunsent	03	skip
+mvacc	03	skip
+zsum	04	skip
+zsumd	04	skip
+zagg	04	skip
+zprob	04	skip
+zunsent	04	skip
+mvacc	04	skip
+DONE

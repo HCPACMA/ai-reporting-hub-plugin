@@ -1,0 +1,7 @@
+taw	Rafha	99 rows 3s
+other	Rafha	124 rows 3s
+disp	Rafha	5401 rows 2s
+glr	Rafha	578 rows 3s
+subs	Rafha	46 rows 2s
+grps	Rafha	24 rows 0s
+DONE

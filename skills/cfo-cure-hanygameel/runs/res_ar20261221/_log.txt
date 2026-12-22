@@ -1,0 +1,5 @@
+ar_cm	ALL	81 rows 3s
+ar_jv	ALL	3 rows 3s
+ar_br	ALL	1327 rows 2s
+vst	ALL	12 rows 2s
+DONE
