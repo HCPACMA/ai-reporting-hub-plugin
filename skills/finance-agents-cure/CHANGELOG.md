@@ -42,3 +42,8 @@
 - Scripts: validate_kit.py, new_period.py, check_build_diff.py.
 - Template: finance-office-3d.html (org chart + animated 3D office).
 - Plugin build: kit added as a third source; agents packaged at plugin root; existing files unchanged.
+
+## 2026-12-23
+- FP&A unit added: fpa-manager + budget-forecast-analyst, performance-analyst, profitability-pricing-analyst (roles.json dept/since, agents/*.md, rules/alfaihaa/fpa.md, model_policy).
+- Desk tab: new sub-tab «الهيكل والمهام الوظيفية» (job descriptions by department); period status note from finance-manager/status_note.md.
+- 3D office: FP&A pod + org chart branch.

@@ -5,7 +5,7 @@ description: Run or set up the AI finance department (finance manager, chief acc
 
 # Finance-Agents-Cure — الإدارة المالية بالذكاء الاصطناعي
 
-A simulated finance department of 9 agents that reviews an EXSYS (Cure) company's books, read-only, with maker/checker and an independent audit.
+A simulated finance department of 13 agents (accounting + FP&A units) that reviews an EXSYS (Cure) company's books, read-only, with maker/checker and an independent audit.
 Spec: `specs/001-ai-finance-department/` · Principles: `.specify/memory/constitution.md` (read it first).
 
 ## Files
@@ -38,6 +38,7 @@ Sub-agents cannot start sub-agents, so the main session runs the department:
 3. **Health check.** `cure_branch_status` — every branch in the site config must answer. Note any that don't.
 4. **Makers (parallel).** Dispatch the requested accountants with the Agent tool (`subagent_type` = role id, e.g. `ai-reporting-hub:ar-insurance-accountant` when installed from the plugin). Prompt each with: site, period, kit path, hub_root, and the specific task if the user gave one. Default = all six.
 5. **Checker.** For each `ready_for_review` handoff dispatch `chief-accountant`. Returned items go back to their maker (max two rounds).
+5b. **FP&A (from 2026-11).** After the chief accountant approves, dispatch `budget-forecast-analyst`, `performance-analyst`, `profitability-pricing-analyst` (parallel), then `fpa-manager` as their checker (max two rounds); it writes `fpa-manager/fpa_pack.md` for the finance manager. Rules: `rules/<site>/fpa.md`. A branch whose month revenue is not posted is reported as waiting, never estimated.
 6. **Audit.** After all approved/blocked, dispatch `internal-auditor` (independent — do not pass it workpapers).
 7. **Consolidate.** Dispatch `finance-manager`; deliver `runs/<period>/finance-manager/summary.md` to the user in Arabic.
 8. **Desk tab.** `python scripts/build_desk_fin.py --site <site>` → `Finance-Dept/desk/fin-dept.js` + `fin-office.html`; publish both BESIDE the Desk's index.html (publish_files, mode patch). index.html is not touched — it already loads `fin-dept.js` (if a Desk copy lacks the include, run `scripts/desk_fin_include.py <index.html>` before republishing it).

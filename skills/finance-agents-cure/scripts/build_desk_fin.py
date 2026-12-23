@@ -74,7 +74,7 @@ def read(p):
 periods = sorted(d for d in os.listdir(runs) if re.fullmatch(r'\d{4}-\d{2}', d)) if os.path.isdir(runs) else []
 if a.periods: periods = [p for p in periods if p in a.periods.split(',')]
 DATA = {'site': site.get('company_name_ar', a.site), 'built': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
-        'roles_def': [{k: r[k] for k in ('id', 'name_ar', 'reports_to', 'kind', 'color')} | {'model': policy.get(r['id'], {}).get('default')} for r in roles],
+        'roles_def': [{k: r.get(k) for k in ('id', 'name_ar', 'name_en', 'reports_to', 'kind', 'dept', 'since', 'color', 'summary_ar', 'responsibilities_ar', 'outputs', 'cadence')} | {'model': policy.get(r['id'], {}).get('default')} for r in roles],
         'periods': []}
 for per in periods:
     base = os.path.join(runs, per)
@@ -84,7 +84,7 @@ for per in periods:
     P = {'period': per, 'summary_html': md(summary), 'audit_html': md(audit), 'audit_rating': rating,
          'log_html': md(read(os.path.join(base, 'run_log.md'))),
          'blockers': section_table(summary, 'موانع الإقفال'), 'role_table': section_table(summary, 'حالة الأدوار'),
-         'headline': '', 'roles': []}
+         'headline': '', 'roles': [], 'note_html': md(read(os.path.join(base, 'finance-manager', 'status_note.md')))}
     m = re.search(r'#{1,4}[^\n]*العنوان[^\n]*\n+(.+?)(?:\n\n|\n#)', summary, re.S)
     if m: P['headline'] = inline(m.group(1).strip())
     reviews = {os.path.basename(f): read(f) for f in glob.glob(os.path.join(base, 'chief-accountant', 'review*.md'))}

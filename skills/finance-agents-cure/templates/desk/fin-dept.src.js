@@ -34,6 +34,12 @@
 #sec-${ID} .cp{font:inherit;font-size:11px;padding:1px 7px;border-radius:6px;border:1px solid var(--cu-line,#d6dde6);background:var(--cu-surf,#fff);cursor:pointer;margin-inline-start:6px}
 #sec-${ID} iframe{width:100%;height:calc(100vh - 230px);min-height:520px;border:1px solid var(--cu-line,#d6dde6);border-radius:12px;background:#111}
 #sec-${ID} code{background:var(--cu-soft,#eef2ff);padding:1px 5px;border-radius:5px;font-size:12px;direction:ltr;unicode-bidi:embed}
+#sec-${ID} .fd-dept{margin-bottom:18px}#sec-${ID} .fd-dept>h3{font-size:16px;margin:0 0 4px}
+#sec-${ID} .fd-roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:8px}
+#sec-${ID} .fd-role{background:var(--cu-surf,#fff);border:1px solid var(--cu-line,#d6dde6);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px;line-height:1.7}
+#sec-${ID} .fd-role h4{margin:0;font-size:15px}#sec-${ID} .fd-role ul{margin:6px 0;padding-inline-start:18px;font-size:13px}
+#sec-${ID} .fd-pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--cu-line,#d6dde6);margin-inline-start:6px;white-space:nowrap}
+#sec-${ID} .fd-pill.new{background:#eef2ff;color:#4338ca;border-color:#c7d2fe}#sec-${ID} .fd-pill.run{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
 #sec-${ID} blockquote{margin:8px 0;padding:8px 12px;border-inline-start:3px solid var(--cu-blue,#0b6fbf);background:var(--cu-soft,#eef5fd);border-radius:6px}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -63,7 +69,7 @@
         <h2>الإدارة المالية بالذكاء الاصطناعي</h2>
         <div class="fd-mute">مخرجات الوكلاء بعد مراجعة رئيس الحسابات والمراجع الداخلي · قراءة فقط من Cure · آخر بناء ${esc(D.built)}</div></div>
         <label class="fd-mute">الفترة <select id="fd-per">${D.periods.map(x=>`<option ${x.period===per?'selected':''}>${x.period}</option>`).join('')}</select></label></div>
-      <div class="fd-tabs">${[['ov','نظرة عامة'],['fi','الملاحظات ('+all.length+')'],['sm','الملخص الإداري'],['au','المراجعة الداخلية'],['lg','سجل التشغيل'],['of','المكتب 3D']]
+      <div class="fd-tabs">${[['ov','نظرة عامة'],['fi','الملاحظات ('+all.length+')'],['sm','الملخص الإداري'],['au','المراجعة الداخلية'],['lg','سجل التشغيل'],['org','الهيكل والمهام الوظيفية'],['of','المكتب 3D']]
         .map(([k,t])=>`<button data-t="${k}" class="${tab===k?'on':''}">${t}</button>`).join('')}</div>
       <div id="fd-body"></div>`;
     sec.querySelector('#fd-per').onchange = e=>{ per = e.target.value; render(); };
@@ -76,6 +82,7 @@
         <div class="fd-k"><b class="${p.blockers.length>1?'bad':''}">${Math.max(0,p.blockers.length-1)}</b><span>موانع إقفال</span></div>
         <div class="fd-k"><b class="${high?'bad':''}">${high}</b><span>ملاحظات عالية</span></div>
         <div class="fd-k"><b>${esc(p.audit_rating||'—')}</b><span>تقييم المراجع الداخلي</span></div></div>
+      ${p.note_html?`<div class="fd-card" style="border-inline-start:4px solid var(--cu-orange,#f5a623)">${p.note_html}</div>`:''}
       ${p.headline?`<div class="fd-card"><b>الخلاصة: </b>${p.headline}</div>`:''}
       ${p.blockers.length>1?`<div class="fd-card"><h3 style="margin-top:0">موانع الإقفال</h3>${tbl(p.blockers)}</div>`:''}
       <div class="fd-card"><h3 style="margin-top:0">حالة الموظفين</h3><div class="fd-tw"><table class="fd-t"><thead><tr>
@@ -114,6 +121,19 @@
     else if(tab==='sm') body.innerHTML = `<div class="fd-card">${p.summary_html||'<p class="fd-mute">لا يوجد ملخص لهذه الفترة.</p>'}</div>`;
     else if(tab==='au') body.innerHTML = `<div class="fd-card">${p.audit_html||'<p class="fd-mute">لم تتم المراجعة الداخلية لهذه الفترة.</p>'}</div>`;
     else if(tab==='lg') body.innerHTML = `<div class="fd-card">${p.log_html||''}</div>`;
+    else if(tab==='org'){
+      const RD = D.roles_def, nm = id => id==='board' ? 'مجلس الإدارة' : ((RD.find(x=>x.id===id)||{}).name_ar||id);
+      const DEPTS = [['management','الإدارة العليا','يقود الإدارة المالية ويعتمد المخرجات النهائية'],['accounting','قسم الحسابات','إقفال الشهر: المحاسبون يُعِدّون ورئيس الحسابات يراجع'],
+        ['fpa','قسم التخطيط والتحليل المالي · FP&A','قراءة الأداء والموازنة والتوقعات والربحية بعد اعتماد الإقفال'],['audit','المراجعة الداخلية (مستقلة)','يفحص المخرجات بدون ما يشوف طريقة إعدادها']];
+      const ran = new Set(p.roles.map(r=>r.id));
+      const card = r => `<div class="fd-role" style="--c:${r.color}"><h4>${esc(r.name_ar)}${r.since&&!D.periods.some(q=>q.roles.some(x=>x.id===r.id))?'<span class="fd-pill new">جديد · أول تشغيل مع إقفال '+esc(r.since)+'</span>':ran.has(r.id)?'<span class="fd-pill run">اشتغل في '+esc(per)+'</span>':''}</h4>
+        <div class="fd-mute">${esc(r.name_en||'')} · يرفع إلى: ${esc(nm(r.reports_to))} · الموديل: ${esc(r.model||'—')} · الدورية: ${esc(({'monthly':'شهري','monthly + on request':'شهري + عند الطلب','monthly / quarterly':'شهري / ربع سنوي','after every maker handoff':'بعد كل ملف من المحاسبين','after the Chief Accountant approves':'بعد اعتماد رئيس الحسابات'})[r.cadence]||r.cadence||'—')}</div>
+        <p style="margin:6px 0">${esc(r.summary_ar||'')}</p><b style="font-size:13px">المهام الوظيفية</b>
+        <ul>${(r.responsibilities_ar||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        ${(r.outputs||[]).length?`<div class="fd-mute">المخرجات: ${(r.outputs||[]).map(x=>`<code>${esc(String(x).replace('runs/<period>/',''))}</code>`).join(' ')}</div>`:''}</div>`;
+      body.innerHTML = `<div class="fd-card"><span class="fd-pill">عدد الموظفين: ${RD.length}</span><span class="fd-pill">عدد الأقسام: ${DEPTS.filter(d=>RD.some(r=>(r.dept||'accounting')===d[0])).length}</span><span class="fd-pill">قراءة فقط من Cure</span><span class="fd-pill">مُعِد ومراجع في كل قسم</span><span class="fd-pill">كل ملاحظة معها دليل</span></div>` +
+        DEPTS.map(([k,t,s])=>{const rs = RD.filter(r=>(r.dept||'accounting')===k); return rs.length?`<div class="fd-dept"><h3>${t} <span class="fd-mute">(${rs.length})</span></h3><div class="fd-mute">${s}</div><div class="fd-roles">${rs.map(card).join('')}</div></div>`:''}).join('');
+    }
     else if(tab==='of') body.innerHTML = `<iframe ${window.FIN_OFFICE_HTML?'':'src="fin-office.html"'} title="المكتب 3D" loading="lazy"></iframe>
       <div class="fd-mute" style="margin-top:6px">نفس المكتب المنشور كصفحة مستقلة: أزرار التكبير والتحريك أسفل يمين المشهد، و⤢ لملاءمة الشاشة.</div>`;
     if(tab==='of' && window.FIN_OFFICE_HTML){ const fr=body.querySelector('iframe'); if(fr) fr.srcdoc = window.FIN_OFFICE_HTML; }

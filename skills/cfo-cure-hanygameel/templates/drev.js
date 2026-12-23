@@ -140,8 +140,8 @@
   }
   const notes = () => el('div','card dm-card', `<h3>How the figures are built</h3><ul class="dm-ul">
     <li>Source: patient invoices and refund invoices in Cure (status posted), per clinic cost centre of the invoice's clinic (RC_CLINICAL_ENTITIES.ORGANIZATION_NO). Not the ledger, so it can differ from Doctor Monthly Analysis (credit notes, timing).</li>
-    <li>Net value = billed amount − discount − patient share (unless billed to the patient) − VAT; refunds are deducted on the refund date. Cash = cash contract or non-credit invoice; insurance = credit invoice.</li>
-    <li>Visits (المراجعين) = distinct patient episodes per day with a positive net value; ${$('dr-ph').checked ? 'all visits' : 'visits with only pharmacy services are not counted'}.</li>
+    <li>Net value = billed amount − discount − patient share (unless billed to the patient) − VAT; refunds are deducted from revenue on the refund date. Cash = cash contract or non-credit invoice; insurance = credit invoice.</li>
+    <li>Visits (المراجعين) = distinct patient episodes per invoice day whose net value is still positive after ALL their refunds (whenever the refund was made) — an invoice fully refunded later is not a visit; ${$('dr-ph').checked ? 'all visits' : 'visits with only pharmacy services are not counted'}.</li>
     <li>Pharmacy = services whose specialty is Pharmacy (30), left out by default. Ancillary transfers = services of specialty 26 ER/dressing, 28 laboratory, 29 x-ray, 44 worker examination, 47 vaccinations on the doctor's invoices.</li></ul>`);
 
   /* ---------- Excel ---------- */
@@ -230,7 +230,7 @@
       const arow = (lab, a, b, qa, qb, f, bold) => ({f, c:[{v:lab, b:bold}, {v:f0(a), b:1}, ...(L ? [{v:f0(b)}, {v:fd(a-b), c:colr(a-b), b:1}, {v:b ? fp(pcd(a,b)) : '—', c:colr(a-b)}] : []), {v:nf0(qa)}, ...(L ? [{v:nf0(qb)}] : []), {v:t.rev ? (a/t.rev*100).toFixed(1)+'%' : '—'}]});
       const arows = ANC.map(x => arow(x[2], t.anc[x[0]], L?L.anc[x[0]]:0, t.ancq[x[0]], L?L.ancq[x[0]]:0)); arows.push(arow('الإجمالي', t.ancT, L?L.ancT:0, t.ancQ, L?L.ancQ:0, '#DCE9F7', 1));
       await table(ac, arows, {rh:32, sz:19, paged: async () => { await newPage('تقرير إيرادات الطبيب من الفواتير (تابع)', M.doc.name, per, ''); }});
-      if(y < PH-110) wrap(`ملاحظة: المصدر فواتير المرضى وفواتير المرتجع في Cure على مركز تكلفة عيادة الطبيب. الصافي بعد الخصم وحصة المريض والضريبة والمرتجعات. المراجعين = حلقات علاج مختلفة في اليوم بقيمة موجبة. ${M.ph ? '' : 'خدمات تخصص الصيدلية غير مشمولة. '}التحويلات = خدمات الطوارئ/الضماد والمختبر والأشعة وفحص العمالة والتطعيمات على فواتير الطبيب، وهي ضمن إيراده. ${rowsA.some(r=>r.part)?'* جزء من الشهر.':''}`, R-4, PW-2*MX-20, {sz:17, c:MUTE});
+      if(y < PH-110) wrap(`ملاحظة: المصدر فواتير المرضى وفواتير المرتجع في Cure على مركز تكلفة عيادة الطبيب. الصافي بعد الخصم وحصة المريض والضريبة والمرتجعات. المراجعين = حلقات علاج مختلفة في يوم الفاتورة قيمتها موجبة بعد خصم كل مرتجعاتها (الفاتورة المرتجعة بالكامل لا تُحسب زيارة). ${M.ph ? '' : 'خدمات تخصص الصيدلية غير مشمولة. '}التحويلات = خدمات الطوارئ/الضماد والمختبر والأشعة وفحص العمالة والتطعيمات على فواتير الطبيب، وهي ضمن إيراده. ${rowsA.some(r=>r.part)?'* جزء من الشهر.':''}`, R-4, PW-2*MX-20, {sz:17, c:MUTE});
     };
     if(models.length > 1){
       const hasL = models.some(m=>m.tL), sub = `${models.length} طبيبًا · ${phTxt}`, kv = k => models.reduce((a,m)=>a+m.t[k],0), kl = k => models.reduce((a,m)=>a+(m.tL?m.tL[k]:0),0), tw = (PW-2*MX-4*14)/5;

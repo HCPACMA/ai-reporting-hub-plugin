@@ -17,10 +17,12 @@ Auto-synced nightly from `D:\Financial Management\Financial Report\AI Reporting 
 ## Agents (AI finance + inventory departments)
 - `ap-supplier-accountant`
 - `ar-insurance-accountant`
+- `budget-forecast-analyst`
 - `chief-accountant`
 - `cost-inventory-accountant`
 - `desk-refresh-auditor`
 - `finance-manager`
+- `fpa-manager`
 - `gl-accountant`
 - `internal-auditor`
 - `inv-auditor`
@@ -33,6 +35,8 @@ Auto-synced nightly from `D:\Financial Management\Financial Report\AI Reporting 
 - `inv-receiving`
 - `inv-valuation`
 - `payroll-accountant`
+- `performance-analyst`
+- `profitability-pricing-analyst`
 - `vat-accountant`
 
 ## Commands

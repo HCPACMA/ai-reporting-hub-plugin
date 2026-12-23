@@ -66,6 +66,34 @@
         "year-end close",
         "the handoff was returned twice"
       ]
+    },
+    "fpa-manager": {
+      "default": "sonnet",
+      "up_to_opus_when": [
+        "board pack or scenario analysis for a decision",
+        "budget for the next year"
+      ]
+    },
+    "budget-forecast-analyst": {
+      "default": "sonnet",
+      "up_to_opus_when": [
+        "a feasibility or pricing study",
+        "the handoff was returned twice"
+      ]
+    },
+    "performance-analyst": {
+      "default": "sonnet",
+      "up_to_opus_when": [
+        "a feasibility or pricing study",
+        "the handoff was returned twice"
+      ]
+    },
+    "profitability-pricing-analyst": {
+      "default": "sonnet",
+      "up_to_opus_when": [
+        "a feasibility or pricing study",
+        "the handoff was returned twice"
+      ]
     }
   },
   "task_overrides": {

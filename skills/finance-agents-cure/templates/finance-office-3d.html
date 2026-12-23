@@ -54,6 +54,8 @@ h2{font-size:20px;margin:34px 0 4px}
 .team{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:0}
 .team .col{display:flex;flex-direction:column;align-items:stretch}
 .team .node{min-width:0}
+.branches{display:flex;gap:26px;justify-content:center;align-items:flex-start;flex-wrap:wrap}.branches>.br{flex:1 1 380px;min-width:0}
+.team.t3{grid-template-columns:repeat(3,1fr)}.brt{text-align:center;font-size:11px;color:var(--muted);margin:6px 0 2px}
 .controls{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:18px;font-size:12px;color:var(--muted)}
 .controls span::before{content:'✓ ';color:#22c55e}
 #sheet{position:fixed;inset-inline:0;bottom:0;max-width:560px;margin:0 auto;background:#0f172a;border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:18px 20px 24px;transform:translateY(105%);transition:transform .3s ease;z-index:20;max-height:78vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
@@ -175,6 +177,26 @@ const ROLES = {
   resp:['مراجعة قيود اليومية','تسوية الإيجارات (IFRS 16)','تقدير المخصصات','تجهيز ميزان المراجعة للإقفال'],
   data:['Cure: الأستاذ العام والقيود'],output:'ميزان مراجعة جاهز للإقفال',
   tasks:['راجع قيود اليومية','سوّى الإيجارات والمخصصات']},
+ fpa:{name:'مدير التخطيط والتحليل المالي',short:'مدير FP&A',color:'#6366f1',reports:'المدير المالي',
+  summary:'يقود قسم التخطيط والتحليل المالي: يحوّل أرقام الإقفال المعتمدة إلى قراءة للأداء وتوقعات وتوصيات للإدارة.',
+  resp:["توزيع مهام القسم على المحللين ومراجعة مخرجاتهم قبل رفعها (مُعِد ومراجع داخل القسم)", "إعداد حزمة الأداء الشهرية للمدير المالي ومجلس الإدارة: الفعلي مقابل الموازنة ومقابل نفس الفترة من العام الماضي", "قيادة إعداد الموازنة السنوية وتحديث التوقعات (Rolling Forecast) كل شهر", "تحليل السيناريوهات وأثر القرارات (توسعات، تسعير، توظيف) قبل اعتمادها", "ربط مؤشرات الأداء (KPIs) بالفروع والأقسام والأطباء ومتابعتها شهرياً", "التأكد إن كل رقم في التحليل يطابق ميزان المراجعة المعتمد من رئيس الحسابات"],
+  data:["الإقفال المعتمد", "CFO Modeling Desk"],output:'fpa_pack.md + handoff.json',
+  tasks:["يجهّز حزمة الأداء الشهرية", "يراجع ملفات المحللين"]},
+ bud:{name:'محلل الموازنة والتوقعات',short:'الموازنة والتوقعات',color:'#0d9488',reports:'مدير التخطيط والتحليل المالي',
+  summary:'يبني الموازنة ويحدّث التوقعات ويتابع الفعلي مقابل المخطط والسيولة في الأسابيع القادمة.',
+  resp:["إعداد الموازنة السنوية التقديرية بالفرع والقسم ومركز التكلفة (إيرادات، رواتب، مصاريف، استثمارات)", "مقارنة الفعلي بالموازنة شهرياً وتحديد الانحرافات الجوهرية", "تحديث توقعات الإيراد (SARIMA) وتوقع نهاية السنة كل شهر، وقياس دقة توقع الشهر السابق", "تحديث التدفق النقدي المتوقع لـ 13 أسبوع ومتابعة الفرق بين المتوقع والفعلي", "اختبار حساسية الفرضيات الأساسية: عدد المراجعين، نسبة الرفض، تأخر تحصيل شركات التأمين"],
+  data:["ميزان المراجعة المعتمد", "Revenue Forecast", "13-Week Cash Flow"],output:'budget_vs_actual_<period>.xlsx + handoff.json',
+  tasks:["يقارن الفعلي بالموازنة", "يحدّث توقع الإيراد", "يحدّث التدفق النقدي 13 أسبوع"]},
+ perf:{name:'محلل الأداء والانحرافات',short:'الأداء والانحرافات',color:'#ea580c',reports:'مدير التخطيط والتحليل المالي',
+  summary:'يشرح ليه الأرقام اتغيرت: انحرافات الإيراد والتكلفة والربح بالفرع والقسم والطبيب.',
+  resp:["التعليق على انحرافات قائمة الدخل والميزانية الشهرية فوق حد الأهمية: السبب والأثر والإجراء المقترح", "تحليل أداء الفروع والأقسام ومراكز التكلفة مقابل العام الماضي، مع التطبيع وبدونه", "تحليل أداء الأطباء: الإيراد وعدد المراجعين والتحويل للعيادات المساعدة مقابل تكلفة الطبيب", "متابعة مؤشرات التشغيل: إيراد المراجع، نسبة النقدي إلى التأمين، أيام التحصيل", "رصد الاتجاهات غير الطبيعية وإحالتها للمحاسب المختص"],
+  data:["Deep Analysis", "Doctor Monthly Analysis", "Normalization"],output:'variance_commentary_<period>.md + handoff.json',
+  tasks:["يكتب تعليق الانحرافات", "يحلل أداء الفروع والأقسام", "يحلل أداء الأطباء"]},
+ prof:{name:'محلل الربحية والتسعير',short:'الربحية والتسعير',color:'#a16207',reports:'مدير التخطيط والتحليل المالي',
+  summary:'يقيس ربحية الخدمة وشركة التأمين والعقد، ويقترح تعديلات الأسعار والخصومات بالأرقام.',
+  resp:["ربحية الخدمة: سعر البيع مقابل تكلفة الخدمة ومقابل تسعيرة شركات التأمين", "ربحية شركة التأمين: الإيراد بعد الرفض والخصومات وتعجيل الدفع ومدة التحصيل", "قياس أثر الخصومات وعمولات حجم العمل على الهامش", "دراسات جدوى وتسعير الخدمات والتوسعات الجديدة", "مقارنة هوامش ونمو المجموعة بشركات القطاع المدرجة"],
+  data:["Service Cost", "AR Audit", "Trading Comps"],output:'profitability_<period>.xlsx + handoff.json',
+  tasks:["يحسب ربحية الخدمة", "يحلل ربحية شركات التأمين", "يقيس أثر الخصومات"]},
  audit:{name:'المراجع الداخلي',short:'المراجع الداخلي',color:'#ef4444',reports:'المدير المالي (مستقل)',
   summary:'يفحص المخرجات بشكل مستقل، بدون ما يشوف طريقة إعدادها، عشان ما يكون الموظف يراجع نفسه.',
   resp:['فحص عينات من كل ملف معتمد','التحقق من الأرقام مقابل المصدر','رفع تقرير مستقل للمدير المالي','متابعة إغلاق الملاحظات'],
@@ -182,7 +204,8 @@ const ROLES = {
   tasks:['يتجول ويفحص عينة مستقلة']}
 };
 const ACCT = ['ar','ap','vat','payroll','cost','gl'];
-const POS = {cfo:[0,-8.6],chief:[0,-2.4],ar:[-2,2.35],ap:[0,2.35],vat:[2,2.35],payroll:[-2,3.45],cost:[0,3.45],gl:[2,3.45],audit:[9,-3.4]};
+const FPA = ['bud','perf','prof'];
+const POS = {cfo:[0,-8.6],chief:[0,-2.4],ar:[-2,2.35],ap:[0,2.35],vat:[2,2.35],payroll:[-2,3.45],cost:[0,3.45],gl:[2,3.45],audit:[9,-3.4],fpa:[-9,-2.6],bud:[-10.8,1.6],perf:[-9,1.6],prof:[-7.2,1.6]};
 const FACING_UP = {ar:1,ap:1,vat:1}; // back row of the bench, turned to face the planter
 const nowTask = {}; Object.keys(ROLES).forEach(k=>nowTask[k]=ROLES[k].tasks[0]);
 
@@ -190,8 +213,11 @@ const nowTask = {}; Object.keys(ROLES).forEach(k=>nowTask[k]=ROLES[k].tasks[0]);
 function nodeHTML(id,big){const r=ROLES[id];return `<div class="node${big?' big':''}" style="--c:${r.color}" data-id="${id}"><b>${r.name}</b><small>يرفع إلى: ${r.reports}</small></div>`}
 document.getElementById('org').innerHTML =
  `<div class="lvl">${nodeHTML('cfo',true)}<div class="dash"><span>تقرير مستقل</span></div>${nodeHTML('audit')}</div>
-  <div class="v"></div><div class="lvl">${nodeHTML('chief',true)}</div><div class="v"></div><div class="h"></div>
-  <div class="team">${ACCT.map(id=>`<div class="col"><div class="v"></div>${nodeHTML(id)}</div>`).join('')}</div>
+  <div class="v"></div><div class="branches">
+  <div class="br" style="flex:2 1 560px"><div class="brt">قسم الحسابات</div><div class="lvl">${nodeHTML('chief',true)}</div><div class="v"></div><div class="h"></div>
+  <div class="team">${ACCT.map(id=>`<div class="col"><div class="v"></div>${nodeHTML(id)}</div>`).join('')}</div></div>
+  <div class="br"><div class="brt">قسم التخطيط والتحليل المالي · FP&A</div><div class="lvl">${nodeHTML('fpa',true)}</div><div class="v"></div><div class="h"></div>
+  <div class="team t3">${FPA.map(id=>`<div class="col"><div class="v"></div>${nodeHTML(id)}</div>`).join('')}</div></div></div>
   <div class="controls"><span>صلاحية قراءة فقط</span><span>المُعِد والمراجع</span><span>كل ملاحظة معها دليل</span><span>لا ترحيل ولا اعتماد في Cure</span></div>`;
 document.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>{openSheet(n.dataset.id);focusRole(n.dataset.id);document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'center'})}));
 
@@ -396,6 +422,10 @@ function workCycle(){if(paused||mode!=='sim')return;const id=pick(ACCT),r=ROLES[
     fly('chief','cfo',ROLES.chief.color,()=>{flash('cfo','✓');nowTask.cfo='يراجع ملف '+r.short+' المعتمد'});}
    else{stats.back++;flash('chief','!');log('chief',`رئيس الحسابات أرجع ملف ${r.short} بملاحظة: ينقصه رقم القيد كدليل`);fly('chief',id,'#ef4444',()=>flash(id,'!'))}
    setStats()},900)})}
+function fpaCycle(){if(paused||mode!=='sim')return;const id=pick(FPA),r=ROLES[id],task=pick(r.tasks);nowTask[id]=task;updateNow();
+ log(id,r.name+': '+task);flash(id,'…');setTimeout(()=>{fly(id,'fpa',r.color,()=>{flash('fpa','✓');nowTask.fpa='يراجع ملف '+r.short;
+  setTimeout(()=>fly('fpa','cfo',ROLES.fpa.color,()=>{flash('cfo','✓');nowTask.cfo='يقرأ حزمة الأداء من قسم FP&A'}),900)})},1400)}
+setInterval(fpaCycle,5200);
 function auditCycle(){if(paused||mode!=='sim')return;const id=pick(ACCT);nowTask.audit='يفحص عينة من ملف '+ROLES[id].short;updateNow();
  log('audit',`المراجع الداخلي سحب عينة مستقلة من ملف ${ROLES[id].short}`)}
 
