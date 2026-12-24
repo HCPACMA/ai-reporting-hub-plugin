@@ -873,7 +873,7 @@ d('cm.lead','Checks the monthly commission workbook against Cure: doctor revenue
 d('cm.lead.m','Revenue month {m}, paid with the {p} salary. Source: {s}','شهر الإيراد {m}، يُصرف مع راتب {p}. المصدر: {s}');
 d('cm.k.doc','Doctors in the sheet','الأطباء في الشيت');d('cm.k.doc.n','Total commission in the sheet {a}, paid in item 18: {b}','إجمالي نسب الشيت {a}، والمصروف في بند 18: {b}');
 d('cm.k.bad','Need action','يحتاج إجراء');d('cm.k.bad.n','Revenue, working days or payroll amount is wrong','إيراد أو أيام عمل أو مبلغ مصروف غير صحيح');
-d('cm.k.warn','Notes','ملاحظات');d('cm.k.warn.n','Department revenue to verify, small differences, emergency leave','إيراد أقسام للتحقق، فروق صغيرة، إجازة طارئة');
+d('cm.k.warn','Notes','ملاحظات');d('cm.k.warn.n','Department revenue to verify, small differences','إيراد أقسام للتحقق، فروق صغيرة');
 d('cm.k.ok','Matches Cure','مطابق لـ Cure');d('cm.k.ok.n','Revenue, days and payroll agree','الإيراد والأيام والرواتب متطابقة');
 d('cm.k.un','Branch-data rows not matched','صفوف بيانات الفروع بلا طبيب');d('cm.k.un.n','Total {a}: not part of any doctor commission','إجمالي {a}: غير داخلة في نسبة أي طبيب');
 d('cm.f.st','Show','عرض');d('cm.f.k','Issue type','نوع الملاحظة');
@@ -2087,7 +2087,7 @@ function renderCommission(){
   var rows=CM.rows.filter(cmFilter).sort(function(a,b){var o={bad:0,warn:1,ok:2};return o[a.st]-o[b.st]||(a.n<b.n?-1:1)});
   var h='<thead><tr><th>'+ui('gs.th.code')+'</th><th>'+ui('cm.th.doc')+'</th><th>'+ui('nu.th.br')+'</th><th class="num">'+ui('cm.th.days')+'</th><th class="num">'+ui('cm.th.cash')+'</th><th class="num">'+ui('cm.th.cred')+'</th><th class="num">'+ui('cm.th.comm')+'</th><th>'+ui('cm.th.st')+'</th></tr></thead><tbody>';
   h+=rows.map(function(r){var cls=r.st==='bad'?'rbad':(r.st==='warn'?'rpend':'');
-    return '<tr class="'+cls+'"><td class="mono">'+esc(r.s)+(r.c!==r.s?'<div class="sub2">'+esc(r.c)+'</div>':'')+'</td><td>'+esc(r.n)+'<div class="sub2">'+esc(r.cl)+'</div></td><td>'+esc(r.br)+'</td><td class="num">'+cmPair(r.ds,r.dc,false)+'</td><td class="num">'+cmPair(r.cashS,r.cashC,true)+'</td><td class="num">'+cmPair(r.credS,r.credC,true)+'</td><td class="num">'+cmPair(r.comm,r.pay,true)+'</td><td>'+cmPill(r)+r.iss.map(function(i){return '<div class="fx">'+T(i.t)+'</div>'}).join('')+(r.rules||[]).map(function(i){return '<div class="fx sub2">'+T(i)+'</div>'}).join('')+'</td></tr>'}).join('')+'</tbody>';
+    return '<tr class="'+cls+'"><td class="mono">'+esc(r.s)+(r.c!==r.s?'<div class="sub2">'+esc(r.c)+'</div>':'')+'</td><td>'+esc(r.n)+'<div class="sub2">'+esc(r.cl)+'</div></td><td>'+esc(r.br)+'</td><td class="num">'+cmPair(r.ds,r.dc,false)+'</td><td class="num">'+cmPair(r.cashS,r.cashC,true)+'</td><td class="num">'+cmPair(r.credS,r.credC,true)+'</td><td class="num">'+cmPair(r.comm,r.pay,true)+'</td><td>'+cmPill(r)+r.iss.map(function(i){return '<div class="fx">'+T(i.t)+'</div>'}).join('')+(r.rules||[]).map(function(i){return '<div class="fx sub2">'+T(i)+'</div>'}).join('')+(r.reply?'<div class="fx sub2">↩ '+esc(r.reply)+'</div>':'')+'</td></tr>'}).join('')+'</tbody>';
   $('#t-cm').innerHTML=rows.length?h:'<tbody><tr><td><div class="empty">'+u('pq.empty')+'</div></td></tr></tbody>';
   $('#cm-count').textContent=u('cm.count',{a:rows.length,b:CM.rows.length}).replace(/<[^>]+>/g,'');
 }

@@ -206,6 +206,8 @@ def main():
         shb = {d_['s']: d_['sheetBasis'] for d_ in doctors}.get(staff)
         cashonly = (staff in RUL.get('cashonly', {}) or (basis_of.get(staff) == 'cash' and shb != 'cash_credit')) and not (islab or israd)
         sheet_tot, cure_tot = cashS + credS, cashC + credC
+        exc = RUL.get('excluded', {}).get(staff); acc = RUL.get('rev_accepted', {}).get(staff)
+        if exc: skiprev = True; note_rules.append(I(exc['en'], exc['ar']))
         if cashonly: note_rules.append(I('Paid on cash revenue only: credit revenue is not compared', 'تُحسب نسبته على الإيراد النقدي فقط: الآجل غير مقارن'))
         if skiprev: pass
         elif sheet_tot > 1000 and cure_tot < 0.05 * sheet_tot and not (israd or islab):
@@ -222,15 +224,13 @@ def main():
                                        f'إيراد {nm_ar} في الشيت {s_:,.2f} مقابل Cure {c_:,.2f} (الفرق {dlt:+,.2f})')})
         dcure = dim - l['annual']   # commission days follow the actual days of the month (31 in October)
         dsheet = f(days) if days is not None else None
-        dok = RUL.get('days_ok', {}).get(staff)
+        dok = RUL.get('days_ok', {}).get(staff) 
         if dok:
             note_rules.append(I(dok['en'], dok['ar']))
-        if dsheet is not None and abs(dsheet - dcure) > 0.01 and not dok:
+        if dsheet is not None and abs(dsheet - dcure) > 0.01 and not dok and not exc:
             iss.append({'k': 'days', 'sev': 'bad', 't': I(f'Working days in the sheet {dsheet:g} vs {dcure} from Cure ({dim} days minus {l["annual"]} annual leave)',
                                                           f'أيام العمل في الشيت {dsheet:g} والصحيح من Cure {dcure} ({dim} يوم ناقص {l["annual"]} إجازة سنوية)')})
-        if l['emerg'] and not dok:
-            iss.append({'k': 'emg', 'sev': 'warn', 't': I(f'{l["emerg"]} emergency-leave days in Cure, not deducted from working days (confirm policy)',
-                                                          f'{l["emerg"]} يوم إجازة طارئة في Cure لم تُخصم من أيام العمل (تأكد من السياسة)')})
+        # emergency leave (type 09) is not deducted from working days (policy, Hany 24 Dec 2026): no note
         p = pay.get(staff)
         if not pay:
             pass   # commission not entered in the pay month yet: payment check is skipped
@@ -238,6 +238,11 @@ def main():
             iss.append({'k': 'pay', 'sev': 'bad', 't': I(f'Sheet commission {comm:,.2f} but no item 18 in the {pm} payroll', f'نسبة الشيت {comm:,.2f} ولا يوجد بند 18 في رواتب {pm}')})
         elif p is not None and abs(p - comm) > TOL:
             iss.append({'k': 'pay', 'sev': 'bad', 't': I(f'Payroll item 18 is {p:,.2f} vs sheet commission {comm:,.2f}', f'بند 18 في الرواتب {p:,.2f} مقابل نسبة الشيت {comm:,.2f}')})
+        if acc:
+            moved = [i_ for i_ in iss if i_['k'] == 'rev']
+            if moved:
+                iss = [i_ for i_ in iss if i_['k'] != 'rev']; note_rules.append(I(acc['en'], acc['ar']))
+        rp = RUL.get('replies', {}).get(staff)
         sev = 'bad' if any(i['sev'] == 'bad' for i in iss) else ('warn' if iss else 'ok')
         brs = max(c['br'], key=c['br'].get) if c['br'] else None
         rows.append({'c': code, 's': staff, 'n': str(S.cell(r, 3).value or '').strip(), 'cl': str(S.cell(r, 6).value or '').strip(),
@@ -245,7 +250,7 @@ def main():
                      'ds': dsheet, 'dc': dcure, 'la': l['annual'], 'le': l['emerg'],
                      'cashS': round(cashS, 2), 'cashC': cashC, 'credS': round(credS, 2), 'credC': credC,
                      'med': round(c['med'], 2), 'comm': round(comm, 2), 'pay': p, 'st': sev, 'iss': iss, 'cure_br': c['br'],
-                     'rules': note_rules, 'cashonly': cashonly})
+                     'rules': note_rules, 'cashonly': cashonly, 'reply': rp})
     # Cure doctors with revenue that are not in the commission sheet, and branch rows the sheet ignores
     outside = []
     for s, c in cure.items():
@@ -294,19 +299,19 @@ def write_xlsx(D, path):
     ws['A1'] = f'مراجعة نسب الأطباء — {D["month"]} (تُصرف مع رواتب {D["paid"]})'; ws['A1'].font = Font(name='Arial', bold=True, size=14)
     ws['A2'] = f'الأطباء {S["doctors"]} | يحتاج إجراء {S["bad"]} | ملاحظة {S["warn"]} | سليم {S["ok"]} | إجمالي نسب الشيت {S["sheet_total"]:,.2f} | المصروف بند 18 {S["paid_total"]:,.2f}'
     hd = ['الكود', 'كود Cure', 'الطبيب', 'العيادة', 'الفرع', 'أيام الشيت', 'أيام Cure', 'كاش الشيت', 'كاش Cure', 'آجل الشيت', 'آجل Cure', 'فرق كاش', 'فرق آجل',
-          'نسبة الشيت', 'بند 18 بالرواتب', 'الحالة', 'الملاحظات']
+          'نسبة الشيت', 'بند 18 بالرواتب', 'الحالة', 'الملاحظات', 'الرد على الملاحظات']
     for j, h in enumerate(hd, 1):
         c = ws.cell(4, j, h); c.fill = H; c.font = HF; c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True); c.border = bd
     lab = {'bad': 'يحتاج إجراء', 'warn': 'ملاحظة', 'ok': 'سليم'}
     for i, r in enumerate(sorted(D['rows'], key=lambda x: ({'bad': 0, 'warn': 1, 'ok': 2}[x['st']], x['n'])), 5):
         vals = [r['c'], r['s'], r['n'], r['cl'], r['br'], r['ds'], r['dc'], r['cashS'], r['cashC'], r['credS'], r['credC'], None, None, r['comm'], r['pay'], lab[r['st']],
-                ' | '.join([x['t']['ar'] for x in r['iss']] + ['ملحوظة: ' + x['ar'] for x in r.get('rules', [])])]
+                ' | '.join([x['t']['ar'] for x in r['iss']] + ['ملحوظة: ' + x['ar'] for x in r.get('rules', [])]), r.get('reply')]
         for j, v in enumerate(vals, 1):
             c = ws.cell(i, j, v); c.font = Font(name='Arial', size=10); c.border = bd
         ws.cell(i, 12, f'=H{i}-I{i}'); ws.cell(i, 13, f'=J{i}-K{i}')
         for j in (8, 9, 10, 11, 12, 13, 14, 15): ws.cell(i, j).number_format = '#,##0.00;[Red]-#,##0.00'
         ws.cell(i, 16).fill = fills[r['st']]; ws.cell(i, 17).alignment = Alignment(wrap_text=True, vertical='top')
-    for col, w in zip('ABCDEFGHIJKLMNOPQ', [8, 9, 24, 12, 9, 9, 9, 13, 13, 13, 13, 12, 12, 12, 14, 12, 80]): ws.column_dimensions[col].width = w
+    for col, w in zip('ABCDEFGHIJKLMNOPQR', [8, 9, 24, 12, 9, 9, 9, 13, 13, 13, 13, 12, 12, 12, 14, 12, 80, 50]): ws.column_dimensions[col].width = w
     ws.freeze_panes = 'D5'
     w2 = wb.create_sheet('صفوف بلا طبيب'); w2.sheet_view.rightToLeft = True
     for j, h in enumerate(['الاسم في بيانات الفروع', 'المبلغ', 'الفرع', 'النوع'], 1):

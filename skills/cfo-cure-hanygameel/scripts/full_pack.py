@@ -30,6 +30,8 @@ m1 = a.replace(day=1); m0 = (m1 - dt.timedelta(days=1)).replace(day=1); m2 = (m1
 for x, y in ((m0, m1), (m1, m2)):
     for b, nm in {'01': 'Riyadh', '02': 'BUR1', '03': 'BUR2', '04': 'Rafha'}.items():
         f = f'dr_{x:%y%m}_{b}.sql'; open(f'{out}/sql/{f}', 'w').write(s0.replace('{D0}', str(x)).replace('{D1}', str(y))); items.append({'job': f'dr_{x:%y%m}', 'br': b, 'branch': nm, 'sql': f, 'fmt': 'json'})
+ap = out + '_ap'; subprocess.run(['python3', K + '/scripts/arprice/plan_arprice.py', ap, f'{m0:%Y-%m}', asof], check=True)
+for it in json.load(open(ap + '/plan.json'))['items']: shutil.copy(f"{ap}/sql/{it['sql']}", f"{out}/sql/{it['sql']}"); items.append(it)
 s1 = '\n'.join(l for l in open(K + '/sql/nphinv_lines.sql').read().split('\n') if not l.startswith('--')).replace('{D0}', str(m0))
 open(f'{out}/sql/nphreg_01.sql', 'w').write(s1); items.append({'job': 'nphreg', 'br': '01', 'branch': 'Riyadh', 'sql': 'nphreg_01.sql', 'fmt': 'json'})
 json.dump({'items': items}, open(out + '/plan.json', 'w')); print(len(items), 'items')

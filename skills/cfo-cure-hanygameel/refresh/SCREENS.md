@@ -67,3 +67,7 @@ Note: gl_annual ingest drops years after the as-of year (open JV1-27/00001 dated
   It rebuilds DATA.vatr.inv/.dif/.cm (summary invoices by supply month), .zat (ZATCA status), .dup (double reporting, credit-note coverage, attention feed)
   and composes the return sales boxes 1-5 of every month from Sep 2026 with the issued insurer summaries (validated on Sep 2026 to the cent).
   Months in the screens come from the data (patch_vat_ui.py, already applied). SQL in kit/sql/vat/.
+
+- Insurance price review (section ar-price, 24 Dec 2026), every refresh: python3 kit/scripts/arprice/plan_arprice.py <plan dir> <previous month YYYY-MM> <asof> -> run_plan_win.py (~1 min) ->
+  copy the results over the kept folder (older apl_YYMM_BB.json files stay; first build = 2026-01) -> python3 kit/scripts/arprice/build_arprice.py <Desk> <results> <asof>.
+  Contract price = RC_TARIFF_DETAILS.PRICE - PRICE_DISCOUNT of the contract's tariff. Missing customer code -> refresh kit/cache/customers.json. UI only: scripts/arprice/patch_ui.py. full_pack.py already includes the plan (jobs apl_*, apt, apk, apn).
