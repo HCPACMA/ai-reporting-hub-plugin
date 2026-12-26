@@ -1,0 +1,18 @@
+mact	01	221 rows 5s
+mact	02	131 rows 6s
+mact	03	161 rows 8s
+mact	04	107 rows 4s
+mexp	01	11577 rows 1s
+mexp	02	601 rows 2s
+mexp	03	247 rows 1s
+mexp	04	430 rows 2s
+mdxg	01	348 rows 1s
+mdxg	02	218 rows 1s
+mdxg	03	263 rows 1s
+mdxg	04	221 rows 1s
+mhis	01	7684 rows 5s
+mhis	02	5584 rows 4s
+mhis	03	6423 rows 5s
+mhis	04	4660 rows 2s
+mpay	01	565 rows 0s
+DONE

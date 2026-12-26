@@ -26,8 +26,11 @@ after each step keep the inputs in kit/sql and re-pack the kit (refresh.py pack)
    (HS_NPHIES_PAYMENT_RECONCLATION since range end) -> scripts/nph/roll_nph.py (new notices -> full build_nph.py).
 8. Supplier dues: 2122001 monthly pull -> scripts/sup/roll_sup.py. THEN load the month's statements: Finance-Dept/runs/<month>/ap-supplier-accountant/statement_rec_<month>.csv -> scripts/sup/load_rec.py (due shown only for matched statements; unmatched = 'غير مطابق' + difference; no statement = no due; AME/More Care/Alborg never auto-ticked - prior approval). Never write 'No statement' without checking the Suppliers mail label / AP run. THEN pull the ledger LINES (kit/sql/supplier_ledger_lines.sql, branch ALL, {D0} = first day of the month 4 months before the due month) -> scripts/sup/load_lp.py <Desk> <lines.json> <D0> (Hany 16 Dec 2026: a payment that settles an invoice booked AFTER the cut-off - same amount, paid on/after it - does NOT reduce the due; the screen shows it as «فواتير لاحقة»). Purchase returns / credit notes are deducted in the month they are booked (default «Do not deduct» later returns); a matched supplier is NOT auto-ticked only when paying the due would turn his latest Cure balance into a debit (overpayment) - Hany 17 Dec 2026.
 9. Tax vouchers / UJV: tax masters created/updated since asof -> scripts/ujv/roll_ujv.py (flag keys must exist in the screen).
-10. Monthly-revenue screens (arhis, docm, dept, cc, dref, costinv/cost/pkg, fc, nphi activity): refresh once the month's insurer revenue
-    is posted (42* credit >= 25% of previous month); otherwise report "waiting for <month> revenue".
+10. Monthly-revenue screens: once the month's insurer revenue is posted in ALL 4 branches (42* credit >= 25% of previous month):
+    `scripts/plan_monthly.py <out> <month before> <month after>` -> run_plan_win.py -> `scripts/build_monthly.py <Desk> <res> <drev res> <last YYYY-MM> <asof>`
+    (docm act/exp/ph/emp/pay, dref, arhis, dxg). GATE: the month before must be reproduced ('equal N changed 0', 26 Dec 2026: 201/201 act, 185/185 dref).
+    ccm/cc/dept come from `refresh.py build` (cc_mon; build_ccm.py reads cc_all.json since 26 Dec 2026 - before that it silently re-used the 10 Dec pull).
+    fc (SARIMA), cost, pkg: re-run only if DATA.fc.act of the month differs from the drev totals. costinv (uninvoiced matrix): separate run. Otherwise report "waiting for <month> revenue".
 11. Cash & Bank Audit + Receptionist day review: sql/cash_pull.sql + sql/rec_pull.sql -> scripts/cash/build_cash.py <from_day> <asof> and build_rec.py <from_day> (re-pull from 2 days before the last day: vouchers/closings arrive late).
 11b. HR Command Center: separate artifact, refreshed from the HR chat (hr-cure skill).
 13. DEMO (every full refresh): copy scripts/demo to /home/claude/work/demo, `python3 run.py` (aborts if any DATA blob has no rules_<blob>.py -> write one: money x6.25, counts/ids kept, people -> A.person), leak scan (real names/amounts), pack_for_publish -> render_test -> publish to the Demo artifact https://claude.ai/artifact/2FBBQNi4KUYfnJn87EUbMW and save as Demo\\Demo_Modeling_Desk.html + Financial\\Demo\\Demo_Modeling_Desk.html (standalone: AI Finance tab inlined from demo/fin/).
@@ -71,3 +74,13 @@ Note: gl_annual ingest drops years after the as-of year (open JV1-27/00001 dated
 - Insurance price review (section ar-price, 24 Dec 2026), every refresh: python3 kit/scripts/arprice/plan_arprice.py <plan dir> <previous month YYYY-MM> <asof> -> run_plan_win.py (~1 min) ->
   copy the results over the kept folder (older apl_YYMM_BB.json files stay; first build = 2026-01) -> python3 kit/scripts/arprice/build_arprice.py <Desk> <results> <asof>.
   Contract price = RC_TARIFF_DETAILS.PRICE - PRICE_DISCOUNT of the contract's tariff. Missing customer code -> refresh kit/cache/customers.json. UI only: scripts/arprice/patch_ui.py. full_pack.py already includes the plan (jobs apl_*, apt, apk, apn).
+
+- VAT Audit > Opened Transactions + hint on the return (26 Dec 2026), every refresh after build_vat_screens.py: job zopen (sql/vat/zopen.sql, already in plan_vat.py) ->
+  python3 kit/scripts/vat/build_vat_open.py <Desk> <results> <asof>. The VAT form (GL_VAT_AMT_BY_PERIOD_ITEMS_MV) reads STATUS='P' only, so every open tax document is missing from the return. Report the filing-month count to Hany.
+
+## Run notes (26 Dec 2026)
+- AR: add_claims.py also reads claim transfers between customer codes («... @ 30-11-2026 / تحويل المطالبات بين ...») and opens a zero settlement row for the first claim of a known customer in a branch. split_period.py takes credit notes «VAT_CREDIT_NOTE_FROM d الي d» as column rej over their months and drops note+reversal pairs.
+- AR Audit: after a new month is billed run scripts/arx/claims_from_arstm.py and load claims_add_<date>.json in merge_<date>.py BEFORE match.py (else 'claim month' has no base).
+- VAT reconciliation: rent invoiced with VAT = credits LESS cancelled invoices (Nov 2026: 932,065.22 cancelled and re-issued).
+- Transfer details from the claims department are in Y:\SUMMARY DETAILS\<date> on this PC.
+- VAT Double Reporting: after build_vat_screens.py run scripts/vat/build_vat_dup.py <Desk> <vat results> (jobs zuncNN, zcnl; gate = coverage table). Double reported = detailed 388 accepted, in a summary, WITHOUT a credit note; settlement notes (381, source CN) are never double reporting. patch_vat_dup.py was applied once to the UI.

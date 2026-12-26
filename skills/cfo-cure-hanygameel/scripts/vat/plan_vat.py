@@ -17,6 +17,10 @@ def add(job, br, s):
 end = dt.date.fromisoformat(asof) + dt.timedelta(days=1); a = dt.date.fromisoformat(d0)
 for br in BR:
     for n in ('zsum', 'zsumd', 'zagg', 'zprob', 'zunsent', 'mvacc', 'zfagg', 'zcov'): add(n, br, sql(n, D0=d0))
+    add('zopen', br, sql('zopen', D0=asof[:4] + '-01-01' if asof[5:7] > '03' else str(int(asof[:4]) - 1) + '-10-01'))
+    add('zcnl', br, sql('zcnl', D0=d0))
+    x = a; k = 0                                   # invoice list of the double-reported ones, 10-day windows (runner cap 20,000 rows)
+    while x < end: y = min(x + dt.timedelta(days=10), end); add(f'zunc{k:02d}', br, sql('zunc', D0=str(x), D1=str(y))); x = y; k += 1
     add('zfeed', br, sql('zfeed', D0=d0, D1=str(end)))
 json.dump({'items': items}, open(os.path.join(out, 'plan.json'), 'w'))
 print(len(items), 'items')

@@ -16,7 +16,7 @@ C = {x['v']: x for x in json.load(open(curf, encoding='utf8'))}
 ML = json.load(open(sys.argv[6], encoding='utf8')); REV = json.load(open(sys.argv[7], encoding='utf8'))
 grp = {r['acct']: r['grp'] for r in A['rows'] if r.get('grp')}
 grp.update({'100003': 'شركة المتوسط والخليج للتأمين - ميدغلف', '100183': 'شركة ولاء للتأمين التعاوني', '100186': 'العنايه الشامله السعوديه',
-            '100027': 'شركة مجموعة الخليج للتأمين', '100028': 'إتحاد الخليج للتأمين', '100151': 'العنايه الشامله السعوديه', '100189': 'جلوب ميد السعوديه'})   # 19 Dec 2026, CUSTOMERS.CUSTOMER_GROUP_NO -> CUSTOMER_GROUPS   # Cure CUSTOMER_GROUPS.DESCRIPTION_S (group 21 / 7)
+            '100027': 'شركة مجموعة الخليج للتأمين', '100028': 'إتحاد الخليج للتأمين', '100151': 'العنايه الشامله السعوديه', '100189': 'جلوب ميد السعوديه', '100006': 'شركة بوبا العربية للتأمين التعاوني'})   # 19 Dec 2026, CUSTOMERS.CUSTOMER_GROUP_NO -> CUSTOMER_GROUPS   # Cure CUSTOMER_GROUPS.DESCRIPTION_S (group 21 / 7)
 oldev = {r['v']: [x for x in r['ev'] if x[1] in ('gm', 'cn')] for r in A['rows']}
 import re
 # paid allocation exactly as match.py: posted+open, first narration month, multi-month vouchers split by their own lines; period settlements excluded

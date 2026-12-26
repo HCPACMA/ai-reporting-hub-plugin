@@ -1,0 +1,5 @@
+mact	01	221 rows 5s
+mact	02	131 rows 5s
+mact	03	161 rows 9s
+mact	04	107 rows 4s
+DONE

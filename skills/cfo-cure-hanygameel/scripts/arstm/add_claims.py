@@ -13,12 +13,13 @@ def get(nm):
 BR = {'الرياض': 'Riyadh', 'بريدة 1': 'BUR1', 'بريدة 2': 'BUR2', 'رفحاء': 'Rafha'}
 J = json.load(open(fj)); R = json.loads(J['result']) if isinstance(J, dict) else J
 pat = re.compile(r'مريض\s*خارج[ىي]\s*(?:آ|ا)جل.*@\s*(\d{2})-(\d{2})-(\d{4})\s*-\s*(\d{2})-(\d{2})-(\d{4})')
+tr = re.compile(r'مريض\s*خارج[ىي]\s*(?:آ|ا)جل.*@\s*(\d{2})-(\d{2})-(\d{4}).*تحويل المطالبات')
 G = collections.defaultdict(float); V = collections.defaultdict(set)
 for r in R:
     if (r.get('c') or '') <= after or r['st'] == 'C': continue
-    m = pat.search(r['ds'] or '')
-    if not m: continue
-    ym = f'{m.group(3)}-{m.group(2)}'; k = (r['s'], BR[r['_branch']], ym)
+    m = pat.search(r['ds'] or ''); t = None if m else tr.search(r['ds'] or '')   # tr = claims moved between two customer codes (Tawuniya <-> Tamaya, 26 Dec 2026)
+    if not m and not t: continue
+    ym = f'{m.group(3)}-{m.group(2)}' if m else f'{t.group(3)}-{t.group(2)}'; k = (r['s'], BR[r['_branch']], ym)
     G[k] += float(r['dr'] or 0) - float(r['cr'] or 0); V[k].add(r['v'])
 d, k1, e1 = get('arstm'); ci = {c[0]: i for i, c in enumerate(d['cust'])}; bi = {b: i for i, b in enumerate(d['br'])}
 added = []; miss = []
@@ -36,6 +37,10 @@ S = S[:k1] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + S[e1:]
 a, k2, e2 = get('arrstl'); C = {c: i for i, c in enumerate(a['cols'])}
 for s, b, ym, net, vs in added:
     rr = [r for r in a['rows'] if r[C['code']] == s and r[C['br']] == b]
+    if not rr and any(r[C['code']] == s for r in a['rows']):      # first claim of a known customer in this branch -> new zero row
+        n = list(next(r for r in a['rows'] if r[C['code']] == s))
+        for c in ('bal','inv','pay','rej','vol','ear','pen','oth','later','prov','glx','now','unl','pin','plater','punk'): n[C[c]] = 0.0
+        n[C['br']] = b; n[C['D']] = None; n[C['signed']] = 0; n[C['lastpay']] = '-'; a['rows'].append(n); rr = [n]
     if len(rr) != 1: miss.append((s, b, ym, net, 'arrstl row')); continue
     r = rr[0]; r[C['inv']] = round(r[C['inv']] + net, 2); r[C['now']] = round(r[C['now']] + net, 2)
 S = S[:k2] + json.dumps(a, ensure_ascii=False, separators=(',', ':')) + S[e2:]

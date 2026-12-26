@@ -111,7 +111,7 @@ def g_vat_adj(P, W):
     a1, a2 = [' '.join(l for l in x.split('\n') if not l.strip().startswith('--')).strip().rstrip(';')
               for x in rd('kit/sql/vat_recon_adjustments.sql').split(';\n')[:2]]
     a1, a2 = [re.sub(r'\s+ORDER BY 1\s*$', '', x) for x in (a1, a2)]
-    a2 = a2.replace("||';'||ROUND(SUM(T.CR_AMOUNT),2) R", "||';INV;0;'||ROUND(SUM(T.CR_AMOUNT),2) R")
+    a2 = a2.replace("||';'||ROUND(SUM(T.CR_AMOUNT-T.DR_AMOUNT),2) R", "||';INV;0;'||ROUND(SUM(T.CR_AMOUNT-T.DR_AMOUNT),2) R")
     return (a1 + ' UNION ALL ' + a2).replace('{P}', P).replace('{D0}', str(W['ledger'])).replace('{D1}', str(W['end']))
 # Deep Analysis drivers + monthly bucket series (DATA.m, DATA.drv): posted + open, account x cc-prefix x function x month
 def _drvgen(kind, P, d0, d1):

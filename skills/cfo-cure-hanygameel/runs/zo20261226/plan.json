@@ -1,0 +1,1 @@
+{"items": [{"job": "zopen", "br": "01", "branch": "Riyadh", "sql": "zopen_01.sql", "fmt": "json"}, {"job": "zopen", "br": "02", "branch": "BUR1", "sql": "zopen_02.sql", "fmt": "json"}, {"job": "zopen", "br": "03", "branch": "BUR2", "sql": "zopen_03.sql", "fmt": "json"}, {"job": "zopen", "br": "04", "branch": "Rafha", "sql": "zopen_04.sql", "fmt": "json"}]}

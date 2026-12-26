@@ -1,0 +1,54 @@
+/* ---- VAT sub tab: opened transactions · الحركات المفتوحة ----
+   Data DATA.vatr.open (kit/scripts/vat/build_vat_open.py). Row = [branch, type, in return 1/0, number, date, voucher / tax no, amount, input VAT, output VAT, description, user, entered]. */
+(function(){
+  const sec = document.getElementById('sec-aud-vat'), X = window.__docm; if(!sec || !DATA.vatr || !DATA.vatr.open || !X) return;
+  const tabs = sec.querySelector('.vr-tabs'), host = sec.querySelector('.card.vr'); if(!tabs || !host) return;
+  const O = DATA.vatr.open, BR = ['01','02','03','04'], f2 = v => nfmt(v, 2), eh = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const TY = {GT:['Journal tax voucher','سند قيد ضريبي'], CT:['Cash tax voucher','سند صرف ضريبي'], CN:['Credit note','إشعار دائن'], PI:['Purchase invoice','فاتورة مشتريات'], PR:['Purchase return','مرتجع مشتريات'], PS:['Pharmacy sale','مبيعات صيدلية'], PQ:['Pharmacy sale return','مرتجع مبيعات صيدلية'], FA:['Fixed asset receipt','استلام أصل ثابت'], HI:['Patient invoice','فاتورة مريض'], HR:['Patient refund','مرتجع مريض'], JV:['Journal voucher','قيد يومية'], CV:['Receipt / payment voucher','سند قبض أو صرف']};
+  const YM = r => +(r[4].slice(0,4) + r[4].slice(5,7)), ML = ym => ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][ym % 100 - 1] + ' ' + Math.floor(ym/100);
+  const a = O.asof, FM = +a.slice(5,7) === 1 ? (+a.slice(0,4)-1)*100 + 12 : +a.slice(0,4)*100 + +a.slice(5,7) - 1;     /* month being filed = the month before the refresh date */
+  const MS = [...new Set(O.rows.map(YM).concat([FM]))].sort((x,y) => y-x), st = {m:String(FM), cc:'ALL', s:'ALL', k:'ALL', q:''};
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'vr-tab'; btn.dataset.t = 'open'; btn.textContent = 'Opened Transactions · الحركات المفتوحة'; tabs.appendChild(btn);
+  const box = el('div','card vr'); box.id = 'vat-open'; box.style.marginTop = '16px'; box.style.display = 'none'; host.parentNode.insertBefore(box, sec.querySelector('.grid-4'));
+  tabs.querySelectorAll('.vr-tab').forEach(b => b.addEventListener('click', () => { const me = b === btn; if(me) sec.querySelectorAll('.card.vr').forEach(c => { if(c !== box) c.style.display = 'none'; }); box.style.display = me ? '' : 'none'; tabs.querySelectorAll('.vr-tab').forEach(x => x.classList.toggle('on', x === b)); if(me) render(); }));
+  const inM = r => st.m === 'ALL' || (st.m[0] === 'U' ? YM(r) <= +st.m.slice(1) : YM(r) === +st.m);
+  const list = () => O.rows.filter(r => inM(r) && (st.cc === 'ALL' || r[0] === st.cc) && (st.s === 'ALL' || String(r[2]) === st.s) && (st.k === 'ALL' || r[1] === st.k) && (!st.q || (r[3] + ' ' + r[5] + ' ' + r[9] + ' ' + r[10]).toLowerCase().includes(st.q))).sort((x,y) => y[2]-x[2] || (x[4] < y[4] ? -1 : x[4] > y[4] ? 1 : x[3] < y[3] ? -1 : 1));
+  const S = (R, i) => R.reduce((s, r) => s + r[i], 0), opt = (v, c, l) => `<option value="${v}"${v === c ? ' selected' : ''}>${l}</option>`;
+  const mLab = () => st.m === 'ALL' ? 'All months' : st.m[0] === 'U' ? 'Up to ' + ML(+st.m.slice(1)) : ML(+st.m);
+  function body(){
+    const R = list(), T = R.filter(r => r[2]), vi = S(T, 7), vo = S(T, 8);
+    const old = O.rows.filter(r => YM(r) < FM && (st.cc === 'ALL' || r[0] === st.cc));
+    let h = `<div class="vr-strip"><div><span>Open transactions</span><b class="num">${R.length}</b><em>${mLab()}</em></div>
+      <div><span>Missing from the return</span><b class="num">${T.length}</b>${T.length ? '<span class="pill bad">Post before filing</span>' : '<span class="pill ok">None</span>'}</div>
+      <div><span>Input VAT not in the return</span><b class="num">${f2(vi)}</b><em>box 6</em></div>
+      <div><span>Output VAT not in the return</span><b class="num">${f2(vo)}</b><em>boxes 1 to 5</em></div></div>`;
+    if(T.length) h += `<div class="vr-warn">Posting ${T.length === 1 ? 'this tax document' : `these ${T.length} tax documents`} changes the net VAT due by <b>${f2(vo - vi)}</b>. Post in Cure, then refresh the return before filing.</div>`;
+    if(st.m === String(FM) && old.length) h += `<div class="vr-warn" style="border-style:dashed">${old.length} older ${old.length === 1 ? 'transaction is' : 'transactions are'} still open before ${ML(FM)}. <button type="button" class="vr-tab" id="vo-old" style="padding:3px 10px;margin-inline-start:6px">Show up to ${ML(FM)}</button></div>`;
+    h += `<div class="vr-x" style="margin-top:14px"><table class="aud-t vr-t"><thead><tr><th>Branch</th><th>Transactions</th><th class="n">Missing from the return</th><th class="n">Ledger only</th><th class="n">Input VAT</th><th class="n">Output VAT</th></tr></thead><tbody>${BR.filter(cc => st.cc === 'ALL' || cc === st.cc).map(cc => { const b = R.filter(r => r[0] === cc), t = b.filter(r => r[2]); return `<tr><td>${CC_LBL(cc)}</td><td>${b.length || '–'}</td><td class="n">${t.length || '–'}</td><td class="n">${b.length - t.length || '–'}</td><td class="n">${f2(S(t,7))}</td><td class="n">${f2(S(t,8))}</td></tr>`; }).join('')}</tbody></table></div>`;
+    h += R.length ? `<div class="vr-x" style="margin-top:16px;max-height:640px;overflow:auto"><table class="aud-t vr-t"><thead><tr><th>Branch</th><th>Number</th><th>Date</th><th>Type</th><th>Effect on the return</th><th class="n">Amount</th><th class="n">Input VAT</th><th class="n">Output VAT</th><th>Description</th><th>User</th><th>Entered</th></tr></thead><tbody>${R.map(r => `<tr><td>${CC_LBL(r[0])}</td><td style="white-space:nowrap"><b>${eh(r[3])}</b>${r[5] ? `<br><small>${eh(r[5])}</small>` : ''}</td><td style="white-space:nowrap">${r[4]}</td><td title="${TY[r[1]][1]}">${TY[r[1]][0]}</td><td>${r[2] ? '<span class="pill bad">Missing from the return</span>' : '<span class="pill warn">Ledger only</span>'}</td><td class="n">${r[6] === null ? '' : f2(r[6])}</td><td class="n">${r[7] ? f2(r[7]) : '–'}</td><td class="n">${r[8] ? f2(r[8]) : '–'}</td><td class="ar" style="max-width:420px">${eh(r[9])}</td><td>${eh(r[10])}</td><td style="white-space:nowrap">${r[11]}</td></tr>`).join('')}</tbody></table></div>`
+      : `<p class="card-sub" style="margin:18px 0"><span class="pill ok">All posted · الكل مُرحّل</span> No open transactions match these filters.</p>`;
+    h += `<p class="card-sub" style="margin-top:12px"><b>Missing from the return</b> = tax vouchers, tax credit notes, purchases, assets and invoices. The Cure VAT form reads these only after they are posted. <b>Ledger only</b> = journal, receipt and payment vouchers. The VAT form does not read them, but they change the trial balance used in the reconciliation. The month is the transaction date. Cancelled transactions are not listed. Read on ${O.asof}.</p>`;
+    box.querySelector('#vo-body').innerHTML = h; const o = box.querySelector('#vo-old'); if(o) o.onclick = () => { st.m = 'U' + FM; render(); };
+  }
+  function render(){
+    const ks = [...new Set(O.rows.map(r => r[1]))];
+    box.innerHTML = `<div class="vr-head"><div><h3>Opened transactions <span class="tag">${mLab()}</span></h3><p class="card-sub">الحركات غير المُرحّلة التي يجب ترحيلها قبل تقديم الإقرار</p></div><div class="aud-bar vr-bar">
+      <div class="f"><label for="vo-m">Month</label><select id="vo-m">${MS.map(m => opt(String(m), st.m, ML(m) + (m === FM ? ' (filing month)' : ''))).join('')}${opt('U' + FM, st.m, 'Up to ' + ML(FM))}${opt('ALL', st.m, 'All months')}</select></div>
+      <div class="f"><label for="vo-cc">Branch</label><select id="vo-cc">${opt('ALL', st.cc, 'All branches')}${BR.map(c => opt(c, st.cc, CC_LBL(c))).join('')}</select></div>
+      <div class="f"><label for="vo-s">Effect on the return</label><select id="vo-s">${opt('ALL', st.s, 'All transactions')}${opt('1', st.s, 'Missing from the return')}${opt('0', st.s, 'Ledger only')}</select></div>
+      <div class="f"><label for="vo-k">Type</label><select id="vo-k">${opt('ALL', st.k, 'All types')}${ks.map(k => opt(k, st.k, TY[k][0])).join('')}</select></div>
+      <div class="f"><label for="vo-q">Number / description</label><input id="vo-q" type="search" value="${eh(st.q)}" placeholder="JV1-26/03628" style="padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit"></div>
+      <div class="f"><label>&nbsp;</label><button type="button" class="vr-tab on" id="vo-x">⬇ Excel</button></div></div></div><div id="vo-body"></div>`;
+    [['m','m'],['cc','cc'],['s','s'],['k','k']].forEach(([i,k]) => box.querySelector('#vo-' + i).onchange = e => { st[k] = e.target.value; const t = box.querySelector('.vr-head .tag'); if(t) t.textContent = mLab(); body(); });
+    box.querySelector('#vo-q').oninput = e => { st.q = e.target.value.trim().toLowerCase(); body(); }; box.querySelector('#vo-x').onclick = xl; body();
+  }
+  function book(){ const R = list(), H = {b:1,c:'FFFFFF',fill:'14324F',bd:1,wrap:1,al:'center'}, L = {bd:1}, N = {bd:1,nf:'#,##0.00'}, T = {b:1,bd:1,fill:'DCE9F7'}, TN = {...T, nf:'#,##0.00'}, w = (v, s) => ({v, s});
+    const rows = [[w('Opened transactions · الحركات المفتوحة', {b:1,sz:14,c:'14324F'})], [w(`${mLab()} | ${st.cc === 'ALL' ? 'All branches' : CC_LBL(st.cc)} | read on ${O.asof}`, {i:1,c:'4B5F6A'})], [], ['Branch · الفرع','Number · الرقم','Date · التاريخ','Type','النوع','Effect on the return','التأثير على الإقرار','Amount · المبلغ','Input VAT · ضريبة المدخلات','Output VAT · ضريبة المخرجات','Description · البيان','User · المستخدم','Entered · تاريخ الإدخال'].map(v => w(v, H))];
+    R.forEach(r => { const F = {bd:1, fill:r[2] ? 'F9DEDA' : 'FFF7E0'}; rows.push([w(CC_LBL(r[0]),L), w(r[3],{bd:1,b:1,nf:'@'}), w(r[4],L), w(TY[r[1]][0],L), w(TY[r[1]][1],L), w(r[2] ? 'Missing from the return' : 'Ledger only',F), w(r[2] ? 'غير موجودة في الإقرار' : 'تؤثر على الأستاذ فقط',F), w(r[6] === null ? '' : r[6],N), w(r[7],N), w(r[8],N), w(r[9],L), w(r[10],{bd:1,nf:'@'}), w(r[11],L)]); });
+    const last = rows.length; rows.push([w('Total',T), w(R.length + ' transactions',T), ...Array(5).fill(w('',T)), w(S(R,6),TN), w(S(R,7),TN), w(S(R,8),TN), ...Array(3).fill(w('',T))]);
+    return X.xlsxBuild([{name:'Opened transactions', tab:'C0392B', rows, widths:[14,17,12,24,20,24,24,15,15,15,70,12,14], freeze:[2,4], filter:[4,13,last]}]); }
+  async function xl(){ const b = box.querySelector('#vo-x'), t = b.innerHTML; b.disabled = true; try{ await X.saveBlob(book(), `Opened_transactions_${mLab().replace(/\W+/g,'_')}.xlsx`); }catch(e){ b.textContent = 'Not downloaded. Try again.'; setTimeout(() => b.innerHTML = t, 2500); } b.disabled = false; }
+  /* hint for the return (Reconciliation tab): months Y, branches ccs */
+  window.__vatOpen = {book, FM, go(m, cc){ st.m = m; st.cc = cc; st.s = st.k = 'ALL'; st.q = ''; btn.click(); tabs.scrollIntoView({behavior:'smooth', block:'start'}); }};
+})();
+/* ---- end VAT opened transactions ---- */

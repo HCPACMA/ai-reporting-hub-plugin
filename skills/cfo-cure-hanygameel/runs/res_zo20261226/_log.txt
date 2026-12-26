@@ -1,0 +1,5 @@
+zopen	01	53 rows 1s
+zopen	02	33 rows 1s
+zopen	03	7 rows 1s
+zopen	04	15 rows 2s
+DONE

@@ -6,8 +6,14 @@ Months before the window start are kept as published; months from the window sta
 import re, json, sys, glob, os
 html = open(sys.argv[1], encoding='utf8').read()
 ccm = json.loads(re.search(r"^DATA\.ccm\s*=\s*(.*);\s*$", html, re.M).group(1))
-pulls = sorted(glob.glob('ccm_pull_*.json')); assert pulls, 'ccm_pull_*.json missing in drv/'
-rows = json.load(open(pulls[-1], encoding='utf8')); M = ccm['months']; mi = {m: i for i, m in enumerate(M)}
+M = ccm['months']
+if os.path.exists('cc_all.json'):      # 26 Dec 2026: rows come from the refresh's own cc_mon pull (YYMM, cost centre, cash, credit, exp DR, exp CR); the old ccm_pull_<date>.json was a separate manual pull and stayed at 10 Dec while the screen said 'refreshed'
+    y0 = M[-1][2:4] + '01'
+    rows = [{'cc': r[1], 'ym': '20' + r[0], 'cash': float(r[2] or 0), 'cred': float(r[3] or 0), 'exp': float(r[4] or 0) - float(r[5] or 0)} for v in json.load(open('cc_all.json')).values() for r in v if r[0] >= y0]
+else:
+    pulls = sorted(glob.glob('ccm_pull_*.json')); assert pulls, 'ccm_pull_*.json missing in drv/'
+    rows = json.load(open(pulls[-1], encoding='utf8'))
+mi = {m: i for i, m in enumerate(M)}
 for r in rows:
     r['mo'] = r['ym'][:4] + '-' + r['ym'][4:]
 start = min(r['mo'] for r in rows); s0 = mi[start]

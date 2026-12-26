@@ -26,5 +26,19 @@ for x in jv:
     if 'اقفال مرفوضات' in x['ds'] or 'إقفال مرفوضات' in x['ds']:
         per.append({'sub': x['s'], 'br': '*', 'dbbr': BR[x['_branch']], 'from': None, 'to': None, 'amt': round(float(x['cr']) - float(x['dr']), 2), 'col': 'rej', 'v': x['v'], 'd': x['d'], 'note': 'إقفال مرفوضات (موزع على الفروع بنسبة المتبقي)'})
         skip.add(x['v'])
+# credit notes «VAT_CREDIT_NOTE_FROM d-m-y الي d-m-y» (4% early payment, rebates ...) -> column rej over the months of the period; a note and its reversal cancel out (26 Dec 2026)
+cn = re.compile(r'CREDIT_NOTE_FROM\s+\d\d-(\d\d)-(\d{4})\s+\S+\s+\d\d-(\d\d)-(\d{4})'); rev = {}
+for x in jv:
+    if x['st'] != 'C' and 'REVERSAL' in (x['ds'] or '').upper():
+        m = re.search(r'VOUCHER\s+(\S+)', x['ds']); rev[m.group(1) if m else ''] = x['v']
+for x in jv:
+    if x['v'] in done or x['v'] in skip or x['st'] == 'C' or x['c'] < after: continue
+    m = cn.search(x['ds'] or '')
+    if m and x['v'] in rev: skip.add(x['v']); skip.add(rev[x['v']]); continue
+    if m:
+        f = f"{m.group(2)}-{m.group(1)}"; t = f"{m.group(4)}-{m.group(3)}"
+        per.append({'sub': x['s'], 'br': BR[x['_branch']], 'dbbr': BR[x['_branch']], 'from': f, 'to': t, 'amt': round(float(x['cr']) - float(x['dr']), 2), 'col': 'rej', 'v': x['v'], 'd': x['d'], 'note': re.sub(r'^\S*CREDIT_NOTE_FROM\s+\S+\s+\S+\s+\S+\s*', '', x['ds'])[:90]})
+        skip.add(x['v'])
+    if re.search(r'مريض\s*خارج', x['ds'] or ''): skip.add(x['v'])     # claims and claim transfers belong to add_claims.py
 json.dump(per, open(pf, 'w'), ensure_ascii=False, indent=0); open(sf, 'w').write(' '.join(sorted(skip)))
 for p in per: print(p['v'], p['sub'], p['br'], p['from'], p['to'], p['amt'], p['col'])
