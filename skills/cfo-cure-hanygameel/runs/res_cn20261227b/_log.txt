@@ -1,0 +1,9 @@
+cnsa	01	424 rows 4s
+cnsp	01	15 rows 4s
+cnsa	02	121 rows 4s
+cnsp	02	10 rows 5s
+cnsa	03	126 rows 3s
+cnsp	03	10 rows 2s
+cnsa	04	100 rows 3s
+cnsp	04	12 rows 2s
+DONE

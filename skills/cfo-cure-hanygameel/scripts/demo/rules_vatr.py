@@ -16,7 +16,7 @@ def transform(d, A):
         r[2] = A.names(r[2]); r[3] = S(r[3]); r[4] = S(r[4])
     for r in d['dif']:
         r[2] = A.names(r[2])
-        for i in range(4, 13): r[i] = S(r[i])
+        for i in list(range(4, 13)) + list(range(14, len(r))): r[i] = S(r[i])
     d['cg'] = {k: A.names(v) for k, v in d['cg'].items()}
     z = d['zat']
     for r in z['agg']:

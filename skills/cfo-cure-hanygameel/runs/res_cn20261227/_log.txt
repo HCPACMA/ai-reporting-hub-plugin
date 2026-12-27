@@ -1,0 +1,25 @@
+cnhdr	01	590 rows 2s
+cnnat2022	01	18 rows 4s
+cnnat2023	01	182 rows 6s
+cnnat2024	01	301 rows 7s
+cnnat2025	01	385 rows 5s
+cnnat2026	01	308 rows 5s
+cnhdr	02	248 rows 1s
+cnnat2022	02	12 rows 2s
+cnnat2023	02	157 rows 3s
+cnnat2024	02	136 rows 3s
+cnnat2025	02	82 rows 3s
+cnnat2026	02	133 rows 3s
+cnhdr	03	255 rows 1s
+cnnat2022	03	10 rows 9s
+cnnat2023	03	164 rows 12s
+cnnat2024	03	140 rows 11s
+cnnat2025	03	101 rows 10s
+cnnat2026	03	124 rows 5s
+cnhdr	04	268 rows 1s
+cnnat2022	04	12 rows 2s
+cnnat2023	04	154 rows 2s
+cnnat2024	04	143 rows 3s
+cnnat2025	04	101 rows 1s
+cnnat2026	04	106 rows 2s
+DONE

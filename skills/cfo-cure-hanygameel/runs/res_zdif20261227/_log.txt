@@ -1,0 +1,21 @@
+zsum	01	80 rows 2s
+zsumd	01	79 rows 2s
+mvacc	01	498 rows 3s
+zsys	01	76 rows 2s
+zrft	01	335 rows 2s
+zsum	02	76 rows 1s
+zsumd	02	75 rows 1s
+mvacc	02	362 rows 1s
+zsys	02	74 rows 1s
+zrft	02	252 rows 3s
+zsum	03	85 rows 2s
+zsumd	03	81 rows 0s
+mvacc	03	407 rows 23s
+zsys	03	75 rows 0s
+zrft	03	239 rows 2s
+zsum	04	69 rows 1s
+zsumd	04	69 rows 1s
+mvacc	04	329 rows 2s
+zsys	04	69 rows 0s
+zrft	04	202 rows 1s
+DONE

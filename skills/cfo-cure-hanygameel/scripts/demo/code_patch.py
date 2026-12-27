@@ -56,12 +56,12 @@ def _scale_line(marker, pat=r'-?\d{1,3}(?:,\d{3})*\.\d{2}|\d{1,3}(?:,\d{3})+\b',
 for _m in ['Colours: red = difference above 500, amber', "Individual credit memos (CN rows) are not part", 'import invoices (IM_SLS)', 'pays the May 2026 invoices of']:
     pass
 _scale_line('<p class="card-sub" style="margin-top:12px">Colours: red')
-_scale_line("[{v:'Individual credit memos (CN rows) are not part")
 _scale_line('import invoices (IM_SLS)')
 _scale_line('pays the May 2026 invoices of')
 PATCHES += [
  ("const cls = v => Math.abs(v) > 500 ? 'bad' : Math.abs(v) > 50 ? 'warn' : '';", "const cls = v => Math.abs(v) > 3125 ? 'bad' : Math.abs(v) > 312.5 ? 'warn' : '';"),
  ("const dcl = v => Math.abs(v) > 500 ? 6 : Math.abs(v) > 50 ? 7 : 8;", "const dcl = v => Math.abs(v) > 3125 ? 6 : Math.abs(v) > 312.5 ? 7 : 8;"),
- ("red = difference above 500, amber = above 50, green = within 50", "red = difference above 3,125, amber = above 312.50, green = within 312.50"),
  ("Colours: red = difference above 500, amber = above 50", "Colours: red = difference above 3,125, amber = above 312.50"),
 ]
+PATCHES.append(("fill:Math.abs(v) > 500 ? 'F8D0CB' : Math.abs(v) > 50 ? 'FCEFD0' : 'EAF5EE'", "fill:Math.abs(v) > 3125 ? 'F8D0CB' : Math.abs(v) > 312.5 ? 'FCEFD0' : 'EAF5EE'"))
+PATCHES.append(("Math.abs(a - b) < .05 ? '<span class=\"pill ok\">OK", "Math.abs(a - b) < 1 ? '<span class=\"pill ok\">OK"))   # AR statement check: rounding of scaled lines
