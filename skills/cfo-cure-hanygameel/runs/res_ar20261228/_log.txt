@@ -1,0 +1,7 @@
+p2_ar_cm	ALL	98 rows 3s
+p2_ar_jv	ALL	117 rows 3s
+p2_ar_tie	ALL	191 rows 3s
+p2_ar_br	ALL	1346 rows 2s
+p2_ua_lines	ALL	442 rows 2s
+p2_ua_counter	ALL	207 rows 2s
+DONE
