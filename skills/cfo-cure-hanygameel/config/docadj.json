@@ -1,0 +1,10 @@
+[
+ {"t":"move","m":"2026-11","from":"030210220","to":"020210220","emp":["6224"],
+  "note":"Expenses of the month posted on cost centre 030210220 are shown here, where the revenue is. The correction voucher is not posted yet.","ar":"مصاريف الشهر المسجلة على مركز 030210220 معروضة هنا مع الإيراد. قيد التصحيح لم يُرحَّل بعد."},
+ {"t":"merge","m":"2026-10","from":"030212120","to":"030210307",
+  "pay":{"2026-11":[2,0,1,12500]},"emp":{"3043":{"2026-11":18459},"6339":{"2026-11":4258}},
+  "act":{"2026-11":{"C":[413,449,19910,46745,0,2583,1136,350,356,617,0,54,6,1],"R":[371,393,7468,17608,13258,3708,1835,0,768,1445,1011,144,25,0],"A":[780,842,27378,64353,13258,6291,2971,350,1124,2062,1011,198,31,1]}},
+  "note":"The doctor moved to cost centre 030212120 on 16 Nov 2026. Both cost centres are added together here from Oct 2026.","ar":"انتقل الطبيب إلى مركز 030212120 في 16-11-2026. المركزان مجموعان هنا من أكتوبر 2026."},
+ {"t":"shift","org":"040210604","ac":"3190006","from":"2026-12","m":"2026-11","amt":1441,
+  "note":"November commission 1,441 is booked in December (JV1-26/03679, open) and is shown in November. Overtime of 1,650 for November and December together, same voucher, stays in December.","ar":"نسبة نوفمبر 1,441 مسجلة في ديسمبر (JV1-26/03679 مفتوح) ومعروضة في نوفمبر. إضافي نوفمبر وديسمبر 1,650 في نفس القيد باقٍ في ديسمبر."}
+]

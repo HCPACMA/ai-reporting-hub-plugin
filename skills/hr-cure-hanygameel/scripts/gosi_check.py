@@ -152,7 +152,7 @@ def main():
     tmp = tempfile.mkdtemp()
     accf = []
     for f in os.listdir(mdir):
-        if f.endswith('.xls') and f.startswith('مسير شركة الفيحاء'):
+        if f.endswith('.xls') and (f.startswith('مسير شركة الفيحاء') or f.startswith('مسير الرواتب')):
             accf.append((os.path.join(mdir, f), 'payroll'))
         elif f.endswith('.xls') and f.startswith('رواتب الكاش') and 'الفيحاء' in f:
             accf.append((os.path.join(mdir, f), 'cash'))
@@ -315,10 +315,13 @@ def main():
     seen = set()
     if tf:
         ws = openpyxl.load_workbook(tf, data_only=True).worksheets[0]
-        for r in list(ws.iter_rows(values_only=True))[1:]:
+        _rows = list(ws.iter_rows(values_only=True))
+        _hdr = [nz(x) for x in _rows[0]]
+        _oc = next((j for j, h in enumerate(_hdr) if h.startswith('خارج المملك')), 3)
+        for r in _rows[1:]:
             if not r[0]:
                 continue
-            i = str(r[0]).strip(); out = nz(r[3]) == 'نعم'; k = ids.get(i); seen.add(i)
+            i = str(r[0]).strip(); out = nz(r[_oc]) == 'نعم'; k = ids.get(i); seen.add(i)
             rec = dict(id=i, tname=nz(r[1]), nat=nz(r[2]), out=out, code=k, name=names.get(k, '') if k else '')
             if k:
                 pr = cure[k]
