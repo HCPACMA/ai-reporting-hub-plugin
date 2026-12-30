@@ -89,3 +89,10 @@ Note: gl_annual ingest drops years after the as-of year (open JV1-27/00001 dated
 - AR statement «Check» box (27 Dec 2026): tie_ar.py now also writes DATA.arstm.chk (ledger balance today per customer). Run it LAST in the AR steps, before the demo; it must print 0 off and update the box.
 - Doctor Monthly adjustments (Hany 29 Dec 2026), every refresh after build_monthly.py: review kit/config/docadj.json, then scripts/docadj/build_docadj.py <Desk> kit/config/docadj.json. Only the doctor report uses it; DATA.docm / DATA.ccm stay as posted.
   Check before the monthly report goes to the doctors: expense on a centre without revenue while the doctor earns elsewhere (move), doctor who changed cost centre (merge), commission booked in the next month (shift). Merge: re-pull the exact patients of a change month; from the 2nd month the new centre's figures are added as they are (add its pay / emp lines for each month).
+
+## Revenue Trail · رحلة الإيراد (aud-rev, DATA.revt + rev/<br>-<yymm>.js) — added 30 Dec 2026
+1. `python3 kit/scripts/revt/plan_revt.py <out> <year> <asof>` → run on the PC with run_plan_win.py (≈1.5 min for the whole year, 184 calls; each query is under the 20,000-row cap: watch `rcl` ≈17.7k per branch-year, split by half-year if it reaches the cap).
+2. `python3 kit/scripts/revt/build_revt.py <Desk> <results> <asof> rev` — asserts printed: records, "max diff" per revenue JV must stay ≤ 0.05, unlinked N = invoices never posted.
+3. `python3 kit/scripts/revt/patch_revt.py <Desk>` only when templates/revt.{js,css} changed.
+4. Publish index.html TOGETHER with every file of rev/ (served as rev/01-2601.js …). Demo: rules_revt.py writes demo/rev (last posted month only); publish those 4 files with the demo and remove older demo rev files.
+5. Local copies: Financial\rev\ next to AlFaihaa_Modeling_Desk.html, Financial\Demo\rev\ and Demo\rev\.

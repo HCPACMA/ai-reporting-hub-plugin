@@ -1,0 +1,17 @@
+rcl	01	17690 rows 2s
+rcl	02	17182 rows 11s
+rcl	03	17648 rows 9s
+rcl	04	13014 rows 15s
+arc	01	1090 rows 1s
+arc	02	700 rows 1s
+arc	03	656 rows 1s
+arc	04	604 rows 1s
+seq	01	1 rows 1s
+seq	02	1 rows 1s
+seq	03	1 rows 1s
+seq	04	1 rows 1s
+sub	01	159 rows 1s
+sub	02	71 rows 2s
+sub	03	65 rows 2s
+sub	04	47 rows 2s
+DONE
